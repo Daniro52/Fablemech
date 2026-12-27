@@ -1,8 +1,14 @@
 {
   "block.fablemech.brass_block": "Латунный блок",
+  "block.fablemech.deepslate_zinc_ore": "Глубинносланцевая цинковая руда",
+  "block.fablemech.raw_zinc_block": "Блок сырого цинка",
+  "block.fablemech.zinc_block": "Цинковый блок",
+  "block.fablemech.zinc_ore": "Цинковая руда",
   "fablemech.configuration.bloomBaselineNormal": "Базовое Цветение (обычные чанки)",
   "fablemech.configuration.bloomBaselineSingingForest": "Базовое Цветение (Поющий лес)",
   "item.fablemech.brass_gear": "Латунная шестерня",
   "item.fablemech.brass_ingot": "Латунный слиток",
+  "item.fablemech.raw_zinc": "Сырой цинк",
+  "item.fablemech.zinc_ingot": "Цинковый слиток",
   "itemGroup.fablemech": "Фейблмек"
 }

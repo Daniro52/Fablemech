@@ -2,16 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "minecraft:amethyst_shard"
-    },
     "B": {
       "item": "fablemech:brass_ingot"
     }
   },
   "pattern": [
     " B ",
-    "BAB",
+    "B B",
     " B "
   ],
   "result": {

@@ -10,15 +10,19 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.concurrent.CompletableFuture;
 
 /**
  * Recipe generation.
  * <p>
- * Brass is the mod's first fusion material: copper (tech) + amethyst (wonder).
+ * Design rule: if an alloy exists in the real world, its recipe uses the real component metals
+ * in a ratio close to the real one. Brass is copper + zinc (roughly 2:1), so 2 copper ingots +
+ * 1 zinc ingot give 3 brass ingots — no magic ingredients in mundane metallurgy.
  */
 public final class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -27,11 +31,11 @@ public final class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
-        // Brass ingot: copper ingot + amethyst shard (shapeless)
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BRASS_INGOT.get())
-                .requires(Items.COPPER_INGOT)
-                .requires(Items.AMETHYST_SHARD)
-                .unlockedBy("has_amethyst", has(Items.AMETHYST_SHARD))
+        // Brass: 2 copper ingots + 1 zinc ingot -> 3 brass ingots (real brass is about 2:1 copper/zinc)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BRASS_INGOT.get(), 3)
+                .requires(Items.COPPER_INGOT, 2)
+                .requires(ModItems.ZINC_INGOT.get())
+                .unlockedBy("has_zinc_ingot", has(ModItems.ZINC_INGOT.get()))
                 .save(output);
 
         // Brass block: 3x3 brass ingots
@@ -49,14 +53,52 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_brass_block", has(ModBlocks.BRASS_BLOCK.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "brass_ingot_from_brass_block"));
 
-        // Brass gear: 4 brass ingots in a cross + amethyst shard in the centre
+        // Brass gear: 4 brass ingots around an empty hub (a gear with a hole, no magic ingredients)
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.BRASS_GEAR.get())
                 .pattern(" B ")
-                .pattern("BAB")
+                .pattern("B B")
                 .pattern(" B ")
                 .define('B', ModItems.BRASS_INGOT.get())
-                .define('A', Items.AMETHYST_SHARD)
                 .unlockedBy("has_brass_ingot", has(ModItems.BRASS_INGOT.get()))
                 .save(output);
+
+        // Block of zinc: 3x3 zinc ingots, and back
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ZINC_BLOCK.get())
+                .pattern("ZZZ")
+                .pattern("ZZZ")
+                .pattern("ZZZ")
+                .define('Z', ModItems.ZINC_INGOT.get())
+                .unlockedBy("has_zinc_ingot", has(ModItems.ZINC_INGOT.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ZINC_INGOT.get(), 9)
+                .requires(ModBlocks.ZINC_BLOCK.get())
+                .unlockedBy("has_zinc_block", has(ModBlocks.ZINC_BLOCK.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "zinc_ingot_from_zinc_block"));
+
+        // Block of raw zinc: 3x3 raw zinc, and back
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_ZINC_BLOCK.get())
+                .pattern("RRR")
+                .pattern("RRR")
+                .pattern("RRR")
+                .define('R', ModItems.RAW_ZINC.get())
+                .unlockedBy("has_raw_zinc", has(ModItems.RAW_ZINC.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RAW_ZINC.get(), 9)
+                .requires(ModBlocks.RAW_ZINC_BLOCK.get())
+                .unlockedBy("has_raw_zinc_block", has(ModBlocks.RAW_ZINC_BLOCK.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "raw_zinc_from_raw_zinc_block"));
+
+        // Smelting and blasting raw zinc into zinc ingots
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.RAW_ZINC.get()), RecipeCategory.MISC,
+                        ModItems.ZINC_INGOT.get(), 0.7F, 200)
+                .unlockedBy("has_raw_zinc", has(ModItems.RAW_ZINC.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "zinc_ingot_from_smelting_raw_zinc"));
+
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(ModItems.RAW_ZINC.get()), RecipeCategory.MISC,
+                        ModItems.ZINC_INGOT.get(), 0.7F, 100)
+                .unlockedBy("has_raw_zinc", has(ModItems.RAW_ZINC.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "zinc_ingot_from_blasting_raw_zinc"));
     }
 }

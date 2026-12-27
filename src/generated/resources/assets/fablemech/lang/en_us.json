@@ -1,8 +1,14 @@
 {
   "block.fablemech.brass_block": "Brass Block",
+  "block.fablemech.deepslate_zinc_ore": "Deepslate Zinc Ore",
+  "block.fablemech.raw_zinc_block": "Block of Raw Zinc",
+  "block.fablemech.zinc_block": "Block of Zinc",
+  "block.fablemech.zinc_ore": "Zinc Ore",
   "fablemech.configuration.bloomBaselineNormal": "Baseline Bloom (normal chunks)",
   "fablemech.configuration.bloomBaselineSingingForest": "Baseline Bloom (Singing Forest)",
   "item.fablemech.brass_gear": "Brass Gear",
   "item.fablemech.brass_ingot": "Brass Ingot",
+  "item.fablemech.raw_zinc": "Raw Zinc",
+  "item.fablemech.zinc_ingot": "Zinc Ingot",
   "itemGroup.fablemech": "Fablemech"
 }

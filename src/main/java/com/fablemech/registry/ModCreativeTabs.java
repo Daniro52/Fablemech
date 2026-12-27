@@ -23,6 +23,12 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BRASS_BLOCK.get().asItem());
                         output.accept(ModItems.BRASS_INGOT.get());
                         output.accept(ModItems.BRASS_GEAR.get());
+                        output.accept(ModBlocks.ZINC_ORE.get().asItem());
+                        output.accept(ModBlocks.DEEPSLATE_ZINC_ORE.get().asItem());
+                        output.accept(ModItems.RAW_ZINC.get());
+                        output.accept(ModItems.ZINC_INGOT.get());
+                        output.accept(ModBlocks.ZINC_BLOCK.get().asItem());
+                        output.accept(ModBlocks.RAW_ZINC_BLOCK.get().asItem());
                     })
                     .build());
 

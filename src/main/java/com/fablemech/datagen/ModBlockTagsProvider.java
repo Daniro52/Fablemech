@@ -20,7 +20,18 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BRASS_BLOCK.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.BRASS_BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.BRASS_BLOCK.get())
+                .add(ModBlocks.ZINC_ORE.get())
+                .add(ModBlocks.DEEPSLATE_ZINC_ORE.get())
+                .add(ModBlocks.ZINC_BLOCK.get())
+                .add(ModBlocks.RAW_ZINC_BLOCK.get());
+
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.BRASS_BLOCK.get())
+                .add(ModBlocks.ZINC_ORE.get())
+                .add(ModBlocks.DEEPSLATE_ZINC_ORE.get())
+                .add(ModBlocks.ZINC_BLOCK.get())
+                .add(ModBlocks.RAW_ZINC_BLOCK.get());
     }
 }

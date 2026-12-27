@@ -1,6 +1,7 @@
 package com.fablemech.datagen;
 
 import com.fablemech.registry.ModBlocks;
+import com.fablemech.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -31,6 +32,12 @@ public final class ModLootTableProvider extends LootTableProvider {
         @Override
         protected void generate() {
             dropSelf(ModBlocks.BRASS_BLOCK.get());
+            dropSelf(ModBlocks.ZINC_BLOCK.get());
+            dropSelf(ModBlocks.RAW_ZINC_BLOCK.get());
+
+            // Ore blocks drop raw zinc (with fortune), or themselves with Silk Touch.
+            add(ModBlocks.ZINC_ORE.get(), createOreDrop(ModBlocks.ZINC_ORE.get(), ModItems.RAW_ZINC.get()));
+            add(ModBlocks.DEEPSLATE_ZINC_ORE.get(), createOreDrop(ModBlocks.DEEPSLATE_ZINC_ORE.get(), ModItems.RAW_ZINC.get()));
         }
 
         @Override

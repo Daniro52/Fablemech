@@ -6,11 +6,14 @@
       "item": "minecraft:copper_ingot"
     },
     {
-      "item": "minecraft:amethyst_shard"
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "fablemech:zinc_ingot"
     }
   ],
   "result": {
-    "count": 1,
+    "count": 3,
     "id": "fablemech:brass_ingot"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_zinc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fablemech:raw_zinc"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fablemech:zinc_ingot_from_smelting_raw_zinc"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_zinc"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fablemech:zinc_ingot_from_smelting_raw_zinc"
+    ]
+  }
+}

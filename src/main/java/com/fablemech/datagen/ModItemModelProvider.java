@@ -18,5 +18,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         basicItem(ModItems.BRASS_INGOT.get());
         basicItem(ModItems.BRASS_GEAR.get());
+        basicItem(ModItems.RAW_ZINC.get());
+        basicItem(ModItems.ZINC_INGOT.get());
     }
 }
