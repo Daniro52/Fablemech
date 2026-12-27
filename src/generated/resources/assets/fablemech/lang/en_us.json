@@ -1,0 +1,8 @@
+{
+  "block.fablemech.brass_block": "Brass Block",
+  "fablemech.configuration.bloomBaselineNormal": "Baseline Bloom (normal chunks)",
+  "fablemech.configuration.bloomBaselineSingingForest": "Baseline Bloom (Singing Forest)",
+  "item.fablemech.brass_gear": "Brass Gear",
+  "item.fablemech.brass_ingot": "Brass Ingot",
+  "itemGroup.fablemech": "Fablemech"
+}

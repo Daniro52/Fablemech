@@ -1,0 +1,31 @@
+package com.fablemech.registry;
+
+import com.fablemech.Fablemech;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Creative mode tab for Fablemech.
+ */
+public final class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Fablemech.MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FABLEMECH_TAB =
+            CREATIVE_MODE_TABS.register("fablemech", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.fablemech"))
+                    .icon(() -> new ItemStack(ModItems.BRASS_GEAR.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModBlocks.BRASS_BLOCK.get().asItem());
+                        output.accept(ModItems.BRASS_INGOT.get());
+                        output.accept(ModItems.BRASS_GEAR.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {
+    }
+}

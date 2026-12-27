@@ -1,0 +1,37 @@
+# Gradle / build
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+eclipse/
+
+# Datagen cache
+src/generated/resources/.cache/
+
+# Run directories
+run/
+run-data/
+runs/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local tools (portable JDK etc.)
+.tools/
+.jdk/
+
+# Logs
+*.log
+logs/

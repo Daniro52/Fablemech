@@ -1,0 +1,8 @@
+{
+  "block.fablemech.brass_block": "Латунный блок",
+  "fablemech.configuration.bloomBaselineNormal": "Базовое Цветение (обычные чанки)",
+  "fablemech.configuration.bloomBaselineSingingForest": "Базовое Цветение (Поющий лес)",
+  "item.fablemech.brass_gear": "Латунная шестерня",
+  "item.fablemech.brass_ingot": "Латунный слиток",
+  "itemGroup.fablemech": "Фейблмек"
+}
