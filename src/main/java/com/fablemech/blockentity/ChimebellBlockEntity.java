@@ -10,8 +10,11 @@ import com.fablemech.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,6 +58,9 @@ public class ChimebellBlockEntity extends BlockEntity {
                 be.radianceStorage.addRadianceInternal(radiancePerOp);
                 be.progress = 0;
                 be.setChanged();
+                serverLevel.sendParticles(ParticleTypes.END_ROD,
+                        pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 2, 0.2, 0.25, 0.2, 0.01);
+                serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.25F, 1.6F);
             }
         }
         if (be.radianceStorage.getRadianceStored() > 0) {

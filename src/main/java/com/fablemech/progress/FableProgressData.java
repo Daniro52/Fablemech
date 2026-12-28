@@ -66,6 +66,7 @@ public final class FableProgressData extends SavedData {
             return false;
         }
         data.setDirty();
+        FableAdvancements.onMotif(player, motifId);
 
         FableBookDef.MotifDef def = FableBookDef.get().findMotif(motifId);
         if (def != null) {
@@ -89,6 +90,7 @@ public final class FableProgressData extends SavedData {
         FableProgressData data = get(player.serverLevel());
         if (data.getProgress(player.getUUID()).flags.add(flag)) {
             data.setDirty();
+            FableAdvancements.onFlag(player, flag);
             return true;
         }
         return false;
@@ -104,6 +106,7 @@ public final class FableProgressData extends SavedData {
             return false;
         }
         data.setDirty();
+        FableAdvancements.onTale(player, taleId);
         FableBookDef.TaleDef def = FableBookDef.get().findTale(taleId);
         if (def != null) {
             player.displayClientMessage(Component.translatable("message.fablemech.tale_woven",

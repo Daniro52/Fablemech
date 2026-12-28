@@ -9,9 +9,12 @@ import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -31,6 +34,7 @@ public class TulipMillBlockEntity extends BlockEntity {
     private final HumStorage humStorage;
     private final RadianceStorage radianceStorage;
     private float progress;
+    private int particleCooldown;
 
     private final ItemStackHandler tulipHandler = new ItemStackHandler(1) {
         @Override
@@ -96,6 +100,9 @@ public class TulipMillBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
+        if (be.particleCooldown > 0) {
+            be.particleCooldown--;
+        }
         ItemStack tulip = be.tulipHandler.getStackInSlot(0);
         if (!tulip.isEmpty() && tulip.is(ModItems.TURBINE_TULIP.get())) {
             boolean water = hasWaterNearby(serverLevel, pos, FablemechConfig.TULIP_MILL_WATER_RADIUS.get());
@@ -105,6 +112,9 @@ public class TulipMillBlockEntity extends BlockEntity {
                 be.tulipHandler.setStackInSlot(0, new ItemStack(ModItems.WILTED_TULIP.get()));
                 be.progress = 0.0F;
                 be.setChanged();
+                serverLevel.sendParticles(ParticleTypes.ASH,
+                        pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.02);
+                serverLevel.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.0F);
             } else {
                 float factor = ChunkBloomData.machineSpeedFactor(serverLevel, pos);
                 float humPerTick = FablemechConfig.TULIP_MILL_HUM_PER_SECOND.get() / 20.0F;
@@ -120,6 +130,11 @@ public class TulipMillBlockEntity extends BlockEntity {
                         be.humStorage.removeHumInternal(1);
                         be.radianceStorage.addRadianceInternal(1);
                         be.setChanged();
+                        if (be.particleCooldown <= 0) {
+                            be.particleCooldown = 6;
+                            serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 2, 0.25, 0.2, 0.25, 0.01);
+                        }
                     }
                     if (be.progress >= 1.0F) {
                         // Waiting for Hum or output space.

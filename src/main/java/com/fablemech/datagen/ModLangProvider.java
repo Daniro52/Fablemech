@@ -165,6 +165,27 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.gray_king.phase2", "Серый Король в ярости! Увядшие поднимаются из земли!");
             add("message.fablemech.gray_king.defeated", "Серый Король побеждён! Мотив Короны — твой.");
             add("tooltip.fablemech.crown_seed", "Семя нового цветка из короны Серого Короля. Пока дремлет — задел на будущие главы.");
+            // Advancements (M10)
+            add("advancements.fablemech.root.title", "Фейблмек");
+            add("advancements.fablemech.root.description", "Открой Книгу чудес и услышь зов Поющего леса.");
+            add("advancements.fablemech.sprout.title", "Первое чудо");
+            add("advancements.fablemech.sprout.description", "Собери или посади Светоцвет — и получишь Мотив Ростка.");
+            add("advancements.fablemech.hum.title", "Первый гул");
+            add("advancements.fablemech.hum.description", "Получи Гул ручным приводом, ветряком или медной жилой.");
+            add("advancements.fablemech.gray.title", "Цена серости");
+            add("advancements.fablemech.gray.description", "Обзаведись Пепельной лилией или Колокольчиком — узнай Серость.");
+            add("advancements.fablemech.wind.title", "Мельница-тюльпан");
+            add("advancements.fablemech.wind.description", "Заведи Мельницу-тюльпан или сорви свежий Турбинный тюльпан.");
+            add("advancements.fablemech.garden.title", "Садовый конвейер");
+            add("advancements.fablemech.garden.description", "Построй Садовый автомат — он сам соберёт и пересадит цветы.");
+            add("advancements.fablemech.weave_tale.title", "Сказка сплетена");
+            add("advancements.fablemech.weave_tale.description", "Сплети первую сказку в Прялке сказок и забери её.");
+            add("advancements.fablemech.living_tool.title", "Живой инструмент");
+            add("advancements.fablemech.living_tool.description", "Смастери Живой инструмент — ключ и посох в одном.");
+            add("advancements.fablemech.workshop.title", "Забытая мастерская");
+            add("advancements.fablemech.workshop.description", "Найди серую арену в Поющем лесу и загляни в сундук мастерской.");
+            add("advancements.fablemech.gray_king.title", "Серый Король побеждён");
+            add("advancements.fablemech.gray_king.description", "Зажги сердечные цветки, сломай серую броню и победи Серого Короля.");
             addBookTranslations(true);
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
@@ -318,6 +339,27 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.gray_king.phase2", "The Gray King is enraged! Wilted rise from the ground!");
             add("message.fablemech.gray_king.defeated", "The Gray King is defeated! The Motif of the Crown is yours.");
             add("tooltip.fablemech.crown_seed", "A seed of a new flower from the Gray King's crown. Dormant for now — a hook for future chapters.");
+            // Advancements (M10)
+            add("advancements.fablemech.root.title", "Fablemech");
+            add("advancements.fablemech.root.description", "Open the Book of Wonders and heed the call of the Singing Forest.");
+            add("advancements.fablemech.sprout.title", "First Wonder");
+            add("advancements.fablemech.sprout.description", "Harvest or plant a Glowbloom to earn the Motif of the Sprout.");
+            add("advancements.fablemech.hum.title", "First Hum");
+            add("advancements.fablemech.hum.description", "Get Hum from a Hand Crank, a Windmill or a Copper Vein.");
+            add("advancements.fablemech.gray.title", "Price of Gray");
+            add("advancements.fablemech.gray.description", "Obtain an Ash Lily or a Chimebell and learn of the Gray.");
+            add("advancements.fablemech.wind.title", "Tulip Mill");
+            add("advancements.fablemech.wind.description", "Start a Tulip Mill or harvest a fresh Turbine Tulip.");
+            add("advancements.fablemech.garden.title", "Garden Line");
+            add("advancements.fablemech.garden.description", "Build a Garden Automaton to harvest and replant flowers for you.");
+            add("advancements.fablemech.weave_tale.title", "Tale Woven");
+            add("advancements.fablemech.weave_tale.description", "Weave your first tale at a Story Spinner and take it.");
+            add("advancements.fablemech.living_tool.title", "Living Tool");
+            add("advancements.fablemech.living_tool.description", "Craft the Living Tool — a wrench and a staff in one.");
+            add("advancements.fablemech.workshop.title", "Forgotten Workshop");
+            add("advancements.fablemech.workshop.description", "Find the gray arena in the Singing Forest and open the workshop chest.");
+            add("advancements.fablemech.gray_king.title", "Gray King Defeated");
+            add("advancements.fablemech.gray_king.description", "Light the Heart Flowers, shatter the gray armor and defeat the Gray King.");
             addBookTranslations(false);
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");

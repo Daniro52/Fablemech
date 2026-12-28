@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:root",
+  "display": {
+    "icon": {
+      "id": "fablemech:tale_first_sprout"
+    },
+    "title": {
+      "translate": "advancements.fablemech.weave_tale.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.weave_tale.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

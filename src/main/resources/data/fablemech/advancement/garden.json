@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:wind",
+  "display": {
+    "icon": {
+      "id": "fablemech:garden_automaton"
+    },
+    "title": {
+      "translate": "advancements.fablemech.garden.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.garden.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

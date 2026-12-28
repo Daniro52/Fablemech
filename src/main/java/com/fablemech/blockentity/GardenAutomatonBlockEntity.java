@@ -6,6 +6,7 @@ import com.fablemech.energy.HumStorage;
 import com.fablemech.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -176,6 +177,8 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
         } else {
             level.setBlock(plantPos, Blocks.AIR.defaultBlockState(), 3);
         }
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                plantPos.getX() + 0.5, plantPos.getY() + 0.4, plantPos.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 0.02);
         return true;
     }
 

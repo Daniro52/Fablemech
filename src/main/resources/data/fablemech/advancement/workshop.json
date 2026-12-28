@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:root",
+  "display": {
+    "icon": {
+      "id": "fablemech:workshop_core"
+    },
+    "title": {
+      "translate": "advancements.fablemech.workshop.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.workshop.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

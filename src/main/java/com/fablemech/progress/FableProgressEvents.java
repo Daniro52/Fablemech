@@ -43,6 +43,7 @@ public final class FableProgressEvents {
         boolean garden = false;
         boolean livingTool = false;
         boolean workshop = false;
+        boolean book = false;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.isEmpty()) {
@@ -71,6 +72,9 @@ public final class FableProgressEvents {
             if (item == ModItems.WORKSHOP_CORE_ITEM.get() || item == ModItems.HEART_FLOWER_ITEM.get()) {
                 workshop = true;
             }
+            if (item == ModItems.BOOK_OF_WONDERS.get()) {
+                book = true;
+            }
         }
         if (sprout) {
             FableProgressData.grantMotif(player, "sprout");
@@ -92,6 +96,9 @@ public final class FableProgressEvents {
         }
         if (workshop) {
             FableProgressData.grantFlag(player, "workshop");
+        }
+        if (book) {
+            FableProgressData.grantFlag(player, "book");
         }
     }
 
@@ -120,6 +127,9 @@ public final class FableProgressEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             // Re-check inventory on login (in case the player is already carrying proof items).
             checkInventory(player);
+            // Also sync advancements with progress saved by older versions of the mod.
+            FableProgressData data = FableProgressData.get(player.serverLevel());
+            FableAdvancements.sync(player, data.getProgress(player.getUUID()));
         }
     }
 }

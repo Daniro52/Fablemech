@@ -34,6 +34,7 @@ public class WorkshopCoreBlockEntity extends BlockEntity {
     @Nullable
     private UUID bossId;
     private int checkCooldown;
+    private int particleCooldown;
 
     public WorkshopCoreBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.WORKSHOP_CORE.get(), pos, state);
@@ -145,6 +146,13 @@ public class WorkshopCoreBlockEntity extends BlockEntity {
         // Keep the block state in sync when the core was loaded as active.
         if (!state.getValue(WorkshopCoreBlock.ACTIVE)) {
             level.setBlock(pos, state.setValue(WorkshopCoreBlock.ACTIVE, true), 3);
+        }
+        if (be.particleCooldown > 0) {
+            be.particleCooldown--;
+        } else {
+            be.particleCooldown = 15;
+            serverLevel.sendParticles(ParticleTypes.END_ROD,
+                    pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.01);
         }
         if (++be.checkCooldown < 10) {
             return;

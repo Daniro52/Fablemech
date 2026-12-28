@@ -8,9 +8,12 @@ import com.fablemech.registry.ModBlockEntities;
 import com.fablemech.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -165,12 +168,16 @@ public class StorySpinnerBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, StorySpinnerBlockEntity be) {
-        if (!(level instanceof ServerLevel)) {
+        if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
         // 1) Continue weaving.
         if (be.weavingTaleId != null) {
             be.weaveProgress++;
+            if (be.weaveProgress % 10 == 0) {
+                serverLevel.sendParticles(ParticleTypes.END_ROD,
+                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 2, 0.3, 0.2, 0.3, 0.01);
+            }
             if (be.weaveProgress >= FablemechConfig.STORY_SPINNER_WEAVE_TICKS.get()) {
                 FableBookDef.TaleDef tale = FableBookDef.get().findTale(be.weavingTaleId);
                 if (tale != null && be.inventory.getStackInSlot(OUTPUT_SLOT).isEmpty()) {
@@ -182,6 +189,7 @@ public class StorySpinnerBlockEntity extends BlockEntity {
                 be.weavingTaleId = null;
                 be.weaveProgress = 0;
                 be.setChanged();
+                serverLevel.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6F, 1.4F);
             }
             return;
         }
@@ -203,6 +211,7 @@ public class StorySpinnerBlockEntity extends BlockEntity {
         be.weavingTaleId = tale.id();
         be.weaveProgress = 0;
         be.setChanged();
+        serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.7F, 1.4F);
     }
 
     @Nullable

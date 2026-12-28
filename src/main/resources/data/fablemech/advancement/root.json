@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "fablemech:book_of_wonders"
+    },
+    "title": {
+      "translate": "advancements.fablemech.root.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

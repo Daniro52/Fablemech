@@ -1,5 +1,6 @@
 package com.fablemech.item;
 
+import com.fablemech.config.FablemechConfig;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -12,13 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Purifying Dust (unlocked by the Tale of the Gray Haze): right-click to eat up to 5 Gray in the
- * current chunk and restore 3 Bloom. Consumed on use.
+ * Purifying Dust (unlocked by the Tale of the Gray Haze): right-click to eat Gray in the current
+ * chunk and restore Bloom (amounts in FablemechConfig). Consumed on use.
  */
 public class PurifyingDustItem extends Item {
-    public static final int GRAY_REMOVED = 5;
-    public static final int BLOOM_RESTORED = 3;
-
     public PurifyingDustItem(Properties properties) {
         super(properties);
     }
@@ -32,12 +30,14 @@ public class PurifyingDustItem extends Item {
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResultHolder.consume(stack);
         }
-        int removed = ChunkBloomData.removeGray(serverLevel, player.blockPosition(), GRAY_REMOVED);
+        int removed = ChunkBloomData.removeGray(serverLevel, player.blockPosition(),
+                FablemechConfig.PURIFYING_DUST_GRAY_REMOVED.get());
         if (removed <= 0) {
             player.displayClientMessage(Component.translatable("message.fablemech.purifying_dust.no_gray"), true);
             return InteractionResultHolder.consume(stack);
         }
-        ChunkBloomData.addBloom(serverLevel, player.blockPosition(), BLOOM_RESTORED);
+        ChunkBloomData.addBloom(serverLevel, player.blockPosition(),
+                FablemechConfig.PURIFYING_DUST_BLOOM_RESTORED.get());
         serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                 player.getX(), player.getY() + 0.6, player.getZ(), 18, 1.6, 0.7, 1.6, 0.02);
         player.displayClientMessage(Component.translatable("message.fablemech.purifying_dust.used",

@@ -8,6 +8,7 @@ import com.fablemech.registry.ModBlockEntities;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -26,6 +27,7 @@ public class ResonatorBlockEntity extends BlockEntity {
     private final RadianceStorage radianceStorage;
     private float progress;
     private int grayCounter;
+    private int smokeCooldown;
 
     public ResonatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.RESONATOR.get(), pos, state);
@@ -53,6 +55,9 @@ public class ResonatorBlockEntity extends BlockEntity {
         int radiancePerOp = FablemechConfig.RESONATOR_RADIANCE_PER_OPERATION.get();
         int ticksPerOp = FablemechConfig.RESONATOR_TICKS_PER_OPERATION.get();
 
+        if (be.smokeCooldown > 0) {
+            be.smokeCooldown--;
+        }
         int bloom = ChunkBloomData.getBloom(serverLevel, pos);
         boolean withered = bloom < FablemechConfig.BLOOM_WITHERED_THRESHOLD.get();
         boolean jammed = withered && serverLevel.random.nextFloat() < 0.15F;
@@ -78,6 +83,11 @@ public class ResonatorBlockEntity extends BlockEntity {
             }
             if (changed) {
                 be.setChanged();
+                if (be.smokeCooldown <= 0) {
+                    be.smokeCooldown = 10;
+                    serverLevel.sendParticles(ParticleTypes.ASH,
+                            pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 3, 0.25, 0.25, 0.25, 0.01);
+                }
             }
         }
 

@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:root",
+  "display": {
+    "icon": {
+      "id": "fablemech:brass_gear"
+    },
+    "title": {
+      "translate": "advancements.fablemech.hum.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.hum.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:root",
+  "display": {
+    "icon": {
+      "id": "fablemech:ash_lily_seeds"
+    },
+    "title": {
+      "translate": "advancements.fablemech.gray.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.gray.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

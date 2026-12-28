@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:root",
+  "display": {
+    "icon": {
+      "id": "fablemech:turbine_tulip"
+    },
+    "title": {
+      "translate": "advancements.fablemech.wind.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.wind.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

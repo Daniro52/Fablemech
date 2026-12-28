@@ -1,0 +1,28 @@
+{
+  "parent": "fablemech:weave_tale",
+  "display": {
+    "icon": {
+      "id": "fablemech:living_tool"
+    },
+    "title": {
+      "translate": "advancements.fablemech.living_tool.title"
+    },
+    "description": {
+      "translate": "advancements.fablemech.living_tool.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ]
+}

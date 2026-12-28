@@ -418,6 +418,18 @@ public final class FablemechConfig {
             .comment("Radiance needed to light a Heart Flower (also the staff transfer per full feeding).")
             .defineInRange("heartFlowerRadianceCost", 10, 1, 100000);
 
+    // ---------------------------------------------------------------------
+    // Story items balance (M10)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue PURIFYING_DUST_GRAY_REMOVED = BUILDER
+            .comment("How much Gray Purifying Dust removes from the chunk on right-click.")
+            .defineInRange("purifyingDustGrayRemoved", 5, 1, 100);
+
+    public static final ModConfigSpec.IntValue PURIFYING_DUST_BLOOM_RESTORED = BUILDER
+            .comment("How much Bloom Purifying Dust restores when it cleans Gray.")
+            .defineInRange("purifyingDustBloomRestored", 3, 0, 100);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {
