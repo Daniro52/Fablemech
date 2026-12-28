@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — Ветряк и Мельница-тюльпан: варианты роторов</title>
+<style>
+  :root { --bg:#12181b; --panel:#1b2428; --panel2:#202b30; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; --brass:#c38f2f; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 70px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 8px; max-width:1440px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:25px; color:var(--gold); }
+  h2 { margin:28px 0 8px; font-size:20px; color:var(--teal); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { margin:4px 0; font-size:17px; color:var(--gold); }
+  p { margin:7px 0; }
+  .sub { color:var(--muted); max-width:1040px; }
+  main { max-width:1440px; margin:0 auto; padding:0 28px; }
+  .notice { margin:14px 0 10px; padding:12px 14px; border-left:3px solid var(--brass); background:rgba(195,143,47,.10); border-radius:6px; max-width:1040px; }
+  .wide img { width:100%; display:block; border-radius:9px; border:1px solid #26343a; }
+  .grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:10px; }
+  @media (max-width:1000px) { .grid3 { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:7px; }
+  .card.chosen { border-color:#6bc7b3; box-shadow:0 0 0 1px rgba(127,242,208,.25); }
+  .desc { font-size:13.5px; color:#cfe0df; }
+  .choose { display:inline-flex; align-items:center; gap:6px; margin-top:2px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-size:13px; background:#1f2a2e; user-select:none; }
+  .choose input { accent-color:#61c9b7; }
+  .summary-wrap { margin-top:22px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; max-width:900px; }
+  #summary { width:100%; min-height:70px; background:#11181b; color:#d9e7e3; border:1px solid var(--line); border-radius:6px; padding:8px; font:13px Consolas, monospace; }
+  .toolbar { display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  button { background:#2a3a40; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button.primary { background:#2f5c55; border-color:#48877c; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); background:var(--panel2); color:#cfe0df; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ветряк и Мельница-тюльпан — «ножка + выход для медной жилы + крутящийся ротор»</h1>
+  <p class="sub">Стиль машин — <b>A «Живой звёздный механикум»</b> (звёздное дерево, латунь, лианы с бутонами, бирюзовое Сияние). Оба блока теперь не кубы, а механизмы с вращающимся ротором (в игре ротор будет крутиться через BlockEntityRenderer), тонкой ножкой-основанием и медным разъёмом для Медной жилы на основании.</p>
+  <div class="notice">Выбери вариант для Ветряка и вариант для Мельницы-тюльпана (можно комбинировать) и пришли в чат — после этого прорисую финальные текстуры/модели, внесу в игру и перерисую остальные машины в стиле A.</div>
+</header>
+<main>
+  <h2>1. Ветряк — варианты ротора</h2>
+  <div class="wide"><img src="windmill_rotors.png" alt="Три варианта Ветряка с ротором"></div>
+  <div class="grid3">
+    <div class="card" data-w="W1">
+      <h3>В-1 · «Классические паруса» <span class="tag">классика</span></h3>
+      <div class="desc">Столб из звёздного дерева с латунными кольцами, мшистым каменным основанием и медным разъёмом на передней стороне; сверху — 4 кремовых паруса с бирюзовой звездой и янтарными лучами вокруг латунной ступицы. Лиана с бутонами вьётся по столбу. Самый узнаваемый «ветряк».</div>
+      <label class="choose"><input type="radio" name="windmill" value="W1"> Ветряк: беру В-1</label>
+    </div>
+    <div class="card" data-w="W2">
+      <h3>В-2 · «Крылья феи» <span class="tag">магия</span></h3>
+      <div class="desc">Та же ножка с медным разъёмом, но ротор — 4 длинных бирюзово-изумрудных лепестка-крыла с прожилками, светящимися звёздами и латунной ступицей-кристаллом. Самый «магический» и лёгкий вариант.</div>
+      <label class="choose"><input type="radio" name="windmill" value="W2"> Ветряк: беру В-2</label>
+    </div>
+    <div class="card" data-w="W3">
+      <h3>В-3 · «Звёздный пропеллер» <span class="tag">механика</span></h3>
+      <div class="desc">Короткая крепкая стойка с латунными раскосами, 4 латунных лопасти с рунными светящимися вставками и кристаллом в центре. Больше «техно-магии», компактнее и строже.</div>
+      <label class="choose"><input type="radio" name="windmill" value="W3"> Ветряк: беру В-3</label>
+    </div>
+  </div>
+
+  <h2>2. Мельница-тюльпан — варианты ротора</h2>
+  <div class="wide"><img src="tulip_mill_rotors.png" alt="Три варианта Мельницы-тюльпана с ротором"></div>
+  <div class="grid3">
+    <div class="card" data-t="T1">
+      <h3>Т-1 · «Цветочный ротор» <span class="tag">цветок</span></h3>
+      <div class="desc">Пьедестал-чаша с бирюзовой водой и медным разъёмом, а над ним — большой вращающийся цветок: 6 оранжево-розовых лепестков, 6 малых внутренних розовых лепестков и золотая ступица со светящимся сердцем. Самый «мельница-тюльпан».</div>
+      <label class="choose"><input type="radio" name="tulipmill" value="T1"> Мельница-тюльпан: беру Т-1</label>
+    </div>
+    <div class="card" data-t="T2">
+      <h3>Т-2 · «Тюльпановая вертушка» <span class="tag">вертушка</span></h3>
+      <div class="desc">Стройная ножка с лианой и латунными кольцами, на лицевой стороне — 4 больших лепестка-паруса и 4 зелёных листа-лопасти вокруг сияющего бутона. Перекликается с Ветряком, но цветочно-лепестковая.</div>
+      <label class="choose"><input type="radio" name="tulipmill" value="T2"> Мельница-тюльпан: беру Т-2</label>
+    </div>
+    <div class="card" data-t="T3">
+      <h3>Т-3 · «Мельница-бутон» <span class="tag">бутон</span></h3>
+      <div class="desc">Пьедестал-чаша с водой, ротор из 5 розовых лепестков, чередующихся с 5 бирюзово-зелёными листьями, и яркий светящийся бутон в центре. Самый нарядный и «природный» вариант.</div>
+      <label class="choose"><input type="radio" name="tulipmill" value="T3"> Мельница-тюльпан: беру Т-3</label>
+    </div>
+  </div>
+  <p class="sub">В игре у обоих блоков появится свойство facing (лицевая сторона с ротором и медным разъёмом), а ротор будет анимироваться в BlockEntityRenderer: у Ветряка — быстрее при открытом небе, у Мельницы-тюльпана — при работе. Медный разъём на основании — визуальный «выход для Медной жилы» (энергия по-прежнему идёт через capability с любой стороны).</p>
+
+  <div class="summary-wrap">
+    <h2 style="margin-top:0;border:none;padding:0">Твой выбор</h2>
+    <textarea id="summary" readonly></textarea>
+    <div class="toolbar">
+      <button class="primary" id="copyBtn">Скопировать выбор</button>
+      <span id="copyStatus" class="sub"></span>
+    </div>
+  </div>
+</main>
+<script>
+function update() {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('chosen'));
+  const w = document.querySelector('input[name=windmill]:checked');
+  const t = document.querySelector('input[name=tulipmill]:checked');
+  if (w) document.querySelector('.card[data-w=' + w.value + ']').classList.add('chosen');
+  if (t) document.querySelector('.card[data-t=' + t.value + ']').classList.add('chosen');
+  const wn = {W1:'В-1 Классические паруса', W2:'В-2 Крылья феи', W3:'В-3 Звёздный пропеллер'};
+  const tn = {T1:'Т-1 Цветочный ротор', T2:'Т-2 Тюльпановая вертушка', T3:'Т-3 Мельница-бутон'};
+  document.getElementById('summary').value =
+    'Стиль машин: A — Живой звёздный механикум\n' +
+    'Ветряк: ' + (w ? wn[w.value] : 'не выбран') + '\n' +
+    'Мельница-тюльпан: ' + (t ? tn[t.value] : 'не выбран') + '\n';
+}
+document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', update));
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const ta = document.getElementById('summary');
+  try { await navigator.clipboard.writeText(ta.value); document.getElementById('copyStatus').textContent = 'Скопировано!'; }
+  catch (e) { ta.select(); document.getElementById('copyStatus').textContent = 'Выделено — нажми Ctrl+C'; }
+});
+update();
+</script>
+</body>
+</html>
