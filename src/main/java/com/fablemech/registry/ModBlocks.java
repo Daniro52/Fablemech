@@ -12,6 +12,7 @@ import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
 import com.fablemech.block.HeartFlowerBlock;
 import com.fablemech.block.LightvineBlock;
+import com.fablemech.block.MoonLilyBlock;
 import com.fablemech.block.ResonatorBlock;
 import com.fablemech.block.RootPipeBlock;
 import com.fablemech.block.StorySpinnerBlock;
@@ -29,7 +30,6 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -347,9 +347,9 @@ public final class ModBlocks {
     public static final DeferredHolder<Block, Block> TOWER_BRICK_SLAB = BLOCKS.register("tower_brick_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(TOWER_BRICKS.get())));
 
-    /** Moon Lily — pink water lily floating on the Singing Forest ponds. */
+    /** Moon Lily — pink water lily floating on the Singing Forest ponds (3D blossom model). */
     public static final DeferredHolder<Block, Block> MOON_LILY = BLOCKS.register("moon_lily",
-            () -> new WaterlilyBlock(BlockBehaviour.Properties.of()
+            () -> new MoonLilyBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .instabreak()
                     .sound(SoundType.LILY_PAD)
