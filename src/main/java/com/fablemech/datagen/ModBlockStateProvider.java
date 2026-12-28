@@ -11,6 +11,7 @@ import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.block.WorkshopCoreBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -186,6 +187,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 blockTexture(ModBlocks.STARWOOD_PLANKS.get()));
         simpleBlockItem(ModBlocks.STARWOOD_STAIRS.get(), models().getExistingFile(modLoc("block/starwood_stairs")));
         simpleBlockItem(ModBlocks.STARWOOD_SLAB.get(), models().getExistingFile(modLoc("block/starwood_slab")));
+        doorBlockWithRenderType((DoorBlock) ModBlocks.STARWOOD_DOOR.get(),
+                modLoc("block/starwood_door_bottom"), modLoc("block/starwood_door_top"), "minecraft:cutout");
 
         // Moon Lily uses a hand-written flat water-lily model (src/main/resources/assets/fablemech/models/block/moon_lily.json)
         simpleBlock(ModBlocks.MOON_LILY.get(), models().getExistingFile(modLoc("block/moon_lily")));

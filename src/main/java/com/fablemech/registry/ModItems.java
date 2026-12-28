@@ -8,6 +8,7 @@ import com.fablemech.item.LoreItem;
 import com.fablemech.item.PurifyingDustItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -251,6 +252,9 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, Item> STARWOOD_SLAB_ITEM = ITEMS.register("starwood_slab",
             () -> new BlockItem(ModBlocks.STARWOOD_SLAB.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_DOOR_ITEM = ITEMS.register("starwood_door",
+            () -> new DoubleHighBlockItem(ModBlocks.STARWOOD_DOOR.get(), new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> AMETHYST_SHINGLES_ITEM = ITEMS.register("amethyst_shingles",
             () -> new BlockItem(ModBlocks.AMETHYST_SHINGLES.get(), new Item.Properties()));

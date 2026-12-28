@@ -66,5 +66,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Singing Forest decorations (M11): Moon Lily reuses its block sprite as the item icon
         withExistingParent("moon_lily", mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/moon_lily"));
+        // Starwood door item icon
+        withExistingParent("starwood_door", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/starwood_door"));
     }
 }

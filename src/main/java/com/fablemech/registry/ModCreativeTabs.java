@@ -86,6 +86,7 @@ public final class ModCreativeTabs {
                         // Fairytale building blocks (M11)
                         output.accept(ModItems.STARWOOD_STAIRS_ITEM.get());
                         output.accept(ModItems.STARWOOD_SLAB_ITEM.get());
+                        output.accept(ModItems.STARWOOD_DOOR_ITEM.get());
                         output.accept(ModItems.AMETHYST_SHINGLES_ITEM.get());
                         output.accept(ModItems.AMETHYST_SHINGLE_STAIRS_ITEM.get());
                         output.accept(ModItems.AMETHYST_SHINGLE_SLAB_ITEM.get());

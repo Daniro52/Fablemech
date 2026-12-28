@@ -92,7 +92,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.GLIMMER_POD.get())
                 .add(ModBlocks.ROOT_PIPE.get())
                 .add(ModBlocks.STARWOOD_STAIRS.get())
-                .add(ModBlocks.STARWOOD_SLAB.get());
+                .add(ModBlocks.STARWOOD_SLAB.get())
+                .add(ModBlocks.STARWOOD_DOOR.get());
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.LIGHTVINE.get());
 
@@ -120,5 +121,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STARWOOD_STAIRS.get());
         tag(BlockTags.WOODEN_SLABS)
                 .add(ModBlocks.STARWOOD_SLAB.get());
+        tag(BlockTags.DOORS)
+                .add(ModBlocks.STARWOOD_DOOR.get());
+        tag(BlockTags.WOODEN_DOORS)
+                .add(ModBlocks.STARWOOD_DOOR.get());
     }
 }

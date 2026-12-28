@@ -168,6 +168,7 @@ public final class ModLangProvider extends LanguageProvider {
             // Fairytale building blocks (M11)
             addBlock(ModBlocks.STARWOOD_STAIRS, "Ступени из звёздных досок");
             addBlock(ModBlocks.STARWOOD_SLAB, "Плита из звёздных досок");
+            addBlock(ModBlocks.STARWOOD_DOOR, "Дверь из звёздных досок");
             addBlock(ModBlocks.AMETHYST_SHINGLES, "Аметистовая черепица");
             addBlock(ModBlocks.AMETHYST_SHINGLE_STAIRS, "Ступени из аметистовой черепицы");
             addBlock(ModBlocks.AMETHYST_SHINGLE_SLAB, "Плита из аметистовой черепицы");
@@ -352,6 +353,7 @@ public final class ModLangProvider extends LanguageProvider {
             // Fairytale building blocks (M11)
             addBlock(ModBlocks.STARWOOD_STAIRS, "Starwood Stairs");
             addBlock(ModBlocks.STARWOOD_SLAB, "Starwood Slab");
+            addBlock(ModBlocks.STARWOOD_DOOR, "Starwood Door");
             addBlock(ModBlocks.AMETHYST_SHINGLES, "Amethyst Shingles");
             addBlock(ModBlocks.AMETHYST_SHINGLE_STAIRS, "Amethyst Shingle Stairs");
             addBlock(ModBlocks.AMETHYST_SHINGLE_SLAB, "Amethyst Shingle Slab");

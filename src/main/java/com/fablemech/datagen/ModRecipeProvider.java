@@ -379,6 +379,13 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModBlocks.STARWOOD_PLANKS.get())
                 .unlockedBy("has_starwood_planks", has(ModBlocks.STARWOOD_PLANKS.get()))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_DOOR.get(), 3)
+                .pattern("PP")
+                .pattern("PP")
+                .pattern("PP")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .unlockedBy("has_starwood_planks", has(ModBlocks.STARWOOD_PLANKS.get()))
+                .save(output);
 
         // Amethyst shingles: 2x2 amethyst shards -> 4 roof tiles, plus stairs & slab
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_SHINGLES.get(), 4)

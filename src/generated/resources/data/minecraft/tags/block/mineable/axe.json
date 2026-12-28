@@ -8,6 +8,7 @@
     "fablemech:glimmer_pod",
     "fablemech:root_pipe",
     "fablemech:starwood_stairs",
-    "fablemech:starwood_slab"
+    "fablemech:starwood_slab",
+    "fablemech:starwood_door"
   ]
 }

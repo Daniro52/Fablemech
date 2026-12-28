@@ -23,6 +23,8 @@ import com.fablemech.block.WorkshopCoreBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -127,6 +130,10 @@ public final class ModBlocks {
     /** Starwood slab — amber wooden building block. */
     public static final DeferredHolder<Block, Block> STARWOOD_SLAB = BLOCKS.register("starwood_slab",
             () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(STARWOOD_PLANKS.get())));
+
+    /** Starwood door — amber wooden door with an arched window for fairytale cottages. */
+    public static final DeferredHolder<Block, Block> STARWOOD_DOOR = BLOCKS.register("starwood_door",
+            () -> new DoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_DOOR)));
 
     /** Starwood leaves — deep teal canopy dotted with glowing motes. Drops Starwood saplings. */
     public static final DeferredHolder<Block, Block> STARWOOD_LEAVES = BLOCKS.register("starwood_leaves",
