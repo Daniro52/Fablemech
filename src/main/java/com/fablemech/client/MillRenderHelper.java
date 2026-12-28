@@ -8,8 +8,11 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.AxisAngle4f;
 import org.joml.Quaternionf;
@@ -29,7 +32,6 @@ final class MillRenderHelper {
     static final ResourceLocation WINDMILL_BRASS = tex("windmill_brass");
     static final ResourceLocation TULIP_HUB = tex("tulip_mill_hub");
     static final ResourceLocation TULIP_PETAL = tex("tulip_mill_petal");
-    static final ResourceLocation TULIP_LEAF = tex("tulip_mill_leaf");
     static final ResourceLocation GLOW_BUD = tex("lightvine");
 
     private MillRenderHelper() {
@@ -79,6 +81,18 @@ final class MillRenderHelper {
         face(vc, pose, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, 0, -1, 0, light);
     }
 
+    /**
+     * Two-sided flat card (north + south faces only). Used for alpha petals and sail cloth so the
+     * thin box edges never show squeezed texture lines around the silhouette.
+     */
+    static void renderCard(PoseStack poseStack, MultiBufferSource buffer, ResourceLocation texture,
+                           float x0, float y0, float z0, float x1, float y1, float z1, int light) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
+        PoseStack.Pose pose = poseStack.last();
+        face(vc, pose, x1, y1, z0, x0, y1, z0, x0, y0, z0, x1, y0, z0, 0, 0, -1, light);
+        face(vc, pose, x0, y1, z1, x1, y1, z1, x1, y0, z1, x0, y0, z1, 0, 0, 1, light);
+    }
+
     private static void face(VertexConsumer vc, PoseStack.Pose pose,
                              float ax, float ay, float az, float bx, float by, float bz,
                              float cx, float cy, float cz, float dx, float dy, float dz,
@@ -102,5 +116,25 @@ final class MillRenderHelper {
     static void renderGlowBud(PoseStack poseStack, MultiBufferSource buffer, float halfSize, float zFront) {
         renderBox(poseStack, buffer, GLOW_BUD, -halfSize, -halfSize, zFront - 0.5F,
                 halfSize, halfSize, zFront + 0.1F, LightTexture.FULL_BRIGHT);
+    }
+
+    /**
+     * Light at the machine's own block position can be 0 because machines are opaque full blocks
+     * (sky light does not enter their cell), which made the whole rotor render black. Sample the
+     * cell itself plus the air cells around/above/in front of the rotor and take the brightest values.
+     */
+    static int sampleLight(Level level, BlockPos pos, BlockState state) {
+        Direction facing = state.hasProperty(FacedMachineBlock.FACING)
+                ? state.getValue(FacedMachineBlock.FACING)
+                : Direction.NORTH;
+        BlockPos front = pos.relative(facing);
+        BlockPos[] samples = {pos, pos.above(), front, front.above(), pos.below()};
+        int blockLight = 0;
+        int skyLight = 0;
+        for (BlockPos sample : samples) {
+            blockLight = Math.max(blockLight, level.getBrightness(LightLayer.BLOCK, sample));
+            skyLight = Math.max(skyLight, level.getBrightness(LightLayer.SKY, sample));
+        }
+        return LightTexture.pack(blockLight, skyLight);
     }
 }

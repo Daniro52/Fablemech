@@ -7,6 +7,7 @@ import com.fablemech.progress.FableProgressData;
 import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,6 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,8 +37,18 @@ import org.jetbrains.annotations.Nullable;
  * A hopper or a Root Pipe (M5) can insert/extract through the item handler capability.
  */
 public class TulipMillBlock extends FacedMachineBlock implements EntityBlock {
+    /** True while a fresh Turbine Tulip is in the mill (syncs the rotor speed to clients via blockstate). */
+    public static final BooleanProperty WORKING = BooleanProperty.create("working");
+
     public TulipMillBlock(Properties properties) {
         super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WORKING, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(WORKING);
     }
 
     @Nullable

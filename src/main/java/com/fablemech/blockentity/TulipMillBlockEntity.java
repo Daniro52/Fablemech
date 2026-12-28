@@ -1,5 +1,6 @@
 package com.fablemech.blockentity;
 
+import com.fablemech.block.TulipMillBlock;
 import com.fablemech.config.FablemechConfig;
 import com.fablemech.energy.HumStorage;
 import com.fablemech.energy.RadianceEnergy;
@@ -12,9 +13,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -38,8 +36,6 @@ public class TulipMillBlockEntity extends BlockEntity {
     private final RadianceStorage radianceStorage;
     private float progress;
     private int particleCooldown;
-    /** Last "fresh tulip" state sent to clients, so the rotor renderer knows when to spin. */
-    private boolean lastFreshSynced;
 
     private final ItemStackHandler tulipHandler = new ItemStackHandler(1) {
         @Override
@@ -113,12 +109,10 @@ public class TulipMillBlockEntity extends BlockEntity {
         if (be.particleCooldown > 0) {
             be.particleCooldown--;
         }
-        // Keep the client block entity in sync only when the rotor's spinning state changes.
-        boolean freshForRender = be.hasFreshTulip();
-        if (freshForRender != be.lastFreshSynced) {
-            be.lastFreshSynced = freshForRender;
-            be.setChanged();
-            serverLevel.sendBlockUpdated(pos, state, state, 3);
+        // Sync the working flag through the blockstate so the client rotor renderer knows the speed.
+        boolean workingNow = be.hasFreshTulip();
+        if (state.hasProperty(TulipMillBlock.WORKING) && state.getValue(TulipMillBlock.WORKING) != workingNow) {
+            level.setBlock(pos, state.setValue(TulipMillBlock.WORKING, workingNow), 3);
         }
         ItemStack tulip = be.tulipHandler.getStackInSlot(0);
         if (!tulip.isEmpty() && tulip.is(ModItems.TURBINE_TULIP.get())) {
@@ -194,13 +188,4 @@ public class TulipMillBlockEntity extends BlockEntity {
         }
     }
 
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
 }
