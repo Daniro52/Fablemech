@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — обзор готовых построек</title>
+<style>
+  :root { --bg:#11181b; --panel:#1b2428; --panel2:#202b30; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 70px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 8px; max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:25px; color:var(--gold); }
+  h2 { margin:26px 0 8px; font-size:20px; color:var(--teal); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p { margin:7px 0; }
+  .sub { color:var(--muted); max-width:1080px; }
+  main { max-width:1280px; margin:0 auto; padding:0 28px; }
+  .nav { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 4px; }
+  .nav a { color:#cfe0df; text-decoration:none; font-size:12.5px; background:var(--panel2); border:1px solid var(--line); padding:4px 10px; border-radius:999px; }
+  .nav a:hover { border-color:#6bc7b3; color:var(--gold); }
+  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; margin-top:14px; }
+  @media (max-width:1040px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card:target { border-color:#6bc7b3; box-shadow:0 0 0 2px rgba(127,242,208,.25); }
+  .imgwrap { background:#0f1518; border-bottom:1px solid var(--line); }
+  .imgwrap img { width:100%; display:block; }
+  .meta { padding:12px 14px 14px; position:relative; }
+  .num { position:absolute; top:12px; right:14px; color:#4e6a6c; font:700 13px Consolas, monospace; }
+  h3 { margin:0 26px 6px 0; font-size:18px; color:var(--gold); }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:5px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; border:1px solid var(--line); background:var(--panel2); color:#cfe0df; }
+  .small { font-size:12.5px; color:#b9cdcd; margin-top:2px; }
+  .note { margin:14px 0 10px; padding:12px 14px; border-left:3px solid #c38f2f; background:rgba(195,143,47,.10); border-radius:6px; max-width:1080px; }
+  .wide { grid-column:1 / -1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Готовые постройки — обзор всех файлов</h1>
+  <p class="sub">Открыл все 7 файлов: в <b>custom-trees.litematic</b> внутри 6 отдельных деревьев-регионов, остальные файлы — по одной постройке. Итого 12 построек. Ниже — изометрические превью по реальным блокам (цвета приближены к ванильным текстурам), размеры и число блоков. В игру пока ничего не переносил.</p>
+  <div class="note">Посмотри превью и скажи, что делать с каждой постройкой (например: оставить как структуру/декор, переделать в блоки Fablemech, использовать как ориентир для биома/структур или отклонить).</div>
+  <div class="nav"><a href="#01-01-wisteria-gate">1. 01 Wisteria Gate</a>
+<a href="#02-22-violet-moon-ring">2. 22 Violet Moon Ring</a>
+<a href="#03-06-crimson-pagoda">3. 06 Crimson Pagoda</a>
+<a href="#04-03-magenta-coil">4. 03 Magenta Coil</a>
+<a href="#05-01-sun-bonsai">5. 01 Sun Bonsai</a>
+<a href="#06-01-forest-elder">6. 01 Forest Elder</a>
+<a href="#07-custom-cherry-tree">7. Custom Cherry Tree</a>
+<a href="#08-small-sakura-tree">8. Small Sakura Tree</a>
+<a href="#09-cherry-tree-ii">9. Cherry Tree II</a>
+<a href="#10-cherydrvomalo">10. cherydrvomalo</a>
+<a href="#11-elderroot-sanctuary">11. Elderroot Sanctuary</a>
+<a href="#12-principal-roxo">12. Principal Roxo</a></div>
+</header>
+<main>
+  <div class="grid">
+    <article class="card" id="01-01-wisteria-gate">
+      <div class="imgwrap"><img src="01-01-wisteria-gate.png" alt="01 Wisteria Gate"></div>
+      <div class="meta">
+        <div class="num">#01</div>
+        <h3>01 Wisteria Gate</h3>
+        <div class="tags"><span class="tag">39×36×22</span><span class="tag">2838 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «01 Wisteria Gate - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="02-22-violet-moon-ring">
+      <div class="imgwrap"><img src="02-22-violet-moon-ring.png" alt="22 Violet Moon Ring"></div>
+      <div class="meta">
+        <div class="num">#02</div>
+        <h3>22 Violet Moon Ring</h3>
+        <div class="tags"><span class="tag">29×45×42</span><span class="tag">4672 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «22 Violet Moon Ring - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="03-06-crimson-pagoda">
+      <div class="imgwrap"><img src="03-06-crimson-pagoda.png" alt="06 Crimson Pagoda"></div>
+      <div class="meta">
+        <div class="num">#03</div>
+        <h3>06 Crimson Pagoda</h3>
+        <div class="tags"><span class="tag">35×41×22</span><span class="tag">3480 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «06 Crimson Pagoda - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="04-03-magenta-coil">
+      <div class="imgwrap"><img src="04-03-magenta-coil.png" alt="03 Magenta Coil"></div>
+      <div class="meta">
+        <div class="num">#04</div>
+        <h3>03 Magenta Coil</h3>
+        <div class="tags"><span class="tag">58×42×30</span><span class="tag">5595 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «03 Magenta Coil - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="05-01-sun-bonsai">
+      <div class="imgwrap"><img src="05-01-sun-bonsai.png" alt="01 Sun Bonsai"></div>
+      <div class="meta">
+        <div class="num">#05</div>
+        <h3>01 Sun Bonsai</h3>
+        <div class="tags"><span class="tag">38×38×20</span><span class="tag">2119 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «01 Sun Bonsai - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="06-01-forest-elder">
+      <div class="imgwrap"><img src="06-01-forest-elder.png" alt="01 Forest Elder"></div>
+      <div class="meta">
+        <div class="num">#06</div>
+        <h3>01 Forest Elder</h3>
+        <div class="tags"><span class="tag">34×54×31</span><span class="tag">9884 блоков</span><span class="tag">custom-trees.litematic</span></div>
+        <div class="small">Автор: BAM Studio</div>
+        <div class="small">Название в файле: BAM Trees V2 - Free Demo</div>
+        <div class="small">Six free trees from the second BAM tree collection. Made by BAM Studio.</div>
+        <div class="small">регион «01 Forest Elder - Size 3» · из набора BAM Trees V2 — Free Demo (BAM Studio)</div>
+      </div>
+    </article>
+    <article class="card" id="07-custom-cherry-tree">
+      <div class="imgwrap"><img src="07-custom-cherry-tree.png" alt="Custom Cherry Tree"></div>
+      <div class="meta">
+        <div class="num">#07</div>
+        <h3>Custom Cherry Tree</h3>
+        <div class="tags"><span class="tag">32×32×32</span><span class="tag">2512 блоков</span><span class="tag">custom-cherry-tree.litematic</span></div>
+        <div class="small">Автор: Generated by @bloxelizer.com</div>
+        <div class="small">Название в файле: schematelizer</div>
+        
+        
+      </div>
+    </article>
+    <article class="card" id="08-small-sakura-tree">
+      <div class="imgwrap"><img src="08-small-sakura-tree.png" alt="Small Sakura Tree"></div>
+      <div class="meta">
+        <div class="num">#08</div>
+        <h3>Small Sakura Tree</h3>
+        <div class="tags"><span class="tag">27×25×32</span><span class="tag">823 блоков</span><span class="tag">small-sakura-tree.litematic</span></div>
+        <div class="small">Автор: Raaamseeel</div>
+        <div class="small">Название в файле: Unnamed</div>
+        
+        <div class="small">есть таблички и 2 сущности (cushion)</div>
+      </div>
+    </article>
+    <article class="card" id="09-cherry-tree-ii">
+      <div class="imgwrap"><img src="09-cherry-tree-ii.png" alt="Cherry Tree II"></div>
+      <div class="meta">
+        <div class="num">#09</div>
+        <h3>Cherry Tree II</h3>
+        <div class="tags"><span class="tag">23×31×22</span><span class="tag">526 блоков</span><span class="tag">cherry-tree-ii.nbt</span></div>
+        
+        
+        
+        
+      </div>
+    </article>
+    <article class="card" id="10-cherydrvomalo">
+      <div class="imgwrap"><img src="10-cherydrvomalo.png" alt="cherydrvomalo"></div>
+      <div class="meta">
+        <div class="num">#10</div>
+        <h3>cherydrvomalo</h3>
+        <div class="tags"><span class="tag">12×11×15</span><span class="tag">267 блоков</span><span class="tag">cherydrvomalo.nbt</span></div>
+        
+        
+        
+        
+      </div>
+    </article>
+    <article class="card" id="11-elderroot-sanctuary">
+      <div class="imgwrap"><img src="11-elderroot-sanctuary.png" alt="Elderroot Sanctuary"></div>
+      <div class="meta">
+        <div class="num">#11</div>
+        <h3>Elderroot Sanctuary</h3>
+        <div class="tags"><span class="tag">97×63×126</span><span class="tag">107209 блоков</span><span class="tag">elderroot-sanctuary.schem</span></div>
+        <div class="small">Автор: Candra / ARUNIKA</div>
+        <div class="small">Название в файле: Elderroot Sanctuary v1.0.0</div>
+        <div class="small">Mossy forest boss sanctuary. Giant tree north. Paste at boss feet; front south +Z.</div>
+        
+      </div>
+    </article>
+    <article class="card" id="12-principal-roxo">
+      <div class="imgwrap"><img src="12-principal-roxo.png" alt="Principal Roxo"></div>
+      <div class="meta">
+        <div class="num">#12</div>
+        <h3>Principal Roxo</h3>
+        <div class="tags"><span class="tag">47×24×43</span><span class="tag">4413 блоков</span><span class="tag">principal-roxo.schem</span></div>
+        
+        
+        
+        
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>
