@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fablemech:block/amethyst_shingle_slab"
+    },
+    "type=double": {
+      "model": "fablemech:block/amethyst_shingles"
+    },
+    "type=top": {
+      "model": "fablemech:block/amethyst_shingle_slab_top"
+    }
+  }
+}

@@ -101,6 +101,17 @@ public final class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.WORKSHOP_CORE.get());
             dropSelf(ModBlocks.HEART_FLOWER.get());
 
+            // Fairytale building blocks (M11)
+            dropSelf(ModBlocks.AMETHYST_SHINGLES.get());
+            dropSelf(ModBlocks.AMETHYST_SHINGLE_STAIRS.get());
+            add(ModBlocks.AMETHYST_SHINGLE_SLAB.get(), createSlabItemTable(ModBlocks.AMETHYST_SHINGLE_SLAB.get()));
+            dropSelf(ModBlocks.TOWER_BRICKS.get());
+            dropSelf(ModBlocks.TOWER_BRICK_STAIRS.get());
+            add(ModBlocks.TOWER_BRICK_SLAB.get(), createSlabItemTable(ModBlocks.TOWER_BRICK_SLAB.get()));
+            dropSelf(ModBlocks.STARWOOD_STAIRS.get());
+            add(ModBlocks.STARWOOD_SLAB.get(), createSlabItemTable(ModBlocks.STARWOOD_SLAB.get()));
+            dropSelf(ModBlocks.MOON_LILY.get());
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();

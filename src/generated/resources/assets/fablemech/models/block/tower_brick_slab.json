@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fablemech:block/tower_bricks",
+    "side": "fablemech:block/tower_bricks",
+    "top": "fablemech:block/tower_bricks"
+  }
+}

@@ -216,6 +216,13 @@
       "textKey": "book.fablemech.codex.gray_king.text",
       "hintKey": "book.fablemech.codex.gray_king.hint",
       "requiresAny": ["flag:gray_king", "motif:crown"]
+    },
+    {
+      "id": "singing_forest",
+      "titleKey": "book.fablemech.codex.singing_forest.title",
+      "textKey": "book.fablemech.codex.singing_forest.text",
+      "hintKey": "book.fablemech.codex.singing_forest.hint",
+      "requires": ["flag:book"]
     }
   ]
 }

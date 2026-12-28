@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fablemech:block/tower_brick_slab"
+    },
+    "type=double": {
+      "model": "fablemech:block/tower_bricks"
+    },
+    "type=top": {
+      "model": "fablemech:block/tower_brick_slab_top"
+    }
+  }
+}

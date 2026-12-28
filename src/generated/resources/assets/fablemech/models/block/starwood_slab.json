@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "fablemech:block/starwood_planks",
+    "side": "fablemech:block/starwood_planks",
+    "top": "fablemech:block/starwood_planks"
+  }
+}

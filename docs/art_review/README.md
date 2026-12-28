@@ -51,3 +51,14 @@ Copy-Item docs\art_review\rollback\batch1\block\*.png src\main\resources\assets\
 В текущих ассетах не используется.
 
 Черновики лежат в `docs/art_review/proposed/` (`batch1/` — пакет 1, `starwood/` — оба варианта древа).
+
+## M11 — блоки для построек и декор леса
+
+Добавлены новые текстуры (не замены старых, поэтому откат не нужен):
+
+- `block/amethyst_shingles.png` — фиолетово-пурпурная черепица (используется блоками `amethyst_shingles`, ступенями и плитой);
+- `block/tower_bricks.png` — сине-серые башенные кирпичи (`tower_bricks`, ступени, плита);
+- `block/moon_lily.png` — розовая Лунная кувшинка для прудов;
+- ступени и плита из звёздных досок используют обновлённую `block/starwood_planks.png`.
+
+Превью новых блоков и изометрические рендеры структур «Башня Звёздного шпиля» и «Хижина травницы» — [`m11_buildings_preview.png`](m11_buildings_preview.png).

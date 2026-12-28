@@ -90,8 +90,35 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WORKSHOP_CORE.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.GLIMMER_POD.get())
-                .add(ModBlocks.ROOT_PIPE.get());
+                .add(ModBlocks.ROOT_PIPE.get())
+                .add(ModBlocks.STARWOOD_STAIRS.get())
+                .add(ModBlocks.STARWOOD_SLAB.get());
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.LIGHTVINE.get());
+
+        // Fairytale building blocks (M11)
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.AMETHYST_SHINGLES.get())
+                .add(ModBlocks.AMETHYST_SHINGLE_STAIRS.get())
+                .add(ModBlocks.AMETHYST_SHINGLE_SLAB.get())
+                .add(ModBlocks.TOWER_BRICKS.get())
+                .add(ModBlocks.TOWER_BRICK_STAIRS.get())
+                .add(ModBlocks.TOWER_BRICK_SLAB.get());
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.TOWER_BRICKS.get())
+                .add(ModBlocks.TOWER_BRICK_STAIRS.get())
+                .add(ModBlocks.TOWER_BRICK_SLAB.get());
+        tag(BlockTags.STAIRS)
+                .add(ModBlocks.AMETHYST_SHINGLE_STAIRS.get())
+                .add(ModBlocks.TOWER_BRICK_STAIRS.get())
+                .add(ModBlocks.STARWOOD_STAIRS.get());
+        tag(BlockTags.SLABS)
+                .add(ModBlocks.AMETHYST_SHINGLE_SLAB.get())
+                .add(ModBlocks.TOWER_BRICK_SLAB.get())
+                .add(ModBlocks.STARWOOD_SLAB.get());
+        tag(BlockTags.WOODEN_STAIRS)
+                .add(ModBlocks.STARWOOD_STAIRS.get());
+        tag(BlockTags.WOODEN_SLABS)
+                .add(ModBlocks.STARWOOD_SLAB.get());
     }
 }

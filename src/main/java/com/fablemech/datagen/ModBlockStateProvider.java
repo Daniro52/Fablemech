@@ -12,6 +12,8 @@ import com.fablemech.block.WorkshopCoreBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -159,5 +161,33 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.HEART_FLOWER.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(state.getValue(HeartFlowerBlock.LIT) ? heartLit : heartDormant).build());
         simpleBlockItem(ModBlocks.HEART_FLOWER.get(), heartDormant);
+
+        // ---- Fairytale building blocks (M11) ----
+        simpleBlockWithItem(ModBlocks.AMETHYST_SHINGLES.get(), cubeAll(ModBlocks.AMETHYST_SHINGLES.get()));
+        stairsBlock((StairBlock) ModBlocks.AMETHYST_SHINGLE_STAIRS.get(), blockTexture(ModBlocks.AMETHYST_SHINGLES.get()));
+        slabBlock((SlabBlock) ModBlocks.AMETHYST_SHINGLE_SLAB.get(), blockTexture(ModBlocks.AMETHYST_SHINGLES.get()),
+                blockTexture(ModBlocks.AMETHYST_SHINGLES.get()));
+        simpleBlockItem(ModBlocks.AMETHYST_SHINGLE_STAIRS.get(),
+                models().getExistingFile(modLoc("block/amethyst_shingle_stairs")));
+        simpleBlockItem(ModBlocks.AMETHYST_SHINGLE_SLAB.get(),
+                models().getExistingFile(modLoc("block/amethyst_shingle_slab")));
+
+        simpleBlockWithItem(ModBlocks.TOWER_BRICKS.get(), cubeAll(ModBlocks.TOWER_BRICKS.get()));
+        stairsBlock((StairBlock) ModBlocks.TOWER_BRICK_STAIRS.get(), blockTexture(ModBlocks.TOWER_BRICKS.get()));
+        slabBlock((SlabBlock) ModBlocks.TOWER_BRICK_SLAB.get(), blockTexture(ModBlocks.TOWER_BRICKS.get()),
+                blockTexture(ModBlocks.TOWER_BRICKS.get()));
+        simpleBlockItem(ModBlocks.TOWER_BRICK_STAIRS.get(),
+                models().getExistingFile(modLoc("block/tower_brick_stairs")));
+        simpleBlockItem(ModBlocks.TOWER_BRICK_SLAB.get(),
+                models().getExistingFile(modLoc("block/tower_brick_slab")));
+
+        stairsBlock((StairBlock) ModBlocks.STARWOOD_STAIRS.get(), blockTexture(ModBlocks.STARWOOD_PLANKS.get()));
+        slabBlock((SlabBlock) ModBlocks.STARWOOD_SLAB.get(), blockTexture(ModBlocks.STARWOOD_PLANKS.get()),
+                blockTexture(ModBlocks.STARWOOD_PLANKS.get()));
+        simpleBlockItem(ModBlocks.STARWOOD_STAIRS.get(), models().getExistingFile(modLoc("block/starwood_stairs")));
+        simpleBlockItem(ModBlocks.STARWOOD_SLAB.get(), models().getExistingFile(modLoc("block/starwood_slab")));
+
+        // Moon Lily uses a hand-written flat water-lily model (src/main/resources/assets/fablemech/models/block/moon_lily.json)
+        simpleBlock(ModBlocks.MOON_LILY.get(), models().getExistingFile(modLoc("block/moon_lily")));
     }
 }

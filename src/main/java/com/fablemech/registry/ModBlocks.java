@@ -26,7 +26,10 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -115,6 +118,15 @@ public final class ModBlocks {
                     .strength(2.0F, 3.0F)
                     .sound(SoundType.WOOD)
                     .ignitedByLava()));
+
+    /** Starwood stairs — amber wooden building block. */
+    public static final DeferredHolder<Block, Block> STARWOOD_STAIRS = BLOCKS.register("starwood_stairs",
+            () -> new StairBlock(STARWOOD_PLANKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(STARWOOD_PLANKS.get())));
+
+    /** Starwood slab — amber wooden building block. */
+    public static final DeferredHolder<Block, Block> STARWOOD_SLAB = BLOCKS.register("starwood_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(STARWOOD_PLANKS.get())));
 
     /** Starwood leaves — deep teal canopy dotted with glowing motes. Drops Starwood saplings. */
     public static final DeferredHolder<Block, Block> STARWOOD_LEAVES = BLOCKS.register("starwood_leaves",
@@ -301,6 +313,49 @@ public final class ModBlocks {
                     .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(HeartFlowerBlock.LIT) ? 13 : 2)));
+
+    // ---------------------------------------------------------------------
+    // Fairytale building blocks (M11): violet shingle roofs & blue-grey tower bricks
+    // ---------------------------------------------------------------------
+
+    /** Amethyst Shingles — violet-magenta roof tiles for fairytale towers and cottages. */
+    public static final DeferredHolder<Block, Block> AMETHYST_SHINGLES = BLOCKS.register("amethyst_shingles",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(2.0F, 3.0F)
+                    .sound(SoundType.AMETHYST)));
+
+    public static final DeferredHolder<Block, Block> AMETHYST_SHINGLE_STAIRS = BLOCKS.register("amethyst_shingle_stairs",
+            () -> new StairBlock(AMETHYST_SHINGLES.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(AMETHYST_SHINGLES.get())));
+
+    public static final DeferredHolder<Block, Block> AMETHYST_SHINGLE_SLAB = BLOCKS.register("amethyst_shingle_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(AMETHYST_SHINGLES.get())));
+
+    /** Tower Bricks — blue-grey stone bricks of the Singing Forest towers. */
+    public static final DeferredHolder<Block, Block> TOWER_BRICKS = BLOCKS.register("tower_bricks",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .requiresCorrectToolForDrops()
+                    .strength(2.5F, 6.0F)
+                    .sound(SoundType.STONE)));
+
+    public static final DeferredHolder<Block, Block> TOWER_BRICK_STAIRS = BLOCKS.register("tower_brick_stairs",
+            () -> new StairBlock(TOWER_BRICKS.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(TOWER_BRICKS.get())));
+
+    public static final DeferredHolder<Block, Block> TOWER_BRICK_SLAB = BLOCKS.register("tower_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(TOWER_BRICKS.get())));
+
+    /** Moon Lily — pink water lily floating on the Singing Forest ponds. */
+    public static final DeferredHolder<Block, Block> MOON_LILY = BLOCKS.register("moon_lily",
+            () -> new WaterlilyBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .instabreak()
+                    .sound(SoundType.LILY_PAD)
+                    .noCollission()
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> 5)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

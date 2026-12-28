@@ -8,24 +8,25 @@
   },
   "downfall": 0.8,
   "effects": {
-    "fog_color": 13103078,
+    "fog_color": 13223664,
     "foliage_color": 5227425,
     "grass_color": 6015142,
     "particle": {
       "options": {
         "type": "minecraft:end_rod"
       },
-      "probability": 0.0012
+      "probability": 0.0016
     },
-    "sky_color": 9425870,
-    "water_color": 4171680,
-    "water_fog_color": 3047302
+    "sky_color": 9346278,
+    "water_color": 4307142,
+    "water_fog_color": 2916240
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "minecraft:lake_lava_surface",
+      "fablemech:singing_ponds"
     ],
     [
       "minecraft:amethyst_geode"
@@ -76,7 +77,9 @@
       "minecraft:glow_lichen",
       "fablemech:starwood_giant_trees",
       "fablemech:starwood_trees",
+      "fablemech:pink_blossom_trees",
       "fablemech:glowbloom_patches",
+      "fablemech:singing_meadows",
       "minecraft:flower_default",
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",

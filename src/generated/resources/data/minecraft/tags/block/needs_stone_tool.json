@@ -5,6 +5,9 @@
     "fablemech:deepslate_zinc_ore",
     "fablemech:zinc_block",
     "fablemech:raw_zinc_block",
-    "fablemech:workshop_core"
+    "fablemech:workshop_core",
+    "fablemech:tower_bricks",
+    "fablemech:tower_brick_stairs",
+    "fablemech:tower_brick_slab"
   ]
 }

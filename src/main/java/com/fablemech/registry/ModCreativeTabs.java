@@ -83,6 +83,16 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.HEART_FLOWER_ITEM.get());
                         output.accept(ModItems.MOTIF_CROWN.get());
                         output.accept(ModItems.CROWN_SEED.get());
+                        // Fairytale building blocks (M11)
+                        output.accept(ModItems.STARWOOD_STAIRS_ITEM.get());
+                        output.accept(ModItems.STARWOOD_SLAB_ITEM.get());
+                        output.accept(ModItems.AMETHYST_SHINGLES_ITEM.get());
+                        output.accept(ModItems.AMETHYST_SHINGLE_STAIRS_ITEM.get());
+                        output.accept(ModItems.AMETHYST_SHINGLE_SLAB_ITEM.get());
+                        output.accept(ModItems.TOWER_BRICKS_ITEM.get());
+                        output.accept(ModItems.TOWER_BRICK_STAIRS_ITEM.get());
+                        output.accept(ModItems.TOWER_BRICK_SLAB_ITEM.get());
+                        output.accept(ModItems.MOON_LILY_ITEM.get());
                     })
                     .build());
 

@@ -6,6 +6,8 @@
     "fablemech:hand_crank",
     "fablemech:windmill",
     "fablemech:glimmer_pod",
-    "fablemech:root_pipe"
+    "fablemech:root_pipe",
+    "fablemech:starwood_stairs",
+    "fablemech:starwood_slab"
   ]
 }

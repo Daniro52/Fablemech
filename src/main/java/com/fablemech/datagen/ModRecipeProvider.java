@@ -361,5 +361,62 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.BRASS_GEAR.get(), 2)
                 .unlockedBy("has_crystal_tulip", has(ModItems.CRYSTAL_TULIP.get()))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Fairytale building blocks (M11)
+        // -----------------------------------------------------------------
+
+        // Starwood stairs & slab
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_STAIRS.get(), 4)
+                .pattern("P  ")
+                .pattern("PP ")
+                .pattern("PPP")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .unlockedBy("has_starwood_planks", has(ModBlocks.STARWOOD_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_SLAB.get(), 6)
+                .pattern("PPP")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .unlockedBy("has_starwood_planks", has(ModBlocks.STARWOOD_PLANKS.get()))
+                .save(output);
+
+        // Amethyst shingles: 2x2 amethyst shards -> 4 roof tiles, plus stairs & slab
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_SHINGLES.get(), 4)
+                .pattern("AA")
+                .pattern("AA")
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_SHINGLE_STAIRS.get(), 4)
+                .pattern("S  ")
+                .pattern("SS ")
+                .pattern("SSS")
+                .define('S', ModBlocks.AMETHYST_SHINGLES.get())
+                .unlockedBy("has_amethyst_shingles", has(ModBlocks.AMETHYST_SHINGLES.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMETHYST_SHINGLE_SLAB.get(), 6)
+                .pattern("SSS")
+                .define('S', ModBlocks.AMETHYST_SHINGLES.get())
+                .unlockedBy("has_amethyst_shingles", has(ModBlocks.AMETHYST_SHINGLES.get()))
+                .save(output);
+
+        // Tower bricks: 4 stone bricks + 1 lapis lazuli -> 4 blue-grey tower bricks, plus stairs & slab
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TOWER_BRICKS.get(), 4)
+                .requires(Items.STONE_BRICKS, 4)
+                .requires(Items.LAPIS_LAZULI)
+                .unlockedBy("has_stone_bricks", has(Items.STONE_BRICKS))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TOWER_BRICK_STAIRS.get(), 4)
+                .pattern("B  ")
+                .pattern("BB ")
+                .pattern("BBB")
+                .define('B', ModBlocks.TOWER_BRICKS.get())
+                .unlockedBy("has_tower_bricks", has(ModBlocks.TOWER_BRICKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TOWER_BRICK_SLAB.get(), 6)
+                .pattern("BBB")
+                .define('B', ModBlocks.TOWER_BRICKS.get())
+                .unlockedBy("has_tower_bricks", has(ModBlocks.TOWER_BRICKS.get()))
+                .save(output);
     }
 }

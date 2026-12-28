@@ -165,6 +165,16 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.gray_king.phase2", "Серый Король в ярости! Увядшие поднимаются из земли!");
             add("message.fablemech.gray_king.defeated", "Серый Король побеждён! Мотив Короны — твой.");
             add("tooltip.fablemech.crown_seed", "Семя нового цветка из короны Серого Короля. Пока дремлет — задел на будущие главы.");
+            // Fairytale building blocks (M11)
+            addBlock(ModBlocks.STARWOOD_STAIRS, "Ступени из звёздных досок");
+            addBlock(ModBlocks.STARWOOD_SLAB, "Плита из звёздных досок");
+            addBlock(ModBlocks.AMETHYST_SHINGLES, "Аметистовая черепица");
+            addBlock(ModBlocks.AMETHYST_SHINGLE_STAIRS, "Ступени из аметистовой черепицы");
+            addBlock(ModBlocks.AMETHYST_SHINGLE_SLAB, "Плита из аметистовой черепицы");
+            addBlock(ModBlocks.TOWER_BRICKS, "Башенные кирпичи");
+            addBlock(ModBlocks.TOWER_BRICK_STAIRS, "Ступени из башенных кирпичей");
+            addBlock(ModBlocks.TOWER_BRICK_SLAB, "Плита из башенных кирпичей");
+            addBlock(ModBlocks.MOON_LILY, "Лунная кувшинка");
             // Advancements (M10)
             add("advancements.fablemech.root.title", "Фейблмек");
             add("advancements.fablemech.root.description", "Открой Книгу чудес и услышь зов Поющего леса.");
@@ -339,6 +349,16 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.gray_king.phase2", "The Gray King is enraged! Wilted rise from the ground!");
             add("message.fablemech.gray_king.defeated", "The Gray King is defeated! The Motif of the Crown is yours.");
             add("tooltip.fablemech.crown_seed", "A seed of a new flower from the Gray King's crown. Dormant for now — a hook for future chapters.");
+            // Fairytale building blocks (M11)
+            addBlock(ModBlocks.STARWOOD_STAIRS, "Starwood Stairs");
+            addBlock(ModBlocks.STARWOOD_SLAB, "Starwood Slab");
+            addBlock(ModBlocks.AMETHYST_SHINGLES, "Amethyst Shingles");
+            addBlock(ModBlocks.AMETHYST_SHINGLE_STAIRS, "Amethyst Shingle Stairs");
+            addBlock(ModBlocks.AMETHYST_SHINGLE_SLAB, "Amethyst Shingle Slab");
+            addBlock(ModBlocks.TOWER_BRICKS, "Tower Bricks");
+            addBlock(ModBlocks.TOWER_BRICK_STAIRS, "Tower Brick Stairs");
+            addBlock(ModBlocks.TOWER_BRICK_SLAB, "Tower Brick Slab");
+            addBlock(ModBlocks.MOON_LILY, "Moon Lily");
             // Advancements (M10)
             add("advancements.fablemech.root.title", "Fablemech");
             add("advancements.fablemech.root.description", "Open the Book of Wonders and heed the call of the Singing Forest.");
@@ -471,6 +491,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.gray_king.title", "Серый Король");
             add("book.fablemech.codex.gray_king.text", "Пока серая броня цела, Король получает лишь 15% урона. Зажги все сердечные цветки — броня осыплется на 8 секунд, и он начнёт получать полный урон. Затем броня возвращается, а Король глушит часть цветков (в ярости — два). На половине здоровья впадает в ярость: призывает 3 Увядших и глушит цветки чаще. Награда: Мотив Короны, Семя Короны и сундук с лутом.");
             add("book.fablemech.codex.gray_king.hint", "Победи Серого Короля — и страница откроется.");
+            add("book.fablemech.codex.singing_forest.title", "Поющий лес");
+            add("book.fablemech.codex.singing_forest.text", "Лес ожил: аметистовые Звёздные древа и розовые сакуры, поляны розовых лепестков, пруды с лунными кувшинками и фонарями на столбах. В чаще прячутся Башня Звёздного шпиля и Хижина травницы с сундуками, а ещё дальше — Забытая мастерская. Из аметистовой черепицы, башенных кирпичей и звёздных досок можно строить свои башенки и домики.");
+            add("book.fablemech.codex.singing_forest.hint", "Открой Книгу чудес — и страница откроется.");
         } else {
             // UI
             add("book.fablemech.title", "Book of Wonders");
@@ -571,6 +594,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.gray_king.title", "Gray King");
             add("book.fablemech.codex.gray_king.text", "While his gray armor is whole, the King takes only 15% damage. Light all Heart Flowers — the armor shatters for 8 seconds and he takes full damage. Then the armor closes again and the King silences some flowers (two when enraged). At half health he enters a rage: he summons 3 Wilted and silences flowers more often. Rewards: Motif of the Crown, Crown Seed and a loot chest.");
             add("book.fablemech.codex.gray_king.hint", "Defeat the Gray King and this page will open.");
+            add("book.fablemech.codex.singing_forest.title", "Singing Forest");
+            add("book.fablemech.codex.singing_forest.text", "The forest is alive: amethyst Starwood trees and pink blossom cherries, petal meadows, ponds with Moon Lilies and lantern posts. The Starwood Spire and the Herbalist's Hut with their loot chests hide among the trees, with the Forgotten Workshop further afield. Amethyst Shingles, Tower Bricks and Starwood planks and stairs let you build your own towers and cottages.");
+            add("book.fablemech.codex.singing_forest.hint", "Open the Book of Wonders and this page will open.");
         }
     }
 }

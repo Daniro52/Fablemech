@@ -48,9 +48,12 @@ public final class ModBiomes {
         // Vegetation: giant and normal Starwoods, Glowbloom patches, grass, a few vanilla flowers and mushrooms.
         // Order matters: features shared with vanilla biomes must keep the same relative order,
         // otherwise Minecraft's feature sorter reports a "Feature order cycle" when generating chunks.
+        generation.addFeature(GenerationStep.Decoration.LAKES, ModPlacedFeatures.SINGING_PONDS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.STARWOOD_GIANT_TREES);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.STARWOOD_TREES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.PINK_BLOSSOM_TREES);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.GLOWBLOOM_PATCHES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SINGING_MEADOWS);
         BiomeDefaultFeatures.addDefaultFlowers(generation);
         BiomeDefaultFeatures.addForestGrass(generation);
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
@@ -62,15 +65,15 @@ public final class ModBiomes {
         spawns.addSpawn(MobCategory.CREATURE, new MobSpawnSettings.SpawnerData(EntityType.RABBIT, 4, 2, 3));
         BiomeDefaultFeatures.commonSpawns(spawns);
 
-        // Fairytale colours: mint fog and teal sky, emerald-turquoise grass and foliage, floating glow motes.
+        // Fairytale twilight colours: lavender fog and periwinkle sky, emerald-turquoise grass and foliage, glow motes.
         BiomeSpecialEffects effects = new BiomeSpecialEffects.Builder()
-                .fogColor(0xC7EFE6)
-                .skyColor(0x8FD3CE)
-                .waterColor(0x3FA7A0)
-                .waterFogColor(0x2E7F86)
+                .fogColor(0xC9C6F0)
+                .skyColor(0x8E9CE6)
+                .waterColor(0x41B8C6)
+                .waterFogColor(0x2C7F90)
                 .foliageColorOverride(0x4FC3A1)
                 .grassColorOverride(0x5BC8A6)
-                .ambientParticle(new AmbientParticleSettings(ParticleTypes.END_ROD, 0.0012F))
+                .ambientParticle(new AmbientParticleSettings(ParticleTypes.END_ROD, 0.0016F))
                 .build();
 
         context.register(SINGING_FOREST, new Biome.BiomeBuilder()

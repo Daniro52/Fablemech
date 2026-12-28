@@ -12,6 +12,12 @@
     "fablemech:tulip_mill",
     "fablemech:garden_automaton",
     "fablemech:story_spinner",
-    "fablemech:workshop_core"
+    "fablemech:workshop_core",
+    "fablemech:amethyst_shingles",
+    "fablemech:amethyst_shingle_stairs",
+    "fablemech:amethyst_shingle_slab",
+    "fablemech:tower_bricks",
+    "fablemech:tower_brick_stairs",
+    "fablemech:tower_brick_slab"
   ]
 }

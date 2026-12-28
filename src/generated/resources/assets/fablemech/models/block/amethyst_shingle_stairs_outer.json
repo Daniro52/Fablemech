@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "fablemech:block/amethyst_shingles",
+    "side": "fablemech:block/amethyst_shingles",
+    "top": "fablemech:block/amethyst_shingles"
+  }
+}

@@ -242,6 +242,37 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> CROWN_SEED = ITEMS.register("crown_seed",
             () -> new LoreItem(new Item.Properties(), "tooltip.fablemech.crown_seed"));
 
+    // ---------------------------------------------------------------------
+    // Fairytale building blocks (M11)
+    // ---------------------------------------------------------------------
+
+    public static final DeferredHolder<Item, Item> STARWOOD_STAIRS_ITEM = ITEMS.register("starwood_stairs",
+            () -> new BlockItem(ModBlocks.STARWOOD_STAIRS.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_SLAB_ITEM = ITEMS.register("starwood_slab",
+            () -> new BlockItem(ModBlocks.STARWOOD_SLAB.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> AMETHYST_SHINGLES_ITEM = ITEMS.register("amethyst_shingles",
+            () -> new BlockItem(ModBlocks.AMETHYST_SHINGLES.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> AMETHYST_SHINGLE_STAIRS_ITEM = ITEMS.register("amethyst_shingle_stairs",
+            () -> new BlockItem(ModBlocks.AMETHYST_SHINGLE_STAIRS.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> AMETHYST_SHINGLE_SLAB_ITEM = ITEMS.register("amethyst_shingle_slab",
+            () -> new BlockItem(ModBlocks.AMETHYST_SHINGLE_SLAB.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> TOWER_BRICKS_ITEM = ITEMS.register("tower_bricks",
+            () -> new BlockItem(ModBlocks.TOWER_BRICKS.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> TOWER_BRICK_STAIRS_ITEM = ITEMS.register("tower_brick_stairs",
+            () -> new BlockItem(ModBlocks.TOWER_BRICK_STAIRS.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> TOWER_BRICK_SLAB_ITEM = ITEMS.register("tower_brick_slab",
+            () -> new BlockItem(ModBlocks.TOWER_BRICK_SLAB.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> MOON_LILY_ITEM = ITEMS.register("moon_lily",
+            () -> new BlockItem(ModBlocks.MOON_LILY.get(), new Item.Properties()));
+
     private ModItems() {
     }
 }

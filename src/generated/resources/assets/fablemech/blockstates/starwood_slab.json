@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "fablemech:block/starwood_slab"
+    },
+    "type=double": {
+      "model": "fablemech:block/starwood_planks"
+    },
+    "type=top": {
+      "model": "fablemech:block/starwood_slab_top"
+    }
+  }
+}
