@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#fablemech:has_structure/elderroot_sanctuary",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "start_pool": "fablemech:elderroot_sanctuary/start",
+  "size": 1,
+  "start_height": {
+    "absolute": -10
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "use_expansion_hack": false,
+  "max_distance_from_center": 128
+}

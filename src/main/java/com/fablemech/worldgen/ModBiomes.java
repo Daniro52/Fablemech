@@ -45,13 +45,12 @@ public final class ModBiomes {
         BiomeDefaultFeatures.addDefaultOres(generation);
         BiomeDefaultFeatures.addDefaultSoftDisks(generation);
 
-        // Vegetation: giant and normal Starwoods, Glowbloom patches, grass, a few vanilla flowers and mushrooms.
+        // Vegetation: new voxel forest trees, koi gardens, ponds, Glowbloom patches, grass, flowers, mushrooms.
         // Order matters: features shared with vanilla biomes must keep the same relative order,
         // otherwise Minecraft's feature sorter reports a "Feature order cycle" when generating chunks.
         generation.addFeature(GenerationStep.Decoration.LAKES, ModPlacedFeatures.SINGING_PONDS);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.STARWOOD_GIANT_TREES);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.STARWOOD_TREES);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.PINK_BLOSSOM_TREES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SINGING_FOREST_TREES);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.KOI_GARDENS);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.GLOWBLOOM_PATCHES);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.SINGING_MEADOWS);
         BiomeDefaultFeatures.addDefaultFlowers(generation);

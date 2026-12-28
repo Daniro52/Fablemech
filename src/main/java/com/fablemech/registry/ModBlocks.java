@@ -150,6 +150,36 @@ public final class ModBlocks {
                     .isRedstoneConductor((state, level, pos) -> false)));
 
     /** Starwood sapling — grows into a normal Starwood tree (or a giant one when planted 2x2). */
+    /** Amber poplar leaves - golden canopy of the Sun Bonsai in the Singing Forest. */
+    public static final DeferredHolder<Block, Block> AMBER_LEAVES = BLOCKS.register("amber_leaves",
+            () -> new LeavesBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2F)
+                    .randomTicks()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, entityType) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isRedstoneConductor((state, level, pos) -> false)));
+
+    /** Ember poplar leaves - warm orange canopy of the Sun Bonsai in the Singing Forest. */
+    public static final DeferredHolder<Block, Block> EMBER_LEAVES = BLOCKS.register("ember_leaves",
+            () -> new LeavesBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2F)
+                    .randomTicks()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, entityType) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isRedstoneConductor((state, level, pos) -> false)));
+
     public static final DeferredHolder<Block, Block> STARWOOD_SAPLING = BLOCKS.register("starwood_sapling",
             () -> new SaplingBlock(ModTreeGrowers.STARWOOD, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)

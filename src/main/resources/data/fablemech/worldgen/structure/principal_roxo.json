@@ -1,13 +1,13 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#fablemech:has_structure/forgotten_workshop",
+  "biomes": "#fablemech:has_structure/principal_roxo",
   "step": "surface_structures",
   "terrain_adaptation": "beard_thin",
   "spawn_overrides": {},
-  "start_pool": "fablemech:forgotten_workshop/start",
+  "start_pool": "fablemech:principal_roxo/start",
   "size": 1,
   "start_height": {
-    "absolute": 0
+    "absolute": -1
   },
   "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "use_expansion_hack": false,

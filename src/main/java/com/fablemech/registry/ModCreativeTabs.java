@@ -35,6 +35,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.STARWOOD_WOOD.get().asItem());
                         output.accept(ModBlocks.STARWOOD_PLANKS.get().asItem());
                         output.accept(ModBlocks.STARWOOD_LEAVES.get().asItem());
+                output.accept(ModBlocks.AMBER_LEAVES.get().asItem());
+                output.accept(ModBlocks.EMBER_LEAVES.get().asItem());
                         output.accept(ModBlocks.STARWOOD_SAPLING.get().asItem());
                         // Glowbloom
                         output.accept(ModItems.GLOWBLOOM_SEEDS.get());

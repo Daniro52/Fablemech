@@ -75,9 +75,8 @@
     ],
     [
       "minecraft:glow_lichen",
-      "fablemech:starwood_giant_trees",
-      "fablemech:starwood_trees",
-      "fablemech:pink_blossom_trees",
+      "fablemech:singing_forest_trees",
+      "fablemech:koi_gardens",
       "fablemech:glowbloom_patches",
       "fablemech:singing_meadows",
       "minecraft:flower_default",

@@ -35,6 +35,8 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.STARWOOD_WOOD, "Звёздная древесина");
             addBlock(ModBlocks.STARWOOD_PLANKS, "Звёздные доски");
             addBlock(ModBlocks.STARWOOD_LEAVES, "Звёздная листва");
+            addBlock(ModBlocks.AMBER_LEAVES, "Янтарная листва");
+            addBlock(ModBlocks.EMBER_LEAVES, "Рыжая листва");
             addBlock(ModBlocks.STARWOOD_SAPLING, "Саженец звёздного древа");
             // Glowbloom
             addBlock(ModBlocks.GLOWBLOOM, "Светоцвет");
@@ -277,8 +279,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("advancements.fablemech.weave_tale.description", "Сплети первую сказку в Прялке сказок и забери её.");
             add("advancements.fablemech.living_tool.title", "Живой инструмент");
             add("advancements.fablemech.living_tool.description", "Смастери Живой инструмент — ключ и посох в одном.");
-            add("advancements.fablemech.workshop.title", "Забытая мастерская");
-            add("advancements.fablemech.workshop.description", "Найди серую арену в Поющем лесу и загляни в сундук мастерской.");
+            add("advancements.fablemech.workshop.title", "Святилище Старого корня");
+            add("advancements.fablemech.workshop.description", "Найди в Поющем лесу древнее дерево-остров с каменной ареной и загляни в сундук у его корней.");
             add("advancements.fablemech.gray_king.title", "Серый Король побеждён");
             add("advancements.fablemech.gray_king.description", "Зажги сердечные цветки, сломай серую броню и победи Серого Короля.");
             addBookTranslations(true);
@@ -304,6 +306,8 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.STARWOOD_WOOD, "Starwood Wood");
             addBlock(ModBlocks.STARWOOD_PLANKS, "Starwood Planks");
             addBlock(ModBlocks.STARWOOD_LEAVES, "Starwood Leaves");
+            addBlock(ModBlocks.AMBER_LEAVES, "Amber Leaves");
+            addBlock(ModBlocks.EMBER_LEAVES, "Ember Leaves");
             addBlock(ModBlocks.STARWOOD_SAPLING, "Starwood Sapling");
             // Glowbloom
             addBlock(ModBlocks.GLOWBLOOM, "Glowbloom");
@@ -546,8 +550,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("advancements.fablemech.weave_tale.description", "Weave your first tale at a Story Spinner and take it.");
             add("advancements.fablemech.living_tool.title", "Living Tool");
             add("advancements.fablemech.living_tool.description", "Craft the Living Tool — a wrench and a staff in one.");
-            add("advancements.fablemech.workshop.title", "Forgotten Workshop");
-            add("advancements.fablemech.workshop.description", "Find the gray arena in the Singing Forest and open the workshop chest.");
+            add("advancements.fablemech.workshop.title", "Elderroot Sanctuary");
+            add("advancements.fablemech.workshop.description", "Find the ancient tree-island with a stone arena in the Singing Forest and open the chest among its roots.");
             add("advancements.fablemech.gray_king.title", "Gray King Defeated");
             add("advancements.fablemech.gray_king.description", "Light the Heart Flowers, shatter the gray armor and defeat the Gray King.");
             addBookTranslations(false);
@@ -606,7 +610,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.living_tool.title", "Живой инструмент");
             add("book.fablemech.step.living_tool.hint", "Смастери Живой инструмент из Кристалла Сияния, двух латунных шестерён, Аметистовой линзы и доски Звёздного древа. ПКМ в воздухе переключает Ключ (настраивает и разбирает машины) и Посох (заряжается Сиянием у Светоцвета или Гриба-накопителя и бьёт магическим импульсом).");
             add("book.fablemech.step.gray_king.title", "Серый Король");
-            add("book.fablemech.step.gray_king.hint", "Отыщи в Поющем лесу Забытую мастерскую — серую каменную арену среди зелени. Вложи Кристалл Сияния в Сердце мастерской (ПКМ) — и пробудится Серый Король. Пока его серая броня цела, он почти не чувствует стали: зажги все четыре сердечных цветка на арене (ПКМ Очищающим порошком, Посохом с зарядом Сияния или подведи к ним Гул/Сияние) — и броня осыплется. Во второй фазе он призывает Увядших. Победи его — и получишь Мотив Короны.");
+            add("book.fablemech.step.gray_king.hint", "Отыщи в Поющем лесу Святилище Старого корня — огромное мшистое дерево-остров с древней каменной площадкой. Вложи Кристалл Сияния в Сердце мастерской в центре площадки (ПКМ) — и пробудится Серый Король. Пока его серая броня цела, он почти не чувствует стали: зажги все четыре сердечных цветка вокруг (ПКМ Очищающим порошком, Посохом с зарядом Сияния или подведи к ним Гул/Сияние) — и броня осыплется. Во второй фазе он призывает Увядших. Победи его — и получишь Мотив Короны.");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Мотив Ростка");
             add("book.fablemech.motif.sprout.text", "В нём звенит первое чудо: цветок, что раскрылся навстречу свету.");
@@ -622,7 +626,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.hint", "Заведи Мельницу-тюльпан или сорви свежий Турбинный тюльпан…");
             add("book.fablemech.motif.crown.title", "Мотив Короны");
             add("book.fablemech.motif.crown.text", "Корона из серой пыли, в которой всё же теплится искра прежнего сада.");
-            add("book.fablemech.motif.crown.hint", "Победи Серого Короля в Забытой мастерской.");
+            add("book.fablemech.motif.crown.hint", "Победи Серого Короля в Святилище Старого корня.");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Сказка о Первом Ростке");
             add("book.fablemech.tale.first_sprout.text", "О том, как росток и гудение сплелись впервые. Открывает рецепты Кристалла Сияния и Прививки Света.");
@@ -667,9 +671,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.module_haste.title", "Модуль Спешки");
             add("book.fablemech.codex.module_haste.text", "Техно-модуль для Живого инструмента: +50% к скорости добычи блоков. Крафт: Хрустальный тюльпан + 2 латунные шестерни. Вставляется в инструмент на верстаке; в инструменте помещаются и прививка, и модуль.");
             add("book.fablemech.codex.module_haste.hint", "Открывается «Сказкой о Ветре и Тюльпане».");
-            add("book.fablemech.codex.workshop.title", "Забытая мастерская");
-            add("book.fablemech.codex.workshop.text", "Арена в Поющем лесу: Сердце мастерской в центре и 4 сердечных цветка вокруг. В сундуке мастерской можно найти Книгу чудес, семена и луковицы. ПКМ по Сердцу мастерской с Кристаллом Сияния пробуждает Серого Короля и сбрасывает цветки; после победы Сердце снова спит, и бой можно повторить с новым Кристаллом.");
-            add("book.fablemech.codex.workshop.hint", "Найди Забытую мастерскую в Поющем лесу — её выдаёт серая каменная арена среди зелени.");
+            add("book.fablemech.codex.workshop.title", "Святилище Старого корня");
+            add("book.fablemech.codex.workshop.text", "Древняя арена в Поющем лесу: мшистый каменный остров с гигантским деревом-старцем, круглой площадкой, Сердцем мастерской в центре и 4 сердечными цветками вокруг. В сундуке у края площадки можно найти Книгу чудес, семена и луковицы. ПКМ по Сердцу мастерской с Кристаллом Сияния пробуждает Серого Короля и сбрасывает цветки; после победы Сердце снова спит, и бой можно повторить с новым Кристаллом.");
+            add("book.fablemech.codex.workshop.hint", "Найди Святилище Старого корня в Поющем лесу — его выдаёт огромное дерево на мшистом каменном острове.");
             add("book.fablemech.codex.heart_flower.title", "Сердечные цветки");
             add("book.fablemech.codex.heart_flower.text", "Зажигаются, когда накопят 20 Гула или 10 Сияния: подведи Медную жилу с Гулом или Светолиану/Светоцвет с Сиянием, либо напитай Посохом (ПКМ в режиме Посоха, до 10 Сияния за клик), либо просто очисти Очищающим порошком (ПКМ). ПКМ пустой рукой — запас. Когда горят все 4 — броня Серого Короля осыпается на 8 секунд.");
             add("book.fablemech.codex.heart_flower.hint", "Найди или получи Сердечный цветок — и страница откроется.");
@@ -677,7 +681,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.gray_king.text", "Пока серая броня цела, Король получает лишь 15% урона. Зажги все сердечные цветки — броня осыплется на 8 секунд, и он начнёт получать полный урон. Затем броня возвращается, а Король глушит часть цветков (в ярости — два). На половине здоровья впадает в ярость: призывает 3 Увядших и глушит цветки чаще. Награда: Мотив Короны, Семя Короны и сундук с лутом.");
             add("book.fablemech.codex.gray_king.hint", "Победи Серого Короля — и страница откроется.");
             add("book.fablemech.codex.singing_forest.title", "Поющий лес");
-            add("book.fablemech.codex.singing_forest.text", "Лес ожил: аметистовые Звёздные древа и розовые сакуры, поляны розовых лепестков, пруды с кувшинками и фонарями на столбах. В чаще прячутся Башня Звёздного шпиля и Хижина травницы с сундуками, а ещё дальше — Забытая мастерская. Из аметистовой черепицы, башенных кирпичей и звёздных досок можно строить свои башенки и домики.");
+            add("book.fablemech.codex.singing_forest.text", "Лес ожил и стал гуще: здесь растут огромные розовые сакуры, фиолетовые глицинии, багряные пагоды, лунные кольца, янтарные бонсаи и лесные старцы. Между ними прячутся пруды с кувшинками и фонарями, кой-сады с розовыми деревьями и японские мосты через воду. В чаще стоят Башня Звёздного шпиля, Хижина травницы, фиолетововерхий дом Principal Roxo и Святилище Старого корня — арена Серого Короля.");
             add("book.fablemech.codex.singing_forest.hint", "Открой Книгу чудес — и страница откроется.");
         } else {
             // UI
@@ -724,7 +728,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.living_tool.title", "The Living Tool");
             add("book.fablemech.step.living_tool.hint", "Craft a Living Tool from a Radiance Crystal, two Brass Gears, an Amethyst Lens and a Starwood Plank. Right-click in the air switches between Key (tunes and dismantles machines) and Staff (charges from Glowbloom or Glimmer Pod, strikes with a magic impulse).");
             add("book.fablemech.step.gray_king.title", "The Gray King");
-            add("book.fablemech.step.gray_king.hint", "Find the Forgotten Workshop in the Singing Forest — a gray stone arena among the green. Insert a Radiance Crystal into the Workshop Core (right-click) to awaken the Gray King. While his gray armor is whole, steel barely scratches him: light all four Heart Flowers in the arena (right-click with Purifying Dust, with a charged Staff, or feed them Hum/Radiance) — and the armor will shatter. In phase two he summons Wilted. Defeat him to claim the Motif of the Crown.");
+            add("book.fablemech.step.gray_king.hint", "Find Elderroot Sanctuary in the Singing Forest — a great mossy tree-island with an ancient stone platform. Insert a Radiance Crystal into the Workshop Core at the centre (right-click) to awaken the Gray King. While his gray armor is whole, steel barely scratches him: light all four Heart Flowers around it (right-click with Purifying Dust, with a charged Staff, or feed them Hum/Radiance) — and the armor will shatter. In phase two he summons Wilted. Defeat him to claim the Motif of the Crown.");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Motif of the Sprout");
             add("book.fablemech.motif.sprout.text", "It rings with the first wonder: a flower opening to the light.");
@@ -740,7 +744,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.text", "The wind that spins petal-blades and knows no Gray.");
             add("book.fablemech.motif.crown.title", "Motif of the Crown");
             add("book.fablemech.motif.crown.text", "A crown of gray dust with a spark of the old garden still smouldering inside.");
-            add("book.fablemech.motif.crown.hint", "Defeat the Gray King in the Forgotten Workshop.");
+            add("book.fablemech.motif.crown.hint", "Defeat the Gray King in Elderroot Sanctuary.");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Tale of the First Sprout");
             add("book.fablemech.tale.first_sprout.text", "Of how a sprout and a hum first wove together. Reveals the Radiance Crystal and Graft of Light recipes.");
@@ -785,9 +789,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.module_haste.title", "Module of Haste");
             add("book.fablemech.codex.module_haste.text", "A tech module for the Living Tool: +50% mining speed. Craft: Crystal Tulip + 2 Brass Gears. Install it into the tool at a crafting table; the tool can hold both a graft and a module.");
             add("book.fablemech.codex.module_haste.hint", "Revealed by the Tale of the Wind and the Tulip.");
-            add("book.fablemech.codex.workshop.title", "Forgotten Workshop");
-            add("book.fablemech.codex.workshop.text", "An arena in the Singing Forest: the Workshop Core in the centre and 4 Heart Flowers around it. The workshop chest holds the Book of Wonders, seeds and bulbs. Right-click the Workshop Core with a Radiance Crystal to awaken the Gray King and reset the flowers; after victory the Core sleeps again and the fight can be repeated with a new Crystal.");
-            add("book.fablemech.codex.workshop.hint", "Find the Forgotten Workshop in the Singing Forest — look for a gray stone arena among the green.");
+            add("book.fablemech.codex.workshop.title", "Elderroot Sanctuary");
+            add("book.fablemech.codex.workshop.text", "An ancient arena in the Singing Forest: a mossy stone island with a giant elder tree, a round platform, the Workshop Core in the centre and 4 Heart Flowers around it. The chest at the platform edge holds the Book of Wonders, seeds and bulbs. Right-click the Workshop Core with a Radiance Crystal to awaken the Gray King and reset the flowers; after victory the Core sleeps again and the fight can be repeated with a new Crystal.");
+            add("book.fablemech.codex.workshop.hint", "Find Elderroot Sanctuary in the Singing Forest — look for a huge tree on a mossy stone island.");
             add("book.fablemech.codex.heart_flower.title", "Heart Flowers");
             add("book.fablemech.codex.heart_flower.text", "They light up once they hold 20 Hum or 10 Radiance: run a Copper Vein with Hum or a Lightvine/Glowbloom with Radiance to them, feed them with the Staff (right-click in Staff mode, up to 10 Radiance per click), or simply cleanse them with Purifying Dust (right-click). Right-click empty-handed — charge. When all 4 burn, the Gray King's armor shatters for 8 seconds.");
             add("book.fablemech.codex.heart_flower.hint", "Find or obtain a Heart Flower and this page will open.");
@@ -795,7 +799,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.gray_king.text", "While his gray armor is whole, the King takes only 15% damage. Light all Heart Flowers — the armor shatters for 8 seconds and he takes full damage. Then the armor closes again and the King silences some flowers (two when enraged). At half health he enters a rage: he summons 3 Wilted and silences flowers more often. Rewards: Motif of the Crown, Crown Seed and a loot chest.");
             add("book.fablemech.codex.gray_king.hint", "Defeat the Gray King and this page will open.");
             add("book.fablemech.codex.singing_forest.title", "Singing Forest");
-            add("book.fablemech.codex.singing_forest.text", "The forest is alive: amethyst Starwood trees and pink blossom cherries, petal meadows, ponds with lily pads and lantern posts. The Starwood Spire and the Herbalist's Hut with their loot chests hide among the trees, with the Forgotten Workshop further afield. Amethyst Shingles, Tower Bricks and Starwood planks and stairs let you build your own towers and cottages.");
+            add("book.fablemech.codex.singing_forest.text", "The forest is alive and denser than ever: giant pink sakuras, violet wisteria, crimson pagodas, moon rings, amber bonsais and forest elders grow between lily ponds with lantern posts, koi gardens and Japanese cherry bridges. The Starwood Spire, the Herbalist's Hut, the purple-roofed house Principal Roxo and Elderroot Sanctuary — the Gray King's arena — hide among the trees. Amethyst Shingles, Tower Bricks and Starwood planks and stairs let you build your own towers and cottages.");
             add("book.fablemech.codex.singing_forest.hint", "Open the Book of Wonders and this page will open.");
         }
     }

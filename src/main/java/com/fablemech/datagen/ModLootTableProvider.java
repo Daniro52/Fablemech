@@ -59,6 +59,8 @@ public final class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.STARWOOD_SAPLING.get());
             add(ModBlocks.STARWOOD_LEAVES.get(), block ->
                     createLeavesDrops(block, ModBlocks.STARWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+            dropSelf(ModBlocks.AMBER_LEAVES.get());
+            dropSelf(ModBlocks.EMBER_LEAVES.get());
 
             // Hum machines (M2)
             dropSelf(ModBlocks.HAND_CRANK.get());

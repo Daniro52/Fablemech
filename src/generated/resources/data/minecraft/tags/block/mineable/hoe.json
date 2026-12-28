@@ -1,6 +1,8 @@
 {
   "values": [
     "fablemech:starwood_leaves",
+    "fablemech:amber_leaves",
+    "fablemech:ember_leaves",
     "fablemech:lightvine"
   ]
 }

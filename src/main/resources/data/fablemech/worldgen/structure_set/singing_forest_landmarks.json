@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "fablemech:starwood_spire",
+      "weight": 2
+    },
+    {
+      "structure": "fablemech:herbalist_hut",
+      "weight": 2
+    },
+    {
+      "structure": "fablemech:principal_roxo",
+      "weight": 4
+    },
+    {
+      "structure": "fablemech:elderroot_sanctuary",
+      "weight": 2
+    },
+    {
+      "structure": "fablemech:magenta_coil_tree",
+      "weight": 3
+    },
+    {
+      "structure": "fablemech:japanese_bridge",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 8,
+    "salt": 771123
+  }
+}

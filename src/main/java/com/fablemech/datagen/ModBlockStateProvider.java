@@ -54,6 +54,12 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile leavesModel = models().cubeAll("starwood_leaves", blockTexture(ModBlocks.STARWOOD_LEAVES.get()))
                 .renderType("minecraft:cutout_mipped");
         simpleBlockWithItem(ModBlocks.STARWOOD_LEAVES.get(), leavesModel);
+        ModelFile amberLeavesModel = models().cubeAll("amber_leaves", blockTexture(ModBlocks.AMBER_LEAVES.get()))
+                .renderType("minecraft:cutout_mipped");
+        simpleBlockWithItem(ModBlocks.AMBER_LEAVES.get(), amberLeavesModel);
+        ModelFile emberLeavesModel = models().cubeAll("ember_leaves", blockTexture(ModBlocks.EMBER_LEAVES.get()))
+                .renderType("minecraft:cutout_mipped");
+        simpleBlockWithItem(ModBlocks.EMBER_LEAVES.get(), emberLeavesModel);
 
         // Sapling: cross model (item model is generated in ModItemModelProvider)
         ModelFile saplingModel = models().cross("starwood_sapling", blockTexture(ModBlocks.STARWOOD_SAPLING.get()))

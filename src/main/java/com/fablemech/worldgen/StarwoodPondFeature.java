@@ -25,6 +25,12 @@ public class StarwoodPondFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        synchronized (ForestBuildLock.LOCK) {
+            return placeLocked(context);
+        }
+    }
+
+    private boolean placeLocked(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         BlockPos origin = context.origin();
         RandomSource random = context.random();
@@ -37,6 +43,21 @@ public class StarwoodPondFeature extends Feature<NoneFeatureConfiguration> {
         int rx = 4 + random.nextInt(4);
         int rz = 4 + random.nextInt(4);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        // Never carve a pond into trees, gardens, houses or any other structure.
+        if (ForestTemplatePlacer.intersectsStructure(level, new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                cx - rx - 3, waterY - 4, cz - rz - 3, cx + rx + 3, waterY + 6, cz + rz + 3))) {
+            return false;
+        }
+        for (int dx = -rx - 2; dx <= rx + 2; dx++) {
+            for (int dz = -rz - 2; dz <= rz + 2; dz++) {
+                for (int dy = -4; dy <= 6; dy++) {
+                    BlockState existing = level.getBlockState(cursor.set(cx + dx, waterY + dy, cz + dz));
+                    if (!ForestTemplatePlacer.isPondSafe(existing)) {
+                        return false;
+                    }
+                }
+            }
+        }
         int waterCells = 0;
 
         // 1) Water basin + rim

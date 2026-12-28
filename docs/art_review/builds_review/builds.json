@@ -238,5 +238,45 @@
     "meta_name": "",
     "region": "",
     "palette_size": 53
+  },
+  {
+    "fname": "koi-garden-1nyvt6uh.nbt",
+    "title": "Koi Garden",
+    "slug": "13-koi-garden",
+    "img": "13-koi-garden.png",
+    "size": [
+      782,
+      737
+    ],
+    "w": 24,
+    "h": 16,
+    "l": 21,
+    "blocks": 2323,
+    "author": "",
+    "desc": "",
+    "url": "",
+    "meta_name": "",
+    "region": "",
+    "palette_size": 48
+  },
+  {
+    "fname": "Japanese-bridge.nbt",
+    "title": "Japanese Bridge",
+    "slug": "14-japanese-bridge",
+    "img": "14-japanese-bridge.png",
+    "size": [
+      1130,
+      936
+    ],
+    "w": 17,
+    "h": 14,
+    "l": 51,
+    "blocks": 1586,
+    "author": "",
+    "desc": "Мост вырезан из исходного фрагмента 17×54×51 (в файле он вместе с руслом реки и берегами); для леса используется сам мост с прудами.",
+    "url": "",
+    "meta_name": "",
+    "region": "",
+    "palette_size": 20
   }
 ]

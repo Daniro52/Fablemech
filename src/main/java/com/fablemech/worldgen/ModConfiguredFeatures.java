@@ -46,7 +46,8 @@ public final class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> GLOWBLOOM_PATCH = key("glowbloom_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> STARWOOD_POND = key("starwood_pond");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SINGING_MEADOW = key("singing_meadow");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PINK_BLOSSOM_TREE = key("pink_blossom_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SINGING_FOREST_TREES = key("singing_forest_trees");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> KOI_GARDENS = key("koi_gardens");
 
     private ModConfiguredFeatures() {
     }
@@ -112,13 +113,9 @@ public final class ModConfiguredFeatures {
                         new WeightedStateProvider(meadowFlowers.build())))
         ));
 
-        // Pink blossom tree (vanilla cherry wood & leaves): a cherry-grove accent for the Singing Forest.
-        FeatureUtils.register(context, PINK_BLOSSOM_TREE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                BlockStateProvider.simple(Blocks.CHERRY_LOG),
-                new StraightTrunkPlacer(5, 2, 1),
-                BlockStateProvider.simple(Blocks.CHERRY_LEAVES),
-                new BlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 2)
-        ).ignoreVines().build());
+        // Singing Forest trees: voxel templates (BAM-style cherry trees, wisteria, pagoda, bonsai, elder).
+        FeatureUtils.register(context, SINGING_FOREST_TREES, ModFeatures.FOREST_TREES.get(), NoneFeatureConfiguration.INSTANCE);
+        // Rare koi garden decoration (pond + cherry tree + lanterns + fences).
+        FeatureUtils.register(context, KOI_GARDENS, ModFeatures.KOI_GARDEN.get(), NoneFeatureConfiguration.INSTANCE);
     }
 }

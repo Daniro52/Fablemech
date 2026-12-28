@@ -41,7 +41,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.STARWOOD_WOOD.get())
                 .add(ModBlocks.STARWOOD_PLANKS.get());
         tag(BlockTags.MINEABLE_WITH_HOE)
-                .add(ModBlocks.STARWOOD_LEAVES.get());
+                .add(ModBlocks.STARWOOD_LEAVES.get())
+                .add(ModBlocks.AMBER_LEAVES.get())
+                .add(ModBlocks.EMBER_LEAVES.get());
 
         tag(BlockTags.LOGS_THAT_BURN)
                 .add(ModBlocks.STARWOOD_LOG.get())
@@ -52,7 +54,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.PLANKS)
                 .add(ModBlocks.STARWOOD_PLANKS.get());
         tag(BlockTags.LEAVES)
-                .add(ModBlocks.STARWOOD_LEAVES.get());
+                .add(ModBlocks.STARWOOD_LEAVES.get())
+                .add(ModBlocks.AMBER_LEAVES.get())
+                .add(ModBlocks.EMBER_LEAVES.get());
         tag(BlockTags.SAPLINGS)
                 .add(ModBlocks.STARWOOD_SAPLING.get());
 

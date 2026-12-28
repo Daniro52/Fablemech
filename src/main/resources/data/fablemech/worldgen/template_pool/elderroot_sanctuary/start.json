@@ -1,11 +1,11 @@
 {
-  "name": "fablemech:forgotten_workshop/start",
+  "name": "fablemech:elderroot_sanctuary/start",
   "fallback": "minecraft:empty",
   "elements": [
     {
       "weight": 1,
       "element": {
-        "location": "fablemech:forgotten_workshop",
+        "location": "fablemech:elderroot_sanctuary",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
