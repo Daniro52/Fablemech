@@ -39,6 +39,11 @@ public final class ModCreativeTabs {
                         // Glowbloom
                         output.accept(ModItems.GLOWBLOOM_SEEDS.get());
                         output.accept(ModItems.GLOWBLOOM_PETALS.get());
+                        // Hum machines (M2)
+                        output.accept(ModItems.HAND_CRANK_ITEM.get());
+                        output.accept(ModItems.WINDMILL_ITEM.get());
+                        output.accept(ModItems.FLYWHEEL_ITEM.get());
+                        output.accept(ModItems.COPPER_VEIN_ITEM.get());
                     })
                     .build());
 

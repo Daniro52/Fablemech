@@ -2,6 +2,8 @@
   "values": [
     "fablemech:starwood_log",
     "fablemech:starwood_wood",
-    "fablemech:starwood_planks"
+    "fablemech:starwood_planks",
+    "fablemech:hand_crank",
+    "fablemech:windmill"
   ]
 }

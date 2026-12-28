@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "P": {
+      "item": "fablemech:starwood_planks"
+    }
+  },
+  "pattern": [
+    "BG",
+    "PP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:hand_crank"
+  }
+}

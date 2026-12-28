@@ -59,5 +59,21 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.GLOWBLOOM.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(stages[state.getValue(GlowbloomBlock.AGE)]).build());
+
+        // ---- Hum machines (M2) ----
+        ModelFile handCrankModel = models().cubeBottomTop("hand_crank",
+                modLoc("block/hand_crank_side"), modLoc("block/starwood_planks"), modLoc("block/hand_crank_top"));
+        simpleBlockWithItem(ModBlocks.HAND_CRANK.get(), handCrankModel);
+
+        ModelFile windmillModel = models().cubeBottomTop("windmill",
+                modLoc("block/windmill_side"), modLoc("block/starwood_planks"), modLoc("block/windmill_top"));
+        simpleBlockWithItem(ModBlocks.WINDMILL.get(), windmillModel);
+
+        ModelFile flywheelModel = models().cubeColumn("flywheel",
+                modLoc("block/flywheel_side"), modLoc("block/flywheel_top"));
+        simpleBlockWithItem(ModBlocks.FLYWHEEL.get(), flywheelModel);
+
+        // Copper vein uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/copper_vein.json)
+        simpleBlockWithItem(ModBlocks.COPPER_VEIN.get(), models().getExistingFile(modLoc("block/copper_vein")));
     }
 }

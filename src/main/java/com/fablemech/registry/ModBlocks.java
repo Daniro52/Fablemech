@@ -1,7 +1,11 @@
 package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
+import com.fablemech.block.CopperVeinBlock;
+import com.fablemech.block.FlywheelBlock;
 import com.fablemech.block.GlowbloomBlock;
+import com.fablemech.block.HandCrankBlock;
+import com.fablemech.block.WindmillBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
@@ -136,6 +140,43 @@ public final class ModBlocks {
                     .randomTicks()
                     .instabreak()
                     .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    // ---------------------------------------------------------------------
+    // Hum machines (M2)
+    // ---------------------------------------------------------------------
+
+    /** Hand Crank — right-click to push 20 Hum into an adjacent Flywheel or Copper Vein. */
+    public static final DeferredHolder<Block, Block> HAND_CRANK = BLOCKS.register("hand_crank",
+            () -> new HandCrankBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.0F, 3.0F)
+                    .sound(SoundType.WOOD)));
+
+    /** Windmill — passive Hum generator: 2 Hum/s with open sky, doubled above y=120. */
+    public static final DeferredHolder<Block, Block> WINDMILL = BLOCKS.register("windmill",
+            () -> new WindmillBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 3.0F)
+                    .sound(SoundType.WOOD)));
+
+    /** Flywheel — a 4000-Hum buffer. */
+    public static final DeferredHolder<Block, Block> FLYWHEEL = BLOCKS.register("flywheel",
+            () -> new FlywheelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.METAL)));
+
+    /** Copper Vein — the first Hum conduit. */
+    public static final DeferredHolder<Block, Block> COPPER_VEIN = BLOCKS.register("copper_vein",
+            () -> new CopperVeinBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(0.8F)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
                     .pushReaction(PushReaction.DESTROY)));
 
     private ModBlocks() {

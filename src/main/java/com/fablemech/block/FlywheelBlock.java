@@ -1,0 +1,40 @@
+package com.fablemech.block;
+
+import com.fablemech.blockentity.FlywheelBlockEntity;
+import com.fablemech.energy.HumEnergy;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Flywheel: a Hum buffer (see {@link FlywheelBlockEntity}). Right-click to see the stored Hum.
+ */
+public class FlywheelBlock extends Block implements EntityBlock {
+    public FlywheelBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FlywheelBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level.getBlockEntity(pos) instanceof FlywheelBlockEntity be) {
+            if (!level.isClientSide) {
+                HumEnergy.showHum(player, be.getHumStorage());
+            }
+            return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
+    }
+}

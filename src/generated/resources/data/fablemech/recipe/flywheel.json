@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    }
+  },
+  "pattern": [
+    "B B",
+    " G ",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:flywheel"
+  }
+}

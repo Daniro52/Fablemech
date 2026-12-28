@@ -1,0 +1,77 @@
+package com.fablemech.block;
+
+import com.fablemech.config.FablemechConfig;
+import com.fablemech.energy.HumEnergy;
+import com.fablemech.energy.IHumStorage;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Hand Crank: the first source of Hum.
+ * <p>
+ * Right-click to push {@code handCrankHumPerUse} Hum (20 by default) into an adjacent Hum storage:
+ * a Flywheel or a Copper Vein (which then carries the Hum further). Tries the clicked side first,
+ * then the other sides of the block.
+ */
+public class HandCrankBlock extends Block {
+    public HandCrankBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        IHumStorage target = findTarget(level, pos, hitResult.getDirection());
+        if (target == null) {
+            return InteractionResult.PASS;
+        }
+        int amount = FablemechConfig.HAND_CRANK_HUM_PER_USE.get();
+        int accepted = target.receiveHum(amount, false);
+        if (accepted <= 0) {
+            return InteractionResult.PASS;
+        }
+        HumEnergy.showHum(player, target);
+        level.playSound(null, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6F, 1.1F);
+        player.swing(InteractionHand.MAIN_HAND, true);
+        return InteractionResult.CONSUME;
+    }
+
+    @Nullable
+    private static IHumStorage findTarget(Level level, BlockPos pos, Direction preferred) {
+        IHumStorage first = findOnSide(level, pos, preferred);
+        if (first != null) {
+            return first;
+        }
+        for (Direction dir : Direction.values()) {
+            if (dir == preferred) {
+                continue;
+            }
+            IHumStorage storage = findOnSide(level, pos, dir);
+            if (storage != null) {
+                return storage;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static IHumStorage findOnSide(Level level, BlockPos pos, Direction dir) {
+        IHumStorage storage = HumEnergy.getStorage(level, pos.relative(dir), dir.getOpposite());
+        if (storage == null || !storage.canReceiveHum()) {
+            return null;
+        }
+        return storage.receiveHum(1, true) > 0 ? storage : null;
+    }
+}

@@ -61,5 +61,13 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.GLOWBLOOM.get());
         tag(BlockTags.FLOWERS)
                 .add(ModBlocks.GLOWBLOOM.get());
+
+        // Hum machines (M2): wooden machines are mined with an axe, metal ones with a pickaxe
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.HAND_CRANK.get())
+                .add(ModBlocks.WINDMILL.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.FLYWHEEL.get())
+                .add(ModBlocks.COPPER_VEIN.get());
     }
 }

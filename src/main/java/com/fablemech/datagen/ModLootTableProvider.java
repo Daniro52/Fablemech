@@ -56,6 +56,12 @@ public final class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.STARWOOD_LEAVES.get(), block ->
                     createLeavesDrops(block, ModBlocks.STARWOOD_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
+            // Hum machines (M2)
+            dropSelf(ModBlocks.HAND_CRANK.get());
+            dropSelf(ModBlocks.WINDMILL.get());
+            dropSelf(ModBlocks.FLYWHEEL.get());
+            dropSelf(ModBlocks.COPPER_VEIN.get());
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();

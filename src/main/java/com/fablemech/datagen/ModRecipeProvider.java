@@ -128,5 +128,45 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModBlocks.STARWOOD_WOOD.get())
                 .unlockedBy("has_starwood_wood", has(ModBlocks.STARWOOD_WOOD.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "starwood_planks_from_starwood_wood"));
+
+        // -----------------------------------------------------------------
+        // Hum machines (M2)
+        // -----------------------------------------------------------------
+
+        // Hand Crank: brass gear + brass handle (ingot) on a Starwood plank base
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HAND_CRANK_ITEM.get())
+                .pattern("BG")
+                .pattern("PP")
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
+
+        // Windmill: four Starwood sail planks around a brass gear
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.WINDMILL_ITEM.get())
+                .pattern("P P")
+                .pattern(" G ")
+                .pattern("P P")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
+
+        // Flywheel: four brass weights around a brass gear
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.FLYWHEEL_ITEM.get())
+                .pattern("B B")
+                .pattern(" G ")
+                .pattern("B B")
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
+
+        // Copper Vein: one copper ingot is drawn into three cable segments
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.COPPER_VEIN_ITEM.get(), 3)
+                .requires(Items.COPPER_INGOT)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output);
     }
 }

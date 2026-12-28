@@ -40,6 +40,12 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.GLOWBLOOM, "Светоцвет");
             addItem(ModItems.GLOWBLOOM_SEEDS, "Семена Светоцвета");
             addItem(ModItems.GLOWBLOOM_PETALS, "Лепестки Светоцвета");
+            // Hum machines (M2)
+            addBlock(ModBlocks.HAND_CRANK, "Ручной привод");
+            addBlock(ModBlocks.WINDMILL, "Ветряк");
+            addBlock(ModBlocks.FLYWHEEL, "Маховик");
+            addBlock(ModBlocks.COPPER_VEIN, "Медная жила");
+            add("message.fablemech.hum", "Гул: %s / %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -67,6 +73,12 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.GLOWBLOOM, "Glowbloom");
             addItem(ModItems.GLOWBLOOM_SEEDS, "Glowbloom Seeds");
             addItem(ModItems.GLOWBLOOM_PETALS, "Glowbloom Petals");
+            // Hum machines (M2)
+            addBlock(ModBlocks.HAND_CRANK, "Hand Crank");
+            addBlock(ModBlocks.WINDMILL, "Windmill");
+            addBlock(ModBlocks.FLYWHEEL, "Flywheel");
+            addBlock(ModBlocks.COPPER_VEIN, "Copper Vein");
+            add("message.fablemech.hum", "Hum: %s / %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config

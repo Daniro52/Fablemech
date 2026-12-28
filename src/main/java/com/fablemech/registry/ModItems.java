@@ -86,6 +86,19 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> STARWOOD_LEAVES_ITEM = ITEMS.register("starwood_leaves",
             () -> new BlockItem(ModBlocks.STARWOOD_LEAVES.get(), new Item.Properties()));
 
+    // Hum machines (M2)
+    public static final DeferredHolder<Item, Item> HAND_CRANK_ITEM = ITEMS.register("hand_crank",
+            () -> new BlockItem(ModBlocks.HAND_CRANK.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> WINDMILL_ITEM = ITEMS.register("windmill",
+            () -> new BlockItem(ModBlocks.WINDMILL.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> FLYWHEEL_ITEM = ITEMS.register("flywheel",
+            () -> new BlockItem(ModBlocks.FLYWHEEL.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> COPPER_VEIN_ITEM = ITEMS.register("copper_vein",
+            () -> new BlockItem(ModBlocks.COPPER_VEIN.get(), new Item.Properties()));
+
     private ModItems() {
     }
 }

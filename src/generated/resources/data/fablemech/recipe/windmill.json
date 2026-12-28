@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "P": {
+      "item": "fablemech:starwood_planks"
+    }
+  },
+  "pattern": [
+    "P P",
+    " G ",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:windmill"
+  }
+}

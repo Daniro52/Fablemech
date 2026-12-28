@@ -1,6 +1,7 @@
 package com.fablemech;
 
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.registry.ModBlockEntities;
 import com.fablemech.registry.ModBlocks;
 import com.fablemech.registry.ModCreativeTabs;
 import com.fablemech.registry.ModItems;
@@ -17,7 +18,7 @@ import terrablender.api.Regions;
 /**
  * Fablemech — a fairytale techno-magic mod.
  * <p>
- * M1: Singing Forest biome, Starwood trees and Glowbloom flowers.
+ * M2: the first Hum network — Hand Crank, Windmill, Flywheel and Copper Vein.
  */
 @Mod(Fablemech.MOD_ID)
 public final class Fablemech {
@@ -27,6 +28,7 @@ public final class Fablemech {
     public Fablemech(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, FablemechConfig.SPEC, "fablemech-common.toml");
