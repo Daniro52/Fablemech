@@ -1,9 +1,15 @@
 package com.fablemech.block;
 
 import com.fablemech.blockentity.GlowbloomBlockEntity;
+import com.fablemech.config.FablemechConfig;
+import com.fablemech.world.ChunkBloomData;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -12,6 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -75,5 +82,33 @@ public class GlowbloomBlock extends FableFlowerBlock {
             return null;
         }
         return (BlockEntityTicker<T>) (BlockEntityTicker<GlowbloomBlockEntity>) GlowbloomBlockEntity::serverTick;
+    }
+
+    /**
+     * Right-click with an empty hand: detailed status to explain why the flower is or isn't producing.
+     */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level instanceof ServerLevel serverLevel) {
+            int age = state.getValue(AGE);
+            int light = serverLevel.getMaxLocalRawBrightness(pos);
+            boolean water = hasWaterNearby(serverLevel, pos);
+            boolean day = serverLevel.getDayTime() % 24000L < 12542L;
+            int radiance = 0;
+            int capacity = FablemechConfig.GLOWBLOOM_BUFFER_CAPACITY.get();
+            if (serverLevel.getBlockEntity(pos) instanceof GlowbloomBlockEntity be) {
+                radiance = be.getRadianceStorage().getRadianceStored();
+                capacity = be.getRadianceStorage().getRadianceCapacity();
+            }
+            player.displayClientMessage(Component.translatable("message.fablemech.glowbloom_status",
+                    age, MAX_AGE, radiance, capacity, light,
+                    yesNo(water), yesNo(day),
+                    ChunkBloomData.getBloom(serverLevel, pos), ChunkBloomData.getGray(serverLevel, pos)), true);
+        }
+        return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+    }
+
+    private static Component yesNo(boolean value) {
+        return Component.translatable(value ? "message.fablemech.yes" : "message.fablemech.no");
     }
 }

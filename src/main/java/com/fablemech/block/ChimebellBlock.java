@@ -5,8 +5,15 @@ import com.fablemech.blockentity.FlywheelBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.energy.HumEnergy;
+import com.fablemech.world.ChunkBloomData;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -15,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -71,5 +79,35 @@ public class ChimebellBlock extends FableFlowerBlock {
             return null;
         }
         return (BlockEntityTicker<T>) (BlockEntityTicker<ChimebellBlockEntity>) ChimebellBlockEntity::serverTick;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level instanceof ServerLevel serverLevel) {
+            int age = state.getValue(AGE);
+            int radiance = 0;
+            int capacity = FablemechConfig.CHIMEBELL_BUFFER_CAPACITY.get();
+            if (serverLevel.getBlockEntity(pos) instanceof ChimebellBlockEntity be) {
+                radiance = be.getRadianceStorage().getRadianceStored();
+                capacity = be.getRadianceStorage().getRadianceCapacity();
+            }
+            boolean humSource = false;
+            for (Direction dir : Direction.values()) {
+                var storage = HumEnergy.getStorage(serverLevel, pos.relative(dir), dir.getOpposite());
+                if (storage != null && storage.canExtractHum() && storage.extractHum(1, true) > 0) {
+                    humSource = true;
+                    break;
+                }
+            }
+            player.displayClientMessage(Component.translatable("message.fablemech.chimebell_status",
+                    age, MAX_AGE, radiance, capacity,
+                    yesNo(hasNearbyMachine(serverLevel, pos)), yesNo(humSource),
+                    ChunkBloomData.getBloom(serverLevel, pos), ChunkBloomData.getGray(serverLevel, pos)), true);
+        }
+        return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+    }
+
+    private static Component yesNo(boolean value) {
+        return Component.translatable(value ? "message.fablemech.yes" : "message.fablemech.no");
     }
 }

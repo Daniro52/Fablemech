@@ -62,6 +62,11 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.radiance", "Сияние: %s / %s");
             add("message.fablemech.bloom", "Цветение: %s | Серость: %s");
             add("message.fablemech.resonator_status", "Гул: %s/%s | Сияние: %s/%s | Цветение: %s | Серость: %s");
+            add("message.fablemech.yes", "да");
+            add("message.fablemech.no", "нет");
+            add("message.fablemech.glowbloom_status", "Светоцвет %s/%s | Сияние: %s/%s | свет: %s (нужно 9+) | вода рядом: %s | день: %s | Цветение: %s | Серость: %s");
+            add("message.fablemech.chimebell_status", "Колокольчик %s/%s | Сияние: %s/%s | машина рядом: %s | источник Гула рядом: %s | Цветение: %s | Серость: %s");
+            add("message.fablemech.lantern_status", "Фонарь: Сияние %s/%s | горит: %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -111,6 +116,11 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.radiance", "Radiance: %s / %s");
             add("message.fablemech.bloom", "Bloom: %s | Gray: %s");
             add("message.fablemech.resonator_status", "Hum: %s/%s | Radiance: %s/%s | Bloom: %s | Gray: %s");
+            add("message.fablemech.yes", "yes");
+            add("message.fablemech.no", "no");
+            add("message.fablemech.glowbloom_status", "Glowbloom %s/%s | Radiance: %s/%s | light: %s (needs 9+) | water nearby: %s | day: %s | Bloom: %s | Gray: %s");
+            add("message.fablemech.chimebell_status", "Chimebell %s/%s | Radiance: %s/%s | machine nearby: %s | Hum source nearby: %s | Bloom: %s | Gray: %s");
+            add("message.fablemech.lantern_status", "Lantern: Radiance %s/%s | lit: %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config

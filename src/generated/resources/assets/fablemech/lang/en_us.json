@@ -34,10 +34,15 @@
   "item.fablemech.zinc_ingot": "Zinc Ingot",
   "itemGroup.fablemech": "Fablemech",
   "message.fablemech.bloom": "Bloom: %s | Gray: %s",
+  "message.fablemech.chimebell_status": "Chimebell %s/%s | Radiance: %s/%s | machine nearby: %s | Hum source nearby: %s | Bloom: %s | Gray: %s",
+  "message.fablemech.glowbloom_status": "Glowbloom %s/%s | Radiance: %s/%s | light: %s (needs 9+) | water nearby: %s | day: %s | Bloom: %s | Gray: %s",
   "message.fablemech.hand_crank.full": "Hand Crank: receiver is full (%s / %s)",
   "message.fablemech.hand_crank.no_target": "Hand Crank: no Hum receiver nearby",
   "message.fablemech.hand_crank.transferred": "Hand Crank: +%s Hum → receiver %s / %s",
   "message.fablemech.hum": "Hum: %s / %s",
+  "message.fablemech.lantern_status": "Lantern: Radiance %s/%s | lit: %s",
+  "message.fablemech.no": "no",
   "message.fablemech.radiance": "Radiance: %s / %s",
-  "message.fablemech.resonator_status": "Hum: %s/%s | Radiance: %s/%s | Bloom: %s | Gray: %s"
+  "message.fablemech.resonator_status": "Hum: %s/%s | Radiance: %s/%s | Bloom: %s | Gray: %s",
+  "message.fablemech.yes": "yes"
 }

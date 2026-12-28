@@ -34,10 +34,15 @@
   "item.fablemech.zinc_ingot": "Цинковый слиток",
   "itemGroup.fablemech": "Фейблмек",
   "message.fablemech.bloom": "Цветение: %s | Серость: %s",
+  "message.fablemech.chimebell_status": "Колокольчик %s/%s | Сияние: %s/%s | машина рядом: %s | источник Гула рядом: %s | Цветение: %s | Серость: %s",
+  "message.fablemech.glowbloom_status": "Светоцвет %s/%s | Сияние: %s/%s | свет: %s (нужно 9+) | вода рядом: %s | день: %s | Цветение: %s | Серость: %s",
   "message.fablemech.hand_crank.full": "Ручной привод: приёмник полон (%s / %s)",
   "message.fablemech.hand_crank.no_target": "Ручной привод: рядом нет приёмника Гула",
   "message.fablemech.hand_crank.transferred": "Ручной привод: +%s Гула → в приёмнике %s / %s",
   "message.fablemech.hum": "Гул: %s / %s",
+  "message.fablemech.lantern_status": "Фонарь: Сияние %s/%s | горит: %s",
+  "message.fablemech.no": "нет",
   "message.fablemech.radiance": "Сияние: %s / %s",
-  "message.fablemech.resonator_status": "Гул: %s/%s | Сияние: %s/%s | Цветение: %s | Серость: %s"
+  "message.fablemech.resonator_status": "Гул: %s/%s | Сияние: %s/%s | Цветение: %s | Серость: %s",
+  "message.fablemech.yes": "да"
 }
