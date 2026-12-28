@@ -5,7 +5,8 @@
 
 - [`index.html`](index.html) — пакет 1: растения и блоки мира;
 - [`starwood.html`](starwood.html) — Звёздное древо по референсам (два направления листвы + общая древесина);
-- [`proposed/cables_pipes_vines/index.html`](proposed/cables_pipes_vines/index.html) — примеры до внедрения: Медная жила и Ростовая труба по принципу IC2-кабеля, Светолиана-провода как в Immersive Engineering, макет новой механики Ростовой трубы (режимы концов + отдельный фильтр).
+- [`proposed/cables_pipes_vines/index.html`](proposed/cables_pipes_vines/index.html) — примеры до внедрения: Медная жила и Ростовая труба по принципу IC2-кабеля, Светолиана-провода как в Immersive Engineering, макет новой механики Ростовой трубы (режимы концов + отдельный фильтр);
+- [`proposed/lightvine_anchor/index.html`](proposed/lightvine_anchor/index.html) — варианты крепления Светолианы в виде механо-природного грибочка (3 варианта, примеры до внедрения).
 
 ## Пакет 1 — растения и блоки мира (внесён в игру)
 
