@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "fablemech:block/root_pipe_hub",
-    "root_pipe_hub": "fablemech:block/root_pipe_hub",
+    "hub": "fablemech:block/root_pipe_hub",
     "cable": "fablemech:block/root_pipe"
   },
   "elements": [

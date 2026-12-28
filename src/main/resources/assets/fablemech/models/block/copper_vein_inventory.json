@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "fablemech:block/copper_vein_hub",
-    "copper_vein_hub": "fablemech:block/copper_vein_hub",
+    "hub": "fablemech:block/copper_vein_hub",
     "cable": "fablemech:block/copper_vein"
   },
   "elements": [

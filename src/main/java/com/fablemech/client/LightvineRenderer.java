@@ -24,8 +24,10 @@ import java.util.List;
 public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEntity> {
     private static final ResourceLocation VINE_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "textures/block/lightvine_vine.png");
-    private static final int SEGMENTS = 20;
-    private static final double HALF_WIDTH = 0.085;
+    private static final int SEGMENTS = 28;
+    private static final double HALF_WIDTH = 0.13;
+    /** One 64x32 tile spans ~0.52 blocks so texels stay square (no stretching along the vine). */
+    private static final double U_SCALE = 1.9;
 
     public LightvineRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -159,7 +161,7 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
                     uz = uz / ul * HALF_WIDTH;
                     double[] ptA = {pts[s][0] - ux, pts[s][1] - uy, pts[s][2] - uz};
                     double[] ptB = {pts[s][0] + ux, pts[s][1] + uy, pts[s][2] + uz};
-                    double u = arc[s] * 1.15;
+                    double u = arc[s] * U_SCALE;
                     if (s > 0 && prevA != null) {
                         double nx = -pz, ny = 0.4, nz = px;
                         vertex(vc, pose, prevA, prevU, 0.0, nx, ny, nz);
