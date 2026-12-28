@@ -294,6 +294,50 @@ public final class FablemechConfig {
             .comment("Ticks needed to weave one tale (200 ticks = 10 seconds).")
             .defineInRange("storySpinnerWeaveTicks", 200, 1, 12000);
 
+    // ---------------------------------------------------------------------
+    // Living Tool & grafts (M8)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue LIVING_TOOL_RADIANCE_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of the Living Tool (staff mode charge).")
+            .defineInRange("livingToolRadianceCapacity", 100, 1, 100000);
+
+    public static final ModConfigSpec.IntValue LIVING_TOOL_CHARGE_PER_USE = BUILDER
+            .comment("Maximum Radiance drained from a Glowbloom or Glimmer Pod per staff right-click.")
+            .defineInRange("livingToolChargePerUse", 25, 1, 100000);
+
+    public static final ModConfigSpec.IntValue LIVING_TOOL_IMPULSE_COST = BUILDER
+            .comment("Radiance spent per magic impulse of the staff mode.")
+            .defineInRange("livingToolImpulseCost", 10, 0, 100000);
+
+    public static final ModConfigSpec.DoubleValue LIVING_TOOL_IMPULSE_DAMAGE = BUILDER
+            .comment("Magic damage dealt to each other enemy around the struck target by the staff impulse.")
+            .defineInRange("livingToolImpulseDamage", 2.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue LIVING_TOOL_IMPULSE_RADIUS = BUILDER
+            .comment("Radius (blocks) of the staff impulse around the struck target.")
+            .defineInRange("livingToolImpulseRadius", 3.0, 0.0, 16.0);
+
+    public static final ModConfigSpec.IntValue LIVING_TOOL_IMPULSE_GLOWING_SECONDS = BUILDER
+            .comment("Duration (seconds) of Glowing applied by the base staff impulse (0 = off).")
+            .defineInRange("livingToolImpulseGlowingSeconds", 4, 0, 120);
+
+    public static final ModConfigSpec.DoubleValue LIVING_TOOL_GRAFT_LIGHT_RADIUS_BONUS = BUILDER
+            .comment("Extra impulse radius granted by the Light graft.")
+            .defineInRange("livingToolGraftLightRadiusBonus", 2.0, 0.0, 16.0);
+
+    public static final ModConfigSpec.DoubleValue LIVING_TOOL_GRAFT_LIGHT_DAMAGE_BONUS = BUILDER
+            .comment("Extra impulse damage granted by the Light graft.")
+            .defineInRange("livingToolGraftLightDamageBonus", 2.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.IntValue LIVING_TOOL_GRAFT_LIGHT_GLOWING_SECONDS = BUILDER
+            .comment("Duration (seconds) of Glowing applied by the staff impulse with the Light graft.")
+            .defineInRange("livingToolGraftLightGlowingSeconds", 8, 0, 120);
+
+    public static final ModConfigSpec.DoubleValue LIVING_TOOL_HASTE_SPEED_MULTIPLIER = BUILDER
+            .comment("Mining speed multiplier granted by the Haste module.")
+            .defineInRange("livingToolHasteSpeedMultiplier", 1.5, 1.0, 10.0);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

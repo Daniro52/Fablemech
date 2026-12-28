@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "L": {
+      "item": "fablemech:amethyst_lens"
+    },
+    "P": {
+      "item": "fablemech:starwood_planks"
+    },
+    "R": {
+      "item": "fablemech:radiance_crystal"
+    }
+  },
+  "pattern": [
+    " R ",
+    "GLG",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:living_tool"
+  }
+}

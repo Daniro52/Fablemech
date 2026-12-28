@@ -330,5 +330,36 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.RADIANCE_CRYSTAL.get())
                 .unlockedBy("has_radiance_crystal", has(ModItems.RADIANCE_CRYSTAL.get()))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Living Tool & grafts (M8)
+        // -----------------------------------------------------------------
+
+        // Living Tool: a Radiance Crystal core in a Starwood-and-brass frame with an Amethyst Lens
+        // (the graft/module application recipes are special recipes, see recipe/*.json)
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.LIVING_TOOL.get())
+                .pattern(" R ")
+                .pattern("GLG")
+                .pattern(" P ")
+                .define('R', ModItems.RADIANCE_CRYSTAL.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('L', ModItems.AMETHYST_LENS.get())
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .unlockedBy("has_radiance_crystal", has(ModItems.RADIANCE_CRYSTAL.get()))
+                .save(output);
+
+        // [Tale of the First Sprout] Graft of Light: a Radiance Crystal wrapped in Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.GRAFT_LIGHT.get())
+                .requires(ModItems.RADIANCE_CRYSTAL.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get(), 2)
+                .unlockedBy("has_radiance_crystal", has(ModItems.RADIANCE_CRYSTAL.get()))
+                .save(output);
+
+        // [Tale of the Wind and the Tulip] Module of Haste: a Crystal Tulip set in two brass gears
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.MODULE_HASTE.get())
+                .requires(ModItems.CRYSTAL_TULIP.get())
+                .requires(ModItems.BRASS_GEAR.get(), 2)
+                .unlockedBy("has_crystal_tulip", has(ModItems.CRYSTAL_TULIP.get()))
+                .save(output);
     }
 }

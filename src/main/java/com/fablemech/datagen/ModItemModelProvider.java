@@ -53,5 +53,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RADIANCE_CRYSTAL.get());
         basicItem(ModItems.PURIFYING_DUST.get());
         basicItem(ModItems.CRYSTAL_TULIP.get());
+
+        // Living Tool & grafts (M8)
+        basicItem(ModItems.LIVING_TOOL.get());
+        basicItem(ModItems.GRAFT_LIGHT.get());
+        basicItem(ModItems.MODULE_HASTE.get());
     }
 }

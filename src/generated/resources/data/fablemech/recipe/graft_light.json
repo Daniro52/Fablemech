@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:radiance_crystal"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:graft_light"
+  }
+}

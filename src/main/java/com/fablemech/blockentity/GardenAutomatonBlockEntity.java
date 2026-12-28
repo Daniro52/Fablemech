@@ -44,6 +44,8 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
         }
     };
     private int scanCooldown;
+    /** Toggled with the Living Tool in key mode: when off, the automaton harvests but does not replant. */
+    private boolean replantEnabled = true;
 
     public GardenAutomatonBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GARDEN_AUTOMATON.get(), pos, state);
@@ -58,6 +60,16 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
 
     public ItemStackHandler getInventory() {
         return inventory;
+    }
+
+    public boolean isReplantEnabled() {
+        return replantEnabled;
+    }
+
+    public boolean toggleReplant() {
+        replantEnabled = !replantEnabled;
+        setChanged();
+        return replantEnabled;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, GardenAutomatonBlockEntity be) {
@@ -139,7 +151,7 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
 
         // Take one seed/bulb for replanting: prefer the fresh drops, otherwise the internal inventory.
         ItemStack seed = ItemStack.EMPTY;
-        if (seedItem != null) {
+        if (replantEnabled && seedItem != null) {
             for (ItemStack drop : drops) {
                 if (!drop.isEmpty() && drop.is(seedItem.asItem())) {
                     seed = drop.split(1);
@@ -206,6 +218,7 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.putInt("Hum", humStorage.getHumStored());
         tag.putInt("ScanCooldown", scanCooldown);
+        tag.putBoolean("ReplantEnabled", replantEnabled);
         tag.put("Inventory", inventory.serializeNBT(registries));
     }
 
@@ -214,6 +227,7 @@ public class GardenAutomatonBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         humStorage.setHumStored(tag.getInt("Hum"));
         scanCooldown = tag.getInt("ScanCooldown");
+        replantEnabled = !tag.contains("ReplantEnabled") || tag.getBoolean("ReplantEnabled");
         if (tag.contains("Inventory")) {
             inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         }

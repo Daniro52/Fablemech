@@ -41,6 +41,12 @@
       "titleKey": "book.fablemech.step.weave_tale.title",
       "hintKey": "book.fablemech.step.weave_tale.hint",
       "requiresAny": ["tale:first_sprout", "tale:gray_haze", "tale:wind_tulip"]
+    },
+    {
+      "id": "living_tool",
+      "titleKey": "book.fablemech.step.living_tool.title",
+      "hintKey": "book.fablemech.step.living_tool.hint",
+      "requires": ["flag:living_tool"]
     }
   ],
   "motifs": [
@@ -155,6 +161,27 @@
       "textKey": "book.fablemech.codex.story_spinner.text",
       "hintKey": "book.fablemech.codex.story_spinner.hint",
       "requiresAny": ["tale:first_sprout", "tale:gray_haze", "tale:wind_tulip"]
+    },
+    {
+      "id": "living_tool",
+      "titleKey": "book.fablemech.codex.living_tool.title",
+      "textKey": "book.fablemech.codex.living_tool.text",
+      "hintKey": "book.fablemech.codex.living_tool.hint",
+      "requires": ["flag:living_tool"]
+    },
+    {
+      "id": "graft_light",
+      "titleKey": "book.fablemech.codex.graft_light.title",
+      "textKey": "book.fablemech.codex.graft_light.text",
+      "hintKey": "book.fablemech.codex.graft_light.hint",
+      "requiresAny": ["tale:first_sprout"]
+    },
+    {
+      "id": "module_haste",
+      "titleKey": "book.fablemech.codex.module_haste.title",
+      "textKey": "book.fablemech.codex.module_haste.text",
+      "hintKey": "book.fablemech.codex.module_haste.hint",
+      "requiresAny": ["tale:wind_tulip"]
     }
   ]
 }

@@ -2,6 +2,8 @@ package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
 import com.fablemech.item.BookOfWondersItem;
+import com.fablemech.item.GraftItem;
+import com.fablemech.item.LivingToolItem;
 import com.fablemech.item.PurifyingDustItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -202,6 +204,22 @@ public final class ModItems {
     // Story Spinner block item
     public static final DeferredHolder<Item, Item> STORY_SPINNER_ITEM = ITEMS.register("story_spinner",
             () -> new BlockItem(ModBlocks.STORY_SPINNER.get(), new Item.Properties()));
+
+    // ---------------------------------------------------------------------
+    // Living Tool & grafts (M8)
+    // ---------------------------------------------------------------------
+
+    /** Living Tool — wrench/staff hybrid: modes toggled with right-click in the air, grafts via crafting. */
+    public static final DeferredHolder<Item, Item> LIVING_TOOL = ITEMS.register("living_tool",
+            () -> new LivingToolItem(new Item.Properties()));
+
+    /** Graft of Light — magic graft for the Living Tool (wider, stronger, longer-glowing staff impulse). */
+    public static final DeferredHolder<Item, Item> GRAFT_LIGHT = ITEMS.register("graft_light",
+            () -> new GraftItem(new Item.Properties(), "tooltip.fablemech.graft.light"));
+
+    /** Module of Haste — tech module for the Living Tool (+50% mining speed). */
+    public static final DeferredHolder<Item, Item> MODULE_HASTE = ITEMS.register("module_haste",
+            () -> new GraftItem(new Item.Properties(), "tooltip.fablemech.module.haste"));
 
     private ModItems() {
     }

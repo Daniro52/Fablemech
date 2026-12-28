@@ -5,6 +5,7 @@ import com.fablemech.registry.ModBlockEntities;
 import com.fablemech.registry.ModBlocks;
 import com.fablemech.registry.ModCreativeTabs;
 import com.fablemech.registry.ModItems;
+import com.fablemech.registry.ModRecipes;
 import com.fablemech.worldgen.SingingForestRegion;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -30,6 +31,7 @@ public final class Fablemech {
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
+        ModRecipes.RECIPE_SERIALIZERS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, FablemechConfig.SPEC, "fablemech-common.toml");
 

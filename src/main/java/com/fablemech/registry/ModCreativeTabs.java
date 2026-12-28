@@ -74,6 +74,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RADIANCE_CRYSTAL.get());
                         output.accept(ModItems.PURIFYING_DUST.get());
                         output.accept(ModItems.CRYSTAL_TULIP.get());
+                        // Living Tool & grafts (M8)
+                        output.accept(ModItems.LIVING_TOOL.get());
+                        output.accept(ModItems.GRAFT_LIGHT.get());
+                        output.accept(ModItems.MODULE_HASTE.get());
                     })
                     .build());
 

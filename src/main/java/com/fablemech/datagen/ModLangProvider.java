@@ -111,6 +111,35 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.spinner.no_motifs", "мотивов нет");
             add("message.fablemech.spinner.match", "складываются в сказку");
             add("message.fablemech.spinner.no_match", "не складываются в сказку");
+            // Living Tool & grafts (M8)
+            addItem(ModItems.LIVING_TOOL, "Живой инструмент");
+            addItem(ModItems.GRAFT_LIGHT, "Прививка Света");
+            addItem(ModItems.MODULE_HASTE, "Модуль Спешки");
+            add("message.fablemech.living_tool.mode_key", "Живой инструмент: режим Ключа");
+            add("message.fablemech.living_tool.mode_staff", "Живой инструмент: режим Посоха");
+            add("message.fablemech.living_tool.mode.key", "Ключ");
+            add("message.fablemech.living_tool.mode.staff", "Посох");
+            add("message.fablemech.living_tool.status", "Живой инструмент: режим %s | Сияние %s/%s | прививки: %s");
+            add("message.fablemech.living_tool.grafts.none", "нет");
+            add("message.fablemech.living_tool.full", "Живой инструмент уже заряжен полностью (%s/%s)");
+            add("message.fablemech.living_tool.source_empty", "Источник пуст — Сияния нет");
+            add("message.fablemech.living_tool.charged", "Заряд Сияния: %s/%s (+%s)");
+            add("message.fablemech.living_tool.no_charge", "Мало Сияния для импульса: %s/%s");
+            add("message.fablemech.living_tool.machine_status", "%s — %s");
+            add("message.fablemech.living_tool.energy_both", "Гул %s/%s | Сияние %s/%s");
+            add("message.fablemech.living_tool.energy_hum", "Гул %s/%s");
+            add("message.fablemech.living_tool.energy_radiance", "Сияние %s/%s");
+            add("message.fablemech.living_tool.dismantled", "Машина разобрана: %s");
+            add("message.fablemech.garden_automaton.replant_on", "Садовый автомат: пересадка растений включена");
+            add("message.fablemech.garden_automaton.replant_off", "Садовый автомат: пересадка растений выключена");
+            add("tooltip.fablemech.living_tool.mode", "Режим: %s");
+            add("tooltip.fablemech.living_tool.charge", "Сияние: %s/%s");
+            add("tooltip.fablemech.living_tool.hint_toggle", "ПКМ в воздухе — сменить Ключ/Посох; Shift+ПКМ — статус");
+            add("tooltip.fablemech.living_tool.hint_key", "Ключ: ПКМ по машине — настроить или осмотреть, Shift+ПКМ — разобрать");
+            add("tooltip.fablemech.living_tool.hint_staff", "Посох: ПКМ по Светоцвету или Грибу-накопителю — заряд; ЛКМ — импульс Сияния");
+            add("tooltip.fablemech.graft.light", "Прививка Света: импульс шире и сильнее, враги дольше светятся");
+            add("tooltip.fablemech.module.haste", "Модуль Спешки: +50% к скорости добычи");
+            add("tooltip.fablemech.graft.apply", "Соедини с Живым инструментом на верстаке");
             addBookTranslations(true);
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
@@ -210,6 +239,35 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.spinner.no_motifs", "no motifs");
             add("message.fablemech.spinner.match", "match a tale");
             add("message.fablemech.spinner.no_match", "match no tale");
+            // Living Tool & grafts (M8)
+            addItem(ModItems.LIVING_TOOL, "Living Tool");
+            addItem(ModItems.GRAFT_LIGHT, "Graft of Light");
+            addItem(ModItems.MODULE_HASTE, "Module of Haste");
+            add("message.fablemech.living_tool.mode_key", "Living Tool: Key mode");
+            add("message.fablemech.living_tool.mode_staff", "Living Tool: Staff mode");
+            add("message.fablemech.living_tool.mode.key", "Key");
+            add("message.fablemech.living_tool.mode.staff", "Staff");
+            add("message.fablemech.living_tool.status", "Living Tool: mode %s | Radiance %s/%s | grafts: %s");
+            add("message.fablemech.living_tool.grafts.none", "none");
+            add("message.fablemech.living_tool.full", "The Living Tool is already fully charged (%s/%s)");
+            add("message.fablemech.living_tool.source_empty", "The source is empty — no Radiance");
+            add("message.fablemech.living_tool.charged", "Radiance charge: %s/%s (+%s)");
+            add("message.fablemech.living_tool.no_charge", "Not enough Radiance for an impulse: %s/%s");
+            add("message.fablemech.living_tool.machine_status", "%s — %s");
+            add("message.fablemech.living_tool.energy_both", "Hum %s/%s | Radiance %s/%s");
+            add("message.fablemech.living_tool.energy_hum", "Hum %s/%s");
+            add("message.fablemech.living_tool.energy_radiance", "Radiance %s/%s");
+            add("message.fablemech.living_tool.dismantled", "Machine dismantled: %s");
+            add("message.fablemech.garden_automaton.replant_on", "Garden Automaton: replanting enabled");
+            add("message.fablemech.garden_automaton.replant_off", "Garden Automaton: replanting disabled");
+            add("tooltip.fablemech.living_tool.mode", "Mode: %s");
+            add("tooltip.fablemech.living_tool.charge", "Radiance: %s/%s");
+            add("tooltip.fablemech.living_tool.hint_toggle", "Right-click in the air — switch Key/Staff; Shift+right-click — status");
+            add("tooltip.fablemech.living_tool.hint_key", "Key: right-click a machine to tune or inspect, Shift+right-click to dismantle");
+            add("tooltip.fablemech.living_tool.hint_staff", "Staff: right-click a Glowbloom or Glimmer Pod to charge; left-click — Radiance impulse");
+            add("tooltip.fablemech.graft.light", "Graft of Light: wider, stronger impulse; enemies glow longer");
+            add("tooltip.fablemech.module.haste", "Module of Haste: +50% mining speed");
+            add("tooltip.fablemech.graft.apply", "Combine with the Living Tool at a crafting table");
             addBookTranslations(false);
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
@@ -248,6 +306,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.garden.hint", "Построй Садовый автомат да подведи к нему Гул — он сам соберёт и пересадит цветы, а Ростовая труба унесёт урожай в сундук.");
             add("book.fablemech.step.weave_tale.title", "Сплети сказку");
             add("book.fablemech.step.weave_tale.hint", "Поставь Прялку сказок, положи в неё два мотива, подведи 200 Гула и 100 Сияния — и через десять секунд родится сказка.");
+            add("book.fablemech.step.living_tool.title", "Живой инструмент");
+            add("book.fablemech.step.living_tool.hint", "Смастери Живой инструмент из Кристалла Сияния, двух латунных шестерён, Аметистовой линзы и доски Звёздного древа. ПКМ в воздухе переключает Ключ (настраивает и разбирает машины) и Посох (заряжается Сиянием у Светоцвета или Гриба-накопителя и бьёт магическим импульсом).");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Мотив Ростка");
             add("book.fablemech.motif.sprout.text", "В нём звенит первое чудо: цветок, что раскрылся навстречу свету.");
@@ -263,13 +323,13 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.hint", "Заведи Мельницу-тюльпан или сорви свежий Турбинный тюльпан…");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Сказка о Первом Ростке");
-            add("book.fablemech.tale.first_sprout.text", "О том, как росток и гудение сплелись впервые. Открывает рецепт Кристалла Сияния.");
+            add("book.fablemech.tale.first_sprout.text", "О том, как росток и гудение сплелись впервые. Открывает рецепты Кристалла Сияния и Прививки Света.");
             add("book.fablemech.tale.first_sprout.hint", "Сплети мотивы Ростка и Гудения в Прялке сказок.");
             add("book.fablemech.tale.gray_haze.title", "Сказка о Сером Тумане");
             add("book.fablemech.tale.gray_haze.text", "О тумане, что крадёт краски, и о лилии, что его переваривает. Открывает рецепт Очищающего порошка.");
             add("book.fablemech.tale.gray_haze.hint", "Сплети мотивы Серости и Ростка в Прялке сказок.");
             add("book.fablemech.tale.wind_tulip.title", "Сказка о Ветре и Тюльпане");
-            add("book.fablemech.tale.wind_tulip.text", "О цветке, что крутит турбину, и о ветре, что не знает Серости. Открывает рецепт Хрустального тюльпана.");
+            add("book.fablemech.tale.wind_tulip.text", "О цветке, что крутит турбину, и о ветре, что не знает Серости. Открывает рецепты Хрустального тюльпана и Модуля Спешки.");
             add("book.fablemech.tale.wind_tulip.hint", "Сплети мотивы Ветра и Гудения в Прялке сказок.");
             // Codex
             add("book.fablemech.codex.glowbloom.title", "Светоцвет");
@@ -296,6 +356,15 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.story_spinner.title", "Прялка сказок");
             add("book.fablemech.codex.story_spinner.text", "2 мотива + 200 Гула + 100 Сияния → сказка за 10 с. Сказка открывает рецепт и запись в Книге. ПКМ мотивом — вложить, ПКМ пустой рукой — забрать сказку, Shift+ПКМ — вернуть мотивы.");
             add("book.fablemech.codex.story_spinner.hint", "Сплети первую сказку — и страница откроется.");
+            add("book.fablemech.codex.living_tool.title", "Живой инструмент");
+            add("book.fablemech.codex.living_tool.text", "Гибрид гаечного ключа и посоха. ПКМ в воздухе — сменить режим (Ключ/Посох), Shift+ПКМ в воздухе — статус. Ключ: ПКМ по машине — осмотреть запас Гула/Сияния или переключить пересадку Садового автомата, Shift+ПКМ — разобрать машину в предмет. Посох: ПКМ по Светоцвету или Грибу-накопителю — впитать до 25 Сияния (буфер 100), ЛКМ — удар с магическим импульсом по врагам вокруг цели за 10 Сияния.");
+            add("book.fablemech.codex.living_tool.hint", "Смастери Живой инструмент — и страница откроется.");
+            add("book.fablemech.codex.graft_light.title", "Прививка Света");
+            add("book.fablemech.codex.graft_light.text", "Магическая прививка для Живого инструмента: импульс Посоха становится шире (радиус +2) и сильнее (+2 урона), а враги дольше светятся. Крафт: Кристалл Сияния + 2 лепестка Светоцвета. Вставляется в инструмент на верстаке: положи инструмент и прививку в любые ячейки.");
+            add("book.fablemech.codex.graft_light.hint", "Открывается «Сказкой о Первом Ростке».");
+            add("book.fablemech.codex.module_haste.title", "Модуль Спешки");
+            add("book.fablemech.codex.module_haste.text", "Техно-модуль для Живого инструмента: +50% к скорости добычи блоков. Крафт: Хрустальный тюльпан + 2 латунные шестерни. Вставляется в инструмент на верстаке; в инструменте помещаются и прививка, и модуль.");
+            add("book.fablemech.codex.module_haste.hint", "Открывается «Сказкой о Ветре и Тюльпане».");
         } else {
             // UI
             add("book.fablemech.title", "Book of Wonders");
@@ -323,6 +392,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.garden.hint", "Build a Garden Automaton and feed it Hum — it will harvest and replant flowers by itself, and a Root Pipe will carry the harvest into a chest.");
             add("book.fablemech.step.weave_tale.title", "Weave a Tale");
             add("book.fablemech.step.weave_tale.hint", "Place a Story Spinner, put two motifs into it, feed it 200 Hum and 100 Radiance — and in ten seconds a tale will be born.");
+            add("book.fablemech.step.living_tool.title", "The Living Tool");
+            add("book.fablemech.step.living_tool.hint", "Craft a Living Tool from a Radiance Crystal, two Brass Gears, an Amethyst Lens and a Starwood Plank. Right-click in the air switches between Key (tunes and dismantles machines) and Staff (charges from Glowbloom or Glimmer Pod, strikes with a magic impulse).");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Motif of the Sprout");
             add("book.fablemech.motif.sprout.text", "It rings with the first wonder: a flower opening to the light.");
@@ -338,13 +409,13 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.text", "The wind that spins petal-blades and knows no Gray.");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Tale of the First Sprout");
-            add("book.fablemech.tale.first_sprout.text", "Of how a sprout and a hum first wove together. Reveals the Radiance Crystal recipe.");
+            add("book.fablemech.tale.first_sprout.text", "Of how a sprout and a hum first wove together. Reveals the Radiance Crystal and Graft of Light recipes.");
             add("book.fablemech.tale.first_sprout.hint", "Weave the Motifs of the Sprout and the Hum at a Story Spinner.");
             add("book.fablemech.tale.gray_haze.title", "Tale of the Gray Haze");
             add("book.fablemech.tale.gray_haze.text", "Of the haze that steals colours, and the lily that digests it. Reveals the Purifying Dust recipe.");
             add("book.fablemech.tale.gray_haze.hint", "Weave the Motifs of the Gray and the Sprout at a Story Spinner.");
             add("book.fablemech.tale.wind_tulip.title", "Tale of the Wind and the Tulip");
-            add("book.fablemech.tale.wind_tulip.text", "Of the flower that spins the turbine, and the wind that knows no Gray. Reveals the Crystal Tulip recipe.");
+            add("book.fablemech.tale.wind_tulip.text", "Of the flower that spins the turbine, and the wind that knows no Gray. Reveals the Crystal Tulip and Module of Haste recipes.");
             add("book.fablemech.tale.wind_tulip.hint", "Weave the Motifs of the Wind and the Hum at a Story Spinner.");
             // Codex
             add("book.fablemech.codex.glowbloom.title", "Glowbloom");
@@ -371,6 +442,15 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.story_spinner.title", "Story Spinner");
             add("book.fablemech.codex.story_spinner.text", "2 motifs + 200 Hum + 100 Radiance → a tale in 10 s. A tale reveals a recipe and a Book entry. Right-click with a motif to insert it, right-click empty-handed to take the tale, Shift+right-click to return the motifs.");
             add("book.fablemech.codex.story_spinner.hint", "Weave your first tale and this page will open.");
+            add("book.fablemech.codex.living_tool.title", "Living Tool");
+            add("book.fablemech.codex.living_tool.text", "A hybrid of a wrench and a staff. Right-click in the air to switch mode (Key/Staff), Shift+right-click in the air for status. Key: right-click a machine to inspect its Hum/Radiance or toggle the Garden Automaton's replanting; Shift+right-click to dismantle a machine into an item. Staff: right-click a Glowbloom or Glimmer Pod to drain up to 25 Radiance (buffer 100); left-click to strike with a magic impulse that hits enemies around the target for 10 Radiance.");
+            add("book.fablemech.codex.living_tool.hint", "Craft a Living Tool and this page will open.");
+            add("book.fablemech.codex.graft_light.title", "Graft of Light");
+            add("book.fablemech.codex.graft_light.text", "A magic graft for the Living Tool: the staff impulse becomes wider (radius +2) and stronger (+2 damage), and enemies glow longer. Craft: Radiance Crystal + 2 Glowbloom petals. Install it into the tool at a crafting table: put the tool and the graft in any cells.");
+            add("book.fablemech.codex.graft_light.hint", "Revealed by the Tale of the First Sprout.");
+            add("book.fablemech.codex.module_haste.title", "Module of Haste");
+            add("book.fablemech.codex.module_haste.text", "A tech module for the Living Tool: +50% mining speed. Craft: Crystal Tulip + 2 Brass Gears. Install it into the tool at a crafting table; the tool can hold both a graft and a module.");
+            add("book.fablemech.codex.module_haste.hint", "Revealed by the Tale of the Wind and the Tulip.");
         }
     }
 }

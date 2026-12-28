@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:crystal_tulip"
+    },
+    {
+      "item": "fablemech:brass_gear"
+    },
+    {
+      "item": "fablemech:brass_gear"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:module_haste"
+  }
+}
