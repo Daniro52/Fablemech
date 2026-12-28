@@ -274,9 +274,6 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> TOWER_BRICK_SLAB_ITEM = ITEMS.register("tower_brick_slab",
             () -> new BlockItem(ModBlocks.TOWER_BRICK_SLAB.get(), new Item.Properties()));
 
-    public static final DeferredHolder<Item, Item> MOON_LILY_ITEM = ITEMS.register("moon_lily",
-            () -> new BlockItem(ModBlocks.MOON_LILY.get(), new Item.Properties()));
-
     private ModItems() {
     }
 }

@@ -93,7 +93,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.TOWER_BRICKS_ITEM.get());
                         output.accept(ModItems.TOWER_BRICK_STAIRS_ITEM.get());
                         output.accept(ModItems.TOWER_BRICK_SLAB_ITEM.get());
-                        output.accept(ModItems.MOON_LILY_ITEM.get());
                     })
                     .build());
 

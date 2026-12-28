@@ -16,7 +16,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 /**
  * A fairytale pond for the Singing Forest: an irregular water basin flush with the ground,
- * a mossy flowered rim, pink Moon Lilies and vanilla lily pads, and a lantern post or two.
+ * a mossy flowered rim, vanilla lily pads, and a lantern post or two.
  */
 public class StarwoodPondFeature extends Feature<NoneFeatureConfiguration> {
     public StarwoodPondFeature(Codec<NoneFeatureConfiguration> codec) {
@@ -87,7 +87,7 @@ public class StarwoodPondFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        // 2) Moon Lilies and vanilla lily pads on the water
+        // 2) Vanilla lily pads on the water
         int lilies = 4 + random.nextInt(4);
         for (int attempt = 0; attempt < lilies * 4 && lilies > 0; attempt++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
@@ -96,8 +96,7 @@ public class StarwoodPondFeature extends Feature<NoneFeatureConfiguration> {
             int lz = cz + (int) Math.round(Math.sin(angle) * radius * rz);
             cursor.set(lx, waterY + 1, lz);
             if (level.getBlockState(cursor).isAir() && level.getBlockState(cursor.below()).is(Blocks.WATER)) {
-                boolean moon = random.nextInt(100) < 60;
-                level.setBlock(cursor, (moon ? ModBlocks.MOON_LILY.get() : Blocks.LILY_PAD).defaultBlockState(), 2);
+                level.setBlock(cursor, Blocks.LILY_PAD.defaultBlockState(), 2);
                 lilies--;
             }
         }

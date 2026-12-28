@@ -189,8 +189,5 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.STARWOOD_SLAB.get(), models().getExistingFile(modLoc("block/starwood_slab")));
         doorBlockWithRenderType((DoorBlock) ModBlocks.STARWOOD_DOOR.get(),
                 modLoc("block/starwood_door_bottom"), modLoc("block/starwood_door_top"), "minecraft:cutout");
-
-        // Moon Lily uses a hand-written flat water-lily model (src/main/resources/assets/fablemech/models/block/moon_lily.json)
-        simpleBlock(ModBlocks.MOON_LILY.get(), models().getExistingFile(modLoc("block/moon_lily")));
     }
 }

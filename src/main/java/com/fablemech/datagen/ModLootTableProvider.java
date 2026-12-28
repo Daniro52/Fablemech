@@ -111,7 +111,6 @@ public final class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.STARWOOD_STAIRS.get());
             add(ModBlocks.STARWOOD_SLAB.get(), createSlabItemTable(ModBlocks.STARWOOD_SLAB.get()));
             add(ModBlocks.STARWOOD_DOOR.get(), createDoorTable(ModBlocks.STARWOOD_DOOR.get()));
-            dropSelf(ModBlocks.MOON_LILY.get());
 
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
