@@ -255,7 +255,8 @@ public final class ModBlocks {
             () -> new TulipMillBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.0F, 6.0F)
-                    .sound(SoundType.WOOD)));
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
 
     // ---------------------------------------------------------------------
     // Logistics (M5)
@@ -370,7 +371,8 @@ public final class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F, 3.0F)
-                    .sound(SoundType.WOOD)));
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()));
 
     /** Flywheel — a 4000-Hum buffer. */
     public static final DeferredHolder<Block, Block> FLYWHEEL = BLOCKS.register("flywheel",
