@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — Art pass: Звёздное древо по референсам</title>
+<style>
+  :root { --bg:#12181b; --panel:#1b2428; --panel2:#202b30; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; --brass:#c38f2f; --violet:#b99cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; background:radial-gradient(1200px 600px at 20% -10%, #2a2140 0%, var(--bg) 55%); color:var(--text); font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 10px; max-width:1280px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; color:var(--gold); font-weight:700; }
+  h2 { margin:30px 0 6px; font-size:19px; color:var(--teal); }
+  h3 { margin:18px 0 8px; font-size:15px; color:var(--gold); font-weight:600; }
+  p { margin:6px 0; }
+  .sub { color:var(--muted); max-width:960px; }
+  main { max-width:1280px; margin:0 auto; padding:0 28px; }
+  .notice { margin:14px 0 8px; padding:12px 14px; border-left:3px solid var(--brass); background:rgba(195,143,47,.10); border-radius:6px; max-width:1000px; }
+  .pairs { display:grid; grid-template-columns:repeat(auto-fill, minmax(430px, 1fr)); gap:14px; }
+  .pairs.two { grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); }
+  .pair { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .pair-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .pair-title { font-weight:600; font-size:14px; }
+  .pair-file { color:#7f979a; font:12px Consolas, monospace; }
+  .shots { display:flex; gap:8px; }
+  .shot { flex:1; background:#2a3237; border:1px solid #364248; border-radius:8px; padding:8px 4px; text-align:center; }
+  .shot img { width:96px; height:96px; image-rendering:pixelated; display:block; margin:0 auto 6px; background:#343c42; border-radius:4px; }
+  .shot .cap { font-size:11px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted); }
+  .shot.now .cap { color:#c9b282; }
+  .shot.a .cap { color:var(--violet); }
+  .shot.b .cap { color:#63e0c2; }
+  .shot.new .cap { color:var(--teal); }
+  .pair-note { font-size:13px; color:#c8d6d6; min-height:36px; }
+  .choices { display:flex; gap:6px; flex-wrap:wrap; }
+  .choice { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-size:12px; color:#cfdcdc; background:#1f2a2e; user-select:none; }
+  .choice input { accent-color:#8c73e8; margin:0; }
+  .choice.keep:has(input:checked) { border-color:#b79a55; background:rgba(195,143,47,.18); color:#ffe3a3; }
+  .choice.take:has(input:checked) { border-color:#8c73e8; background:rgba(140,115,232,.18); color:#e6dcff; }
+  .choice.takeb:has(input:checked) { border-color:#58b59f; background:rgba(111,240,214,.14); color:#c9fff2; }
+  .choice.tweak:has(input:checked) { border-color:#c9a94a; background:rgba(255,209,102,.12); color:#ffe6a8; }
+  .comment { width:100%; background:#151d20; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:13px "Segoe UI", sans-serif; min-height:32px; }
+  .summary-wrap { margin-top:18px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  #summary { width:100%; min-height:120px; background:#11181b; color:#d9e7e3; border:1px solid var(--line); border-radius:6px; padding:8px; font:12px Consolas, monospace; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0 4px; }
+  button { background:#2a3a40; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { background:#33484f; }
+  button.primary { background:#3a3260; border-color:#6b5bb5; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; margin:10px 0 4px; }
+  .tilecard { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+  .tilecard img { width:160px; height:160px; image-rendering:pixelated; border-radius:6px; background:#2e363b; display:block; margin:0 auto 6px; }
+  .tilecard span { font-size:12px; color:var(--muted); }
+  .stylebox { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-top:10px; }
+  .stylebox div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; color:#cfdcdc; }
+  .stylebox b { color:var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fablemech · Art pass — Звёздное древо по референсам</h1>
+  <p class="sub">Новая стилистика леса: тёплый янтарный ствол с волнистой резьбой и золотыми прожилками + светящаяся кристаллическая листва. <b>Это черновики — в игру пока ничего не внесено.</b></p>
+  <div class="stylebox">
+    <div><b>Ствол и доски:</b> тёплое янтарное дерево, тёмные борозды, волнистая резьба, золотые прожилки — как у исполинских деревьев на референсах 3 и 6.</div>
+    <div><b>Листва A «Аметист»:</b> фиолетово-сиреневая кристаллическая крона с белыми и розовыми кристаллическими бликами — как на референсах 1 и 6.</div>
+    <div><b>Листва B «Лунный ручей»:</b> глубокий бирюзовый лес с розовыми светящимися цветами и бирюзовыми бликами — как на референсе 3.</div>
+  </div>
+  <div class="notice">
+    Выбери направление для листвы и саженца (A или B) и оцени общую древесину. Можно отметить «Оставить старое», «Принять A», «Принять B», «Доработать» и дописать комментарий. Внизу — кнопка «Скопировать сводку».
+  </div>
+</header>
+<main>
+  <h2>Листва и саженец — выбери направление</h2>
+  <p class="sub">Вариант A — фиолетовый кристалл (ближе к референсам 1 и 6). Вариант B — бирюза с розовыми огоньками (референс 3). Оба используют общий янтарный ствол.</p>
+  <div id="foliage"></div>
+
+  <h2>Древесина (общая для обоих вариантов)</h2>
+  <p class="sub">Бревно, спил и доски — тёплый янтарный стиль для будущих построек в духе сказочных башенок с фиолетовыми крышами.</p>
+  <div id="wood"></div>
+
+  <h2>Как ляжет в мире (тайлы 2×2 блока)</h2>
+  <p class="sub">Проверка бесшовности: листва A, листва B, бревно, доски и спил.</p>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="summary-wrap">
+    <h3 style="margin-top:0">Сводка твоих решений</h3>
+    <p class="sub" style="margin-top:0">Нажми «Скопировать сводку» и вставь в чат.</p>
+    <textarea id="summary" readonly></textarea>
+    <div class="toolbar">
+      <button class="primary" id="copyBtn">Скопировать сводку</button>
+      <button id="clearBtn">Сбросить выбор</button>
+      <span id="copyStatus" class="sub"></span>
+    </div>
+  </div>
+</main>
+<script>
+const CUR = {"starwood_leaves.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACbklEQVR4nF2TP0hbURTGfze0SwmhuFiSKA0Z2uZJIa/gYEVsqfQP4WEQjOCjdItgulSkkEFxceumUKlDhwiNoIE0WEuhpDSICL5A8QUcQkp8CdXBIUinwu3Q3lvtme6fc777fec7V/SmkvLs6Bh/TzcAgWiIg8UlAfBo7ZXkb3hug3bZoX96DDNuAJBbWEGopFqxQiAaolNvARCzBqkVK6qeZr4g1Lovm5HtssPU6hw+gL3lDQAsO6FZmHGDRGKE9XcrAPSmklIVd+ot/D3dOFUXoQ5i1iDbkzN6r4BuXwvx7UcLleO5DQDaZQd/Tze+sBGhmS+I8OkvduWJtOwEMWsQez4NwPUHcc3Mcxt06i0sO0Fw2KSZL4hLZtzAy2bk6vOXIp68J4u5Eud74lRd/apiVsyVFKgUyoX+6TFqxcoFmgAHi0vixdaaHH88wvhEGns+TTFX0mCiL5uRlp3AqbqYcQPFoFNvEYiGNMhsZVNe7rpCMVfS+pv5gvAdLC6J3MKK9tayE7phSm9fNiM/bH3GqboATK3OEb5z4x8DgLAR0bpVWHZC0w1EQxdy1LD5lCWe29BJ6tKpulpru+wAcH/iIZ16i2eF17JrYOBPEwHOjo4JDpta8648kU/ujuqzsBFhb3mD4LCpQQF89nxa01YXvamk3G9914VhI4LnNjjd2RFDt2J6Os+OjvE5VZewEaF/ekwX2PNp3n/5SnDYxIwbetQBfvp9vFnf1E30Kc89t0EzXxBqr1wpl8qcj7fJKfFp8yPe/iHW7FNEtrYtnarL9uSM/m29qaT8f6ACV/14+4cEoiHaZYebo0MA/AadsD4KFN0+NwAAAABJRU5ErkJggg==", "starwood_sapling.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR4nO2SMUvDUBSFv4p7FsElHTI/E9CAuHV1CM4Ojt3q6tJCCYUOtTi6dRCNEteYQQcHQWgROmho66BYsS5u/gB9DjbQJC/FH+DZ3n3nfpx374N/FfIuNMuUs+fPh0jpXchrLjolKn6bq/trik4pA8yVZply8/RA9uSH1CxTapYpV6q7sjq8lCpIId1c8dsEXgiALgwmgxc6zTrlWgNdGHRbR4nnLKaJgReiC4NhcMtkCnHPTtjacQDopvwJwJQsO806LrA0/ibye3yZy6ytCg639zLDzCQAKNcavIU3uPstAC7Oj/Ge35UzywDiFAD9/oCod/dbHz0pV6lcY2y0bYG5sZ6o/QkQazZBnpQziGXbAoDx6+NcSK7ijzTP8wPSKG7KeVLyqQAAAABJRU5ErkJggg==", "starwood_log.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAADJ0lEQVR4nD3SS2tcZQDG8f95z/2cuSWTC5pEhUYTGrHQtKFeKiIiAWN1U1HpxstKXKhB6a7gxm8gqKu4CpTgQnAZCC7EqA2MUTRqJ5ho2maSmUnmzLm+7+tiwG/w8P89xkMLT+mFy48zfmaavd195h6b5eYXKyx/fJ0fftzm6N4hJ/fu8Nevv/HRJzf46dYvtO4eMvngJOtffY1QUrJ09WWyLEdJSbfbI89SLCHwfRclFbPz5xFCIO6v8OHy21gjIVHUJ+ocIyzXJS8KlFL4Z0Z5951rTJ6fo1wK0FoTRxG/39pCKUU/SVhrNijynH//2MEJQoQXligHPqZpIoRgrdlA5hmrK6sYhoFpWUzOzGIYAqkU2YiP47rMLVwcrOp3O6x+uYrWoJQkG/F54fpbPPPaFQC8wKder2EIgynts/vpOsc7exSFRBYFQmvNs0uLxHFCunvM/ucbfPbKMmYvI88LsjQlSTJs18MyBc3tn/GCgO3vN5FFjvArVUxT4HkO0ckpQeBTGq5Tr1XJshytNPV6DSUlR50Tzj1xiX6vx9mLF1BSImSWkaQZhmHgBQGmKVBScqd1TBD4jM1P8/qrLzL+6DS1Sok8L3A8l52tLUpDdUSRZXiOA4BpmXQ6JySnp2yub3B62iOOItaaDfI05vC4ixAGB7dvM//0k0hZIEzbRmlNkqS0D1tMTIwji5zLi8/hug6maQ3KByFD1RJxnDL1yAzt9gkyS7EwDIQwsG0b23GI45SgWkNrjZSSg80dxifuY/H9a3Q7ckBnmmitcfwA4YYh5cAnSdLBceKENOpRLYcIIdBApSdZeeMG3938BoDw4XE+eO9NSlMjiDSK0IDnubT+2Qdg+vlLzF84h675VIeGODhoYdo2S1dfIgg8DMNgrdnAEMZAIc1y8rzggZkZ4jhFK8Vas4HnOnTbbWq1MlGnzd1Wm6KQOJ436OIHWE4YkmY5rmsTR33GxobZ6+6RjfjkeYHreRwddbAc53/G3Y0GQ6nJ3mYDYVo2jm1h2xZhpUK3e8rf3zY4+2eKbvdxfY/R0WG8sIxtWTiOTblWQymFVyrzH7oqePJiU4JQAAAAAElFTkSuQmCC", "starwood_log_top.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACLklEQVR4nG2STU8TURSGn06nrZlOqXZaChZB1IIYhcDen8CmCxJJ3LPSGBb+AxMXbAwxrowbMWHhxq0rY4ILEyMRUBsjLZR2Sj9spx8zTAEXdS4dy0luMuc973POuTfjefhs9XR3L0+jZuDz+ziyLGZmbvFt6yde2YuiqhjVP0wmr/IjvYsaDuPxeDg+7jCZHEf+9Xufxw/uA5C4FMGJF2/fcRYJllLzIstVK1imxZOVl8iNWs0F94LxeBQAXS8JfSk1TzwYImtayH4f0kAk0gfH41EB/58/ffUagFEtSse2kbyytw8GuBzTXAdAUS4AsLK2DtBtMDVxrW9lBxiJRRmJdbWLQQWA4aFB4Z+du4P88cMGHY6E2Avvaz5GyjaxUIhMq82VoUH2CkWxxUG2jOQPBFzTHbiiBZgNJXiv2QCMxc8mO1u0my0kNTzAeREpW7wx0twLJWkmzvdYZhtJ8nYfUddLorB/WMIyLe7mTvhi5Ajm6mT0oqjn/10jMhhDmrwx7vpJDg7LtFptAcRyDfHt3B9geXGBm8lxpO2dtBB1vYRhNIQxoxf74HxPk08bn5Gqpe7qS6l5avW6MOwViq7TCy8vLgAQHR5CUlSVXLVC58gWhXyh6JrUmzuebLlEs24g+wMBLNMia1qMalFhWFlbdzVxdAcGkH0ynkerz083N79zenJMWNOoFA+Zm7vN180dwloEs9mi3WwyPT3F1naajm2jqCpKSGXi+hh/AX7DBULVmCghAAAAAElFTkSuQmCC", "starwood_planks.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACW0lEQVR4nK3QzW4bVRiA4ffMnDO2k3Gc1mlSpYUIIVaVegWsKFIJ4kfdsGLRO+qOLbdAUUuhlVAl7gCkdNM2Ik5sj5N4PDOev8w53+mCSwjPJTzqybOnXimFdQ7nhEE/AqV48esfPPjqCxQKFSgAxjdGrMuKN38fcfDZpwQKdJoVoKDrLJExJBeXBEGAc451VVMUJU4cG4M+yzTjdHLG6fEJm+ObGKPRy8slJjKEQUBbN5RVDYC1jlW6wovH48mzgs5aTBQhXsiynGG8gfr8x8eea1A/vfrNWys0bcvrl685/O4h1jpubG+xTHNm0xn7d/d5+fwVXx4+wGgNeLrOcp6co+fnS1ZZwfjmNp11vD+ZohSkeYFzjn68yWWaYa3jMs3YijdZZjl4j+710Fm6om07iixHRFjnBYNBj2RdYXSIF+HWzhgRoalrmrqm6yz9yHB6OvsfDn7+60+fZgWz6Zzd3Vt4PL0oIggUz5/+zuG3DzE6pLMOY0KO351w8MlHBEpR1i36/ckZVd0wHMZ4BVm+Roeaqm5wznE8+e8kMoZilbOzu8Pb4wlBGDDaGqLXxRovnnlxTr9nsE7oOksQKLyHEGjbKxDBipCtMqq6YbQVM50m1z/Qj374HlCEOmTy74Sjf464d/8ee7f3mM8T7tzZZ5Es+PjgLiLCs19e8M2jr2mblkG/h57MEoZxTNM01E2LtYIEIWfJgu3tEZPZnKooMYsLRAQRYXGxpCxrer0I3bVXpN0KL4JXChHHVdOwtzsmzXLKdUUcb7BILgBwTpjPFoyGm1Rldf2DD+Y8YIKtrHYYAAAAAElFTkSuQmCC"};
+const PROP = {"A": {"leaves": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACD0lEQVR4nG2TP2haURjFf08ymbVuUsigi27CG16nQLZ0aQdjoBDiElvSoThkCLwhtKMEEotYivAgYHWIi0KHQKdmuPS1y4vDEyoEp9gp5Tn26/Byb/3Tu1wu37nnnu985wLg90U8N5LjUiBFpyVOpiIAnhuJrvt9keNSICytxPzh6CxH5rFNOmUDsHeybnluJK/fvCRQMwCWSRIAlxc3NNtVRgqy2Q06H/e5vxMDTKdswnDM6Fbxxa+vKhjdKjYLhwRqRrNd5ftP6NVnHJcC2TtZtzS48/7bcgeYopOpSDpls721Q95OopVlsxsMrjpMpop0yqZ7XbY8NzLE1grlA9n5aYNAzRhcdQDoXpctvy8SqBnPDpP06jPCcMza8mXPjSQMx+Zy97psFZ2WaEWxBzXCcBy34LmR5O0kgYoZs9kNYxjAZBrvB7u1/9YTzXZ1QcHgqmOKAOenDQ52a+Y8b+pkqkgc7NbM628//DIvTqaK7a0dAPJ20nghQ5Gjs5zBoRMIMJ9CXXMyFZnH+H1ZwKANWibw3EhkKHJ/9y/CTqYiRaclnhvJ/V0c/5UJ6MwXnZb4fZGi01r4I1qB/j8JrcDvizTbVZN5PTbAxPfz1waXFzcmtWE4Zm0yVchQ5Pcj2CwcmvkCPH+Ro/A0bzmZikymil49NvXdp7wlP17Jk+KfGKilah/m5a70+eCF3v8Cq+hsbPV3wm4AAAAASUVORK5CYII=", "sapling": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABwUlEQVR4nIWTP2jbQBTGf9IYWgLCoYNMIINcCbsgdVCGdixZUjJ0yVICnps90CFj14Cb0KVLQ5YMzRDaoaWQxV4OgjU4jZEGg7CWFARNidfroN5Zlh36QBzv3/d99+4J/plt+ZKS2ZYvb2+kvL2Rsporm6mKr4d9DaLORBTffQQAhmpOBDgheG6A8gdiAkAcj9jrNPHcQANcD/t4boCZ5ZHhuQFOOGVLBJydXBHHI77+ONUxgPPjPlAQZXlkGGVJ73Z7xPGIRmONVrgETFUoJY3GGm8Pn5HlkQFgVJsBXr1uMhAT7SepwFkNNVCSCnrDDlkeGWZ5MEkq5liruSQVbL7Ynn0FJU+xl5kvLg8BGP8S+lTXmwFQss5OrgD08FRTfSUkSQXvDz4wEBPOj4tnN23Ll+Nun96wA8Bep6kbt58e8NL7Rn2luP/pxzZbOwGtcImtnUAPcmaB5M9i82zLl5dfpGyv1+Tn3SfaV7m5ISkrg33av5Pt9doMaLXerAayPDJsy5dvnv8mi1oA/KlNc/8FUIVH3WUerz7AefRQb92i2oUASoGyDWc89zPdC2Bbvtxwxhx1l3Xse1LHtUYLQf4CulrwW+LbZIQAAAAASUVORK5CYII="}, "B": {"leaves": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACDUlEQVR4nHWSP2haURSHvycdXYKYRSG+JovUwYIZOiWuhuAS7Wg6l6JuJYu6SDd161IayVRfIAgxU1EbWkKJwVdQXDTPDIVSkdpih7TD6SD34R96tnvPPef+znd+AJzLRBL9poSMouiZpLjjUQFI9Jui8ucykZBRFJbCMX94f/AcV0DH6fcBUN7a1RL9pjx7msAYmAAsN3EAZE+PuTgq8JHfXLuiy5/g9Pvotk3GHYs7o7GqYNyx2IiF2Wv8gJCH250UaqTy1q620nG5gZUraXdGg4cfivDmBr58I7YZZJ6D+nlUqWrq7r/hjkdFgdUzSdEzSZG6Zd9N5K8NfUVeot+Ubtvk0eMglydnWLmSJnVLCHmg9ZX11yki+TTd9gyqlug3JbYZxBiYqEIFDGDaGwLw/clLAA737xfyjoujwoKCy5MzOwnw9l2ZSD7N4f49297PzEOd9obYQFTXaW+I0+9j2hsSyadtmC+yGVwBfUWZQxXP79/KlbRRpaoBKBO5AjqtWEpTxaNKdfZGEZZff0Tq1oKNlbWV+9zxqEjdWtiEPY8UrgSglvKTPT1m3LFwBXSuXVG2x1XGHYvbnRRqG7XwGsbAxKFnknbh+tUr2/PAbKyQxx7vZ9hrG01t7YGCYQxMNmJhe78AtfAae8UbG1py8Imu16QVS2n6JCmqFgClRDlv3o0sheLkjkflHx0uWRhOzR66AAAAAElFTkSuQmCC", "sapling": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB4ElEQVR4nH2TP0hbURTGfy9UspSXpopQurQZLgYzVEgQOghdzFIQsavYLKW42NLFMWOgi1OnSgVpLUQbCorQyUqk0ETykDxqXn21hGaw8GyaGmgJeDroe4nG55nOPX++77vnngs+pisldWlJXVqiKyV+dYHOhvN+niZ5ml15XzZdKXH9VanL1N6GTO1tSDw7dybfCRjQlZJqxSRPk2rFxGVOLy9glgw2F3NeDOBN5TO6UvK7WEZXSjQXrVoxmbG3WOi/C8Uaa/fCAGRtw1NqlgwGh+54NcRvcsVNzthbmCUDfgRZexIlaxsnZ8Ap79Mbu+2BRMo5vj17TigeawO4hYkYDNr/uuZUSE5DsUbk4xwjk+OE4jEalqV5r+CypR889PxCcppC79hJwfw2Cec9R1++e3mgrcAp7+MsrZM+lbq5mINrQfo/ZQCIRN9CHX6+zEKxRogXwOkeNCxLc5bWPQWuvbMf8fTvDlejtwAYmRyH+W1Cj5M0LEsD0M7ftXNhZgdafD34w/3EDVIf2nNxmy81XSlZlbqkhvskNdznu86Bi4K6UjI70GJnbAiA49fLvkS+UnSl5NVokEr1iMxuj6/sSxW4NhE+9P1MXQC6UjIRPiSz2+PFVn5dJ3F8cCHIf25H5DqigFDCAAAAAElFTkSuQmCC"}, "log": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABwUlEQVR4nI2TsUsbcRTHP3dcUAxe0mgvnGIQNMtNohTM5BAHB6FTMrnVyaV0FHHs/+CiLhlKCp06dDA4NFCL4FAwUkq0lMqRYE9zRryYmOsQ8zPnneJ3+vK49/1937vvk7JTMXcqEaEhQfHQIm3EmDGGebdVIpPSRO1X5ZLFVzpWvc2H4l9Mu4WuKsjhPhkAfThMF/W6w9KsxnMgd4l5dgXAam6bsYmXvg+vGm1fzRiP3gsIlPOCOk1X8K7TF5F+USv8OAsQ6EF/SAIg3jPeec0RXFeVjkCldnPfNZH1NJl2i8rdeEGQ//xrYjsN+lzIzI0xP/2and0TogMSxUOLTEqjULJIxgf5vG+y/HaOtTfT6KqCabeQjfGoUDN7XlrPH5M2Ynz8VgUgt1cNXKRkaGFXVxUSQyGS8UFPHgolS4yhq4rIw9ZGlt0vR7zfPHh6iSsLCUy7RSal0ev00+ZXyj87zoTAQ3uruW2SxqgIVOn3RfASu8SXyHIep3ET2OQTeGyRQXjoVIZOony4ywM8nUgpPRlxE0Mhvp9ce65PDkm0m67nr9wqMsbIgOcixQ6WZjXPS0k9TG6v6rnS49Oaz+h/6kK1B+Y6TkQAAAAASUVORK5CYII=", "log_top": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TvUsDQRDFf8lddYYEDyIGIX6gBI4UInpYWASuMIVVsBHSaCOktbS2tBP/gpSiTQotAhYWIYqFhEAQFNMkEjgxxKsisdBd9u4S8MGyzOy8mbdv2YiznBh1+kNScZ3/7AIijlgzUyO1SMWH9820oflywaZ6kFzKp32E8l2X4tasjM+v2z4Fukp2LJNWeyCL51YbvH8d0WrfyJxjmVSbrhwaFQdi8sVDj0w6RiYdI2sbHO6dyrjadGUToUA2EDguLFK571AoPQGQtQ0W8k9U7juh66XiOtGgcQC57TceX2DF/l0iF0SnPySqPk216TIwa2RtQxIFsrbBwKxRbbrctj7DCsp33dCESchlEmEFxa1ZHMsk5m7SqHtcnXkAPNdhbQkadY+Yu4ljmT4PwgYAtzfzf7J7ABzsJwHY2UiFPAg1OL9uS7cbdc9HPLl8ZXc96auPqH9BlQfId9c0Td5bzUsPhJHiQEDTNBzLnEhOxXW/gnEfahzU+mjwq/5nV4f9AEc3079OfkQGAAAAAElFTkSuQmCC", "planks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABqUlEQVR4nK2Sv0sbYRjHP0nOu9QjEhoiCC521LmT3QqdBPciCPkDWsRFXO0gLaFWnQWXDrcVXEpxSHARjkNBCwdeBZHoy/kGg3fmNEg66PsmV8f0gS/cPT/eL8/z/WZ+Lr3uAti2RRzfoWJh6zdfK5PYtqVz/lmL8VKec5kwXsoDkHV9ietLal6DXC7Lu+UvRFECgOtLpj9+ouY1qHkNihZEUULReqy5vsQoj5iaYde75G3gIG86AJRHTAgcVI/K6xqQmRy1uwwQxuLMRO/V0nBqXxUv7aHUUHXnFDVniKtYFw5Omvp7rNg7nmjfc3F9x/rOdz7MvAfANHPMff6GcRq2KRce9ynkDT0UJQ8p1kLegMDRPfVDwVzgDH6DzN7Km67at/rjD4uzr7TG8Nwf/XmAbM1rUKluoFYuWmgv9PsjihIN15cI0UKI1pMP+rSXNx39r7Te9S5T7BOjL3T///dBKG+fNZVLwyxtH7M6P0Uob2nGPUdmD06aKBz5IaaZQ1zFGpW1TX7tnwNw5IdU1jbptO81jH+1rx+KNH2f9lHyAIGT8sjAN/gLBaTZE6yjklMAAAAASUVORK5CYII="};
+const TILED = {"leavesA": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACjElEQVR4nO2WMUgbURjHfzmKQyhkabYgCCYIiotyg50EBVGE2qGpUARBFMEWylGEDsWhFBwOoaaEhNBQEUIWHSShYMCltzyqYIgQTklAbrsupWmGLOlw3COJWfSGLnfL43jv9+777vu///sC45NT7eyOQUU0Mc0617cCyxY0QmW0+VP04izZHQOAo8MrTm7W6X288Erny/bnUaKDKpGwCoBenEWbP+X1200qognA4nD6TgBeeMWNLJXTuBYQiw2Rz6zyo2jIRZGwKrM7O0/c+bAXXgG4vhVMT2xREU1SOY2LGhwnmiwOp9GLs3Jx/svPvpl74QPjk1NtgMe/x4mEVRZm4oypQZlZLDZEoZTHsgWRsEq1lZG17XweyssAejfb30tSEU0KpTwA1VZGim1pK8hxwhFdP1Heh3/UC2vzp5hmXcLVVoaRgTWZkVNDHdOs9y3HffnAtw9/22NqUB6jWGxICgbAsp1xY1nvO+/+8ofySiqndWVQKOXlJMD+XpKNZV2+d9besgVeeWVjWZfRf0z/khFbtmBhJg7AmBqUtbw8MNj+PNqVmRdeAaSY4nM1wBFMI1QGkCYSHVQ5uVnnogZzTzdphMpyjRc+8GLqa7vaygAwMrDWZaMrL4P8eQK7bxwL7TxqrpJdoT2UV1zYFdT+XpLF4TSFUp6LGqw9y8rNAbbfr0rXc7P1wivuRHbHIJXTpGeDc2wAaZ/fjSRHh1fS9UyzjldesWzB5YFBVIXpia2u8/381ajM0LIFxwln85ObdVaW3nF2nsArH3Cv491P2S7TsGwh3ayf7TZCZTl64aUTLszEiZpq133uwr33uatwd/TC+/2A3w/4/YDfD/j9gN8P+P3Af+8H/gF7h9+JmyKUZQAAAABJRU5ErkJggg==", "leavesB": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACkElEQVR4nO2WP0gbURzHPx7ByQwiFiSCfzJJxeYgGWpByWqQIjRWKKJuhQ7GpZZMnY62i3brUlSkEL2C02UqpAallEPuBEOW3hkLxaJIWxIHXewQ75E/dpA3dLm3PI7f+9x7v/f7/b7v1zIUHb7SzCy6Y1OwbM4ODqkUS3S5p6gZDWsqjWZmAXj5cZXL15s0Dhleqf349OgZHYN9tA30AmBNpVEzGnOPZ9AdG4DWxcmmA8jwineybHqJHc4xOx42/bhtoFd4d6TnmuwyfADg7OCQnmScRO4XREO4pJidPqJg2VhTaUjE/um1LK8ABA2TIz1H//YyvN+D/Z8kwxEA1IwGIE7uxbZ2yPAtQ9Hhq8ZTHfd3srKxhu7Y5Ne3AHBHUxjxdnTH5m34AfPOLgXLvjEpb8MHGmE1o9Fq2QIOGib7bz5ANEQi94O5d0ugQcGyb7zS2/ItM98+XyXDEVFGd9WISBiASrEEwMn9FwDMjl/U2UemJ5DhlWx6qc6D/PqWMAKsbKwxpi0wO35BrPtrNamuR6VYQpZXxrSFJhHxjCPTEwAkwxERy3IiVrdOllegGo/a+g0aJl3uKYAQkY7BPpFwntJ5a2R4Jb++VYWjIdzRlPiJmtEoWLYQkcvXmxz3d+KOphjTFsib26gZDVleCRom954/EfW7srFG6+JkXfl4V3fydBmiIVa/97DDufBWhlfK1yplpAa48+WV0GxAeOZd7594t9jIi7ssH6gUSwQB3bHpScbr6tuIt5NY3hNxm3d2KXRXr7P8OyYSSYYXSlhOxAgapvCoUiwJNastHagqXZd7KmYZPgA17/lgH9S85x7c+J57m3qzDO/3A34/4PcDfj/g9wN+P+D3A/+9H/gLn/WxOx3x/7QAAAAASUVORK5CYII=", "log": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACIklEQVR4nO2WvWsTcRjHP/drQkvTJjWpF05pEGqWm0pFaKYOcXAQnJKpm04u4liko/+DS9slg6Tg5OBgKGLAiuIgNKKSVHzhSKipiSkmTcy5ND97XhovucHlnunhuftwzz08L18lvRA2F2IhWgrkd6sk9TCX9FnubBRIJVQZ+1D+wbXLGtVGlwf5Lxj1DlrQR2RqDDe8CIwLALTZAD1rNJqsLKk4Mbe86DnG/iEAq5lN5ubP2l48bHVtMf3CjPRH5YUtWsxKt9k2pd/70zOhCRnLvdm34cPy9gRO2IRfASB6orwHtab0taBvEO6IFwDl2tEfaj5tgYx6h/JxeU8zN7z49K1Nvdli3ITU8hxXFq/zZHuPmUmF/G6VVEIlV6gSj07z6KXBzdvL3L2xiBb0YdQ7uOVFv0YCWMuWSOphtp5XAMjsVBw34jC8oqsBUwv6iEX8xKPTlnnOFaqyjFrQJ+d5436a7cdvubf+Wj4blR/YhLeuxjDqHVIJ1fKnD9efUXxXGYQ65mUCf5dnNbNJXD8vF0rh4/eBHxuVlwnYNloxS7N11BfqZ6PyAk5vpH42TCM64QWcstGO5xlG3IgOeSV5MWTGIn5e7P20XC/hV+i2TUtX//IJ9HOTtovmhpc9sLKkWjKNawEyOxXLlSt9rfUtqxteRKbG5Py+en8g7/latkQqobL19PM/9YAb3tMDnh7w9ICnBzw94OkBTw/8dz3wG4Hrz+UYD+OGAAAAAElFTkSuQmCC", "log_top": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB3klEQVR4nO2Wv0scQRTHP7dntVkiLpwogUsiysGyhYhZLCwOtsgVqY40AZvYCLaW1pZ2wb/AMmhzhRYLV1jIKRZyHBwBJdfcBWGD4bJVghayw+wP724nRZp9sAwzO583b76zO+8V3MXph/6vP8y/nGKSNrRJ54/jC9bsiwd5kmw/g7/M6MXI2LhFsvIFWQGA7Vo5AhyeDdhYnxP9g5Pes85U+CkZdi2Tbm8oJrxabvPj9w7d3qkYcy0Tr+OnLq7Ca+GLMPKvl3dUygaVsoHt6Gx92hd9r+MLJ/EzVeVFAKHt1t/SuOhT374GwHZ03tSuaVz0E/LGz1yF19KcVN9/5+oGlpynJxyLW9qHl5XXZBm9js/QPMd2dAGGZjs6Q/Mcr+PT7N6LHfwrLxQ4PBskInzOqpXphAKqvFBgY30O1zIx/DXarYDjLwEA31qwsgDtVoDhr+FapnAkK6DKJw8QaJ6+BsB27gDY/FwC4MO7+cg8WX5VPhHAwUlPfK3tVhAB945u+bhaSl1UlY/chLI8gPhvi8WiODd5PH4ZqfAiF4QmO2l27yPgqMVV+UJaNhxnWRLSOF6Lp8pJ2lGpNiuvxSOfJJ+P2nlWPq8H8nogrwfyeiCvB/J6IK8H/ns98Ai3Vke5UD0PjAAAAABJRU5ErkJggg==", "planks": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB70lEQVR4nO2Wz2vTYBjHP21jUhc6iiUDYZd53M6e9CZ4GniXgtg/QJFdhlcFRSlO3Vnw4iE3YRcZO3R4EUrYYAqBxcEYdSFLsSxZs5XRHcb7LmlvCdiDeeCB99fn5YH3+b58C9+Wbw8BdF0jDE8R8ezTL9415tF1Ta7Z+z1ma2UO/IjZWpl4pOWLbdunbfu0rA6lUpH7z98SBBEAbdvnztOXtKwOLatDVYMgiKhql3vxTMsrxrQqK9ywDrnnmPjHAwCMaRUcE3FGrMu9kUjDF+Zn9OHYTf8wlKXFOTkxalNybO/35PiGfi0BNdf2iHNZeMU9CuXG1m5Xjm9Wr5rH7Z/x5+8pH9a+8GTxIQCqWqL+5j2v6o8z8cqe18eoXL5HpaxIKIjOE1VXygo4pjyzue1Sd0yy8hPvgcL3F3eH4r2aX3+z9OBWQuOj+o6vi8jCF1tWh0bzI+LJqhpSy3F9B0Eks237uG4P1+2RlVeEVoVG/eOBnAutbliHiernZq6PaT0tP/EeGPsHPP9k7JBRm2L5809eP1rA80/ohlc/Wlzjafji1m4XkTu2h6qWcI9CmY2VVdZ/HACwY3s0VlYZ9M9kZuWVUe1ubrvJ8mPaDaJzcMyExrPyE++BQu4Hcj+Q+4HcD+R+IPcDuR/47/3ABX81SW7Xblb1AAAAAElFTkSuQmCC"};
+
+const choices = {};
+
+const foliageItems = [
+  {
+    key: "leaves", title: "Звёздная листва", file: "starwood_leaves.png",
+    note: "A: плотная фиолетово-сиреневая кристаллическая листва с белыми/розовыми кристаллами и редкими тёплыми искрами. B: бирюзовые листья с розовыми цветами и яркими бликами."
+  },
+  {
+    key: "sapling", title: "Саженец Звёздного древа", file: "starwood_sapling.png",
+    note: "A: янтарный ствол и фиолетовая кристаллическая крона со светящимися подвесными бутонами. B: бирюзовая крона с розовыми цветами и светящимися каплями."
+  }
+];
+const woodItems = [
+  { key: "log", title: "Звёздное бревно", file: "starwood_log.png", note: "Тёплый янтарный ствол с волнистой резьбой, тёмными бороздами и светящимися золотыми прожилками." },
+  { key: "log_top", title: "Звёздное бревно · спил", file: "starwood_log_top.png", note: "Янтарные годовые кольца и фиолетовое кристаллическое сердце в центре." },
+  { key: "planks", title: "Звёздные доски", file: "starwood_planks.png", note: "Тёплые янтарные доски с волнистой текстурой, тёмными швами и латунными гвоздиками." }
+];
+
+function makeCard(item, mode) {
+  const card = document.createElement("div");
+  card.className = "pair";
+  const id = "c_" + item.key;
+  let shots, radios;
+  if (mode === "foliage") {
+    shots = `
+      <div class="shot now"><img src="${CUR[item.file]}" alt="сейчас"><div class="cap">Сейчас</div></div>
+      <div class="shot a"><img src="${PROP.A[item.key]}" alt="A"><div class="cap">Вариант A · аметист</div></div>
+      <div class="shot b"><img src="${PROP.B[item.key]}" alt="B"><div class="cap">Вариант B · бирюза</div></div>`;
+    radios = `
+      <label class="choice keep"><input type="radio" name="${id}" value="оставить старое"> Оставить старое</label>
+      <label class="choice take"><input type="radio" name="${id}" value="принять A (аметист)"> Принять A (аметист)</label>
+      <label class="choice takeb"><input type="radio" name="${id}" value="принять B (бирюза)"> Принять B (бирюза)</label>
+      <label class="choice tweak"><input type="radio" name="${id}" value="доработать"> Доработать</label>`;
+  } else {
+    shots = `
+      <div class="shot now"><img src="${CUR[item.file]}" alt="сейчас"><div class="cap">Сейчас</div></div>
+      <div class="shot new"><img src="${PROP[item.key]}" alt="вариант"><div class="cap">Вариант</div></div>`;
+    radios = `
+      <label class="choice keep"><input type="radio" name="${id}" value="оставить старое"> Оставить старое</label>
+      <label class="choice take"><input type="radio" name="${id}" value="принять вариант"> Принять вариант</label>
+      <label class="choice tweak"><input type="radio" name="${id}" value="доработать"> Доработать</label>`;
+  }
+  card.innerHTML = `
+    <div class="pair-head"><span class="pair-title">${item.title}</span><span class="pair-file">${item.file}</span></div>
+    <div class="shots">${shots}</div>
+    <div class="pair-note">${item.note}</div>
+    <div class="choices">${radios}</div>
+    <input class="comment" type="text" placeholder="Комментарий (необязательно)">
+  `;
+  card.querySelectorAll("input[type=radio]").forEach(r => {
+    r.addEventListener("change", () => {
+      choices[item.key] = { title: item.title, group: mode === "foliage" ? "Листва и саженец" : "Древесина", value: r.value, comment: card.querySelector(".comment").value.trim() };
+      updateSummary();
+    });
+  });
+  card.querySelector(".comment").addEventListener("input", () => {
+    if (choices[item.key]) {
+      choices[item.key].comment = card.querySelector(".comment").value.trim();
+      updateSummary();
+    }
+  });
+  return card;
+}
+
+function render() {
+  const fg = document.createElement("div"); fg.className = "pairs"; fg.id = "foliageGrid";
+  foliageItems.forEach(it => fg.appendChild(makeCard(it, "foliage")));
+  document.getElementById("foliage").appendChild(fg);
+  const wg = document.createElement("div"); wg.className = "pairs two";
+  woodItems.forEach(it => wg.appendChild(makeCard(it, "wood")));
+  document.getElementById("wood").appendChild(wg);
+
+  const tilesRoot = document.getElementById("tiles");
+  const tiledItems = [
+    ["leavesA", "Листва A (аметист) · 2×2"], ["leavesB", "Листва B (бирюза) · 2×2"],
+    ["log", "Бревно · 2×2"], ["planks", "Доски · 2×2"], ["log_top", "Спил · 2×2"]
+  ];
+  for (const [k, label] of tiledItems) {
+    const d = document.createElement("div"); d.className = "tilecard";
+    d.innerHTML = `<img src="${TILED[k]}" alt="${label}"><span>${label}</span>`;
+    tilesRoot.appendChild(d);
+  }
+}
+
+function updateSummary() {
+  const entries = Object.values(choices);
+  const lines = ["Звёздное древо (по референсам):"];
+  if (!entries.length) {
+    lines.push("  (пока ничего не отмечено)");
+  } else {
+    for (const e of entries) {
+      lines.push(`  - [${e.group}] ${e.title}: ${e.value}${e.comment ? " — " + e.comment : ""}`);
+    }
+  }
+  lines.push("");
+  lines.push("Общее направление и комментарии: ");
+  document.getElementById("summary").value = lines.join("\n");
+}
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const ta = document.getElementById("summary");
+  ta.select();
+  let ok = false;
+  try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) {}
+  if (!ok) { try { ok = document.execCommand("copy"); } catch (e) {} }
+  document.getElementById("copyStatus").textContent = ok ? "Сводка скопирована — вставь её в чат." : "Не удалось скопировать автоматически — выдели текст и скопируй вручную.";
+});
+document.getElementById("clearBtn").addEventListener("click", () => {
+  for (const k of Object.keys(choices)) delete choices[k];
+  document.querySelectorAll("input[type=radio]").forEach(r => r.checked = false);
+  document.querySelectorAll(".comment").forEach(c => c.value = "");
+  updateSummary();
+  document.getElementById("copyStatus").textContent = "";
+});
+
+render();
+updateSummary();
+
+// In-app preview occasionally drops image loads under a burst of many images; retry quietly.
+setInterval(() => {
+  for (const img of document.images) {
+    if (!img.complete || img.naturalWidth === 0) {
+      const s = img.src;
+      img.src = "";
+      img.src = s;
+    }
+  }
+}, 1200);
+</script>
+</body>
+</html>
