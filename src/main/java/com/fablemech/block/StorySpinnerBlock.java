@@ -107,10 +107,14 @@ public class StorySpinnerBlock extends Block implements EntityBlock {
         }
         int total = Math.max(1, FablemechConfig.STORY_SPINNER_WEAVE_TICKS.get());
         int percent = be.isWeaving() ? Math.min(100, be.getWeaveProgress() * 100 / total) : 0;
+        int motifCount = be.countMotifs();
+        Component matchText = Component.translatable(motifCount == 0
+                ? "message.fablemech.spinner.no_motifs"
+                : be.hasMatchingTale() ? "message.fablemech.spinner.match" : "message.fablemech.spinner.no_match");
         player.displayClientMessage(Component.translatable("message.fablemech.story_spinner_status",
                 be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
                 be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity(),
-                percent), true);
+                motifCount, matchText, percent), true);
         return InteractionResult.CONSUME;
     }
 

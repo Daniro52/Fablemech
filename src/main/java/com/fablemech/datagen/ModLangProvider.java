@@ -105,9 +105,12 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.tale_woven", "Сплетена сказка: %s");
             add("message.fablemech.purifying_dust.used", "Серость очищена! Цветение: %s | Серость: %s");
             add("message.fablemech.purifying_dust.no_gray", "Здесь нечего очищать: Серости нет");
-            add("message.fablemech.story_spinner_status", "Прялка сказок: Гул %s/%s | Сияние %s/%s | плетение: %s%%");
+            add("message.fablemech.story_spinner_status", "Прялка сказок: Гул %s/%s | Сияние %s/%s | мотивы: %s/3 (%s) | плетение: %s%%");
             add("message.fablemech.story_spinner.busy", "Прялка занята плетением — подожди");
             add("message.fablemech.story_spinner.motifs_returned", "Мотивы возвращены");
+            add("message.fablemech.spinner.no_motifs", "мотивов нет");
+            add("message.fablemech.spinner.match", "складываются в сказку");
+            add("message.fablemech.spinner.no_match", "не складываются в сказку");
             addBookTranslations(true);
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
@@ -201,9 +204,12 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.tale_woven", "Tale woven: %s");
             add("message.fablemech.purifying_dust.used", "Gray purified! Bloom: %s | Gray: %s");
             add("message.fablemech.purifying_dust.no_gray", "Nothing to purify here: no Gray");
-            add("message.fablemech.story_spinner_status", "Story Spinner: Hum %s/%s | Radiance %s/%s | weaving: %s%%");
+            add("message.fablemech.story_spinner_status", "Story Spinner: Hum %s/%s | Radiance %s/%s | motifs: %s/3 (%s) | weaving: %s%%");
             add("message.fablemech.story_spinner.busy", "The Story Spinner is busy weaving — wait");
             add("message.fablemech.story_spinner.motifs_returned", "Motifs returned");
+            add("message.fablemech.spinner.no_motifs", "no motifs");
+            add("message.fablemech.spinner.match", "match a tale");
+            add("message.fablemech.spinner.no_match", "match no tale");
             addBookTranslations(false);
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");

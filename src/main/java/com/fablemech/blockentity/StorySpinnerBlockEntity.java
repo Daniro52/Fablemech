@@ -144,6 +144,26 @@ public class StorySpinnerBlockEntity extends BlockEntity {
         return out;
     }
 
+    /**
+     * Number of motif slots currently occupied (0-3).
+     */
+    public int countMotifs() {
+        int count = 0;
+        for (int slot = 0; slot < MOTIF_SLOTS; slot++) {
+            if (!inventory.getStackInSlot(slot).isEmpty()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
+     * Whether the inserted motifs currently form a known tale.
+     */
+    public boolean hasMatchingTale() {
+        return findMatchingTale() != null;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, StorySpinnerBlockEntity be) {
         if (!(level instanceof ServerLevel)) {
             return;
