@@ -2,6 +2,8 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.FireflyLanternBlockEntity;
 import com.fablemech.energy.IRadianceStorage;
+import com.fablemech.menu.FableMenus;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -49,12 +51,9 @@ public class FireflyLanternBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof FireflyLanternBlockEntity be) {
-            if (!level.isClientSide) {
-                IRadianceStorage storage = be.getRadianceStorage();
-                player.displayClientMessage(Component.translatable("message.fablemech.lantern_status",
-                        storage.getRadianceStored(), storage.getRadianceCapacity(),
-                        Component.translatable(state.getValue(LIT) ? "message.fablemech.yes" : "message.fablemech.no")), true);
+        if (level.getBlockEntity(pos) instanceof FireflyLanternBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

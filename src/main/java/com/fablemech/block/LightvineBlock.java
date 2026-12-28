@@ -2,6 +2,8 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.energy.RadianceEnergy;
+import com.fablemech.menu.FableMenus;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -93,7 +95,9 @@ public class LightvineBlock extends Block implements EntityBlock {
             player.displayClientMessage(Component.translatable("message.fablemech.lightvine.links_cleared"), true);
             return InteractionResult.CONSUME;
         }
-        RadicalStatus.show(player, be);
+        if (player instanceof ServerPlayer serverPlayer) {
+            FableMenus.openInfo(serverPlayer, pos);
+        }
         return InteractionResult.CONSUME;
     }
 

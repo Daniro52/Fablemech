@@ -1,6 +1,7 @@
 package com.fablemech.block;
 
 import com.fablemech.blockentity.WorkshopCoreBlockEntity;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -78,11 +79,9 @@ public class WorkshopCoreBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof WorkshopCoreBlockEntity be) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.translatable(be.isActive()
-                        ? "message.fablemech.workshop_core.active"
-                        : "message.fablemech.workshop_core.asleep"), false);
+        if (level.getBlockEntity(pos) instanceof WorkshopCoreBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

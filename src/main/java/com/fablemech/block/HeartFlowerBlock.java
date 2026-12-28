@@ -2,6 +2,8 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.HeartFlowerBlockEntity;
 import com.fablemech.item.PurifyingDustItem;
+import com.fablemech.menu.FableMenus;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -94,12 +96,9 @@ public class HeartFlowerBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof HeartFlowerBlockEntity be) {
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.translatable("message.fablemech.heart_flower.status",
-                        Component.translatable(state.getValue(LIT) ? "message.fablemech.yes" : "message.fablemech.no"),
-                        be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
-                        be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity()), true);
+        if (level.getBlockEntity(pos) instanceof HeartFlowerBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

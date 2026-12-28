@@ -2,7 +2,9 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.RootPipeBlockEntity;
 import com.fablemech.item.GnomeFilterItem;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.registry.ModBlocks;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -205,16 +207,9 @@ public class RootPipeBlock extends Block implements EntityBlock {
             player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.filter_cleared"), true);
             return InteractionResult.CONSUME;
         }
-        Component modeText = Component.translatable(be.isExtract(face)
-                ? "message.fablemech.root_pipe.end_extract" : "message.fablemech.root_pipe.end_insert");
-        int filterSize = be.getFilter(face).size();
-        Component filterText = filterSize == 0
-                ? Component.translatable("message.fablemech.filter.none")
-                : Component.translatable("message.fablemech.root_pipe.filter_count", filterSize);
-        Component bufferText = be.getBuffer().isEmpty()
-                ? Component.translatable("message.fablemech.buffer.empty")
-                : Component.translatable("message.fablemech.buffer.count", be.getBuffer().getCount(), be.getBuffer().getHoverName());
-        player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.end_status", modeText, filterText, bufferText), true);
+        if (player instanceof ServerPlayer serverPlayer) {
+            FableMenus.openRootPipe(serverPlayer, pos);
+        }
         return InteractionResult.CONSUME;
     }
 }

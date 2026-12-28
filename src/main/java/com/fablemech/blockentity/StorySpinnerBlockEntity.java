@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -91,6 +92,83 @@ public class StorySpinnerBlockEntity extends BlockEntity {
 
     public ItemStackHandler getInventory() {
         return inventory;
+    }
+
+    /**
+     * GUI-facing handler: unlike the automation capability, it lets the player take motifs back out
+     * of slots 0-2 (only while not weaving) and blocks the output slot from manual insertion.
+     */
+    public IItemHandlerModifiable getGuiHandler() {
+        return new IItemHandlerModifiable() {
+            @Override
+            public void setStackInSlot(int slot, ItemStack stack) {
+                inventory.setStackInSlot(slot, stack);
+            }
+
+            @Override
+            public int getSlots() {
+                return INVENTORY_SIZE;
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return inventory.getStackInSlot(slot);
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (slot == OUTPUT_SLOT || !isItemValid(slot, stack) || isWeaving()) {
+                    return stack;
+                }
+                ItemStack existing = inventory.getStackInSlot(slot);
+                if (!existing.isEmpty()) {
+                    return stack;
+                }
+                if (!simulate) {
+                    inventory.setStackInSlot(slot, stack.copyWithCount(1));
+                }
+                return stack.getCount() > 1 ? stack.copyWithCount(stack.getCount() - 1) : ItemStack.EMPTY;
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (isWeaving()) {
+                    return ItemStack.EMPTY;
+                }
+                ItemStack existing = inventory.getStackInSlot(slot);
+                if (existing.isEmpty() || amount <= 0) {
+                    return ItemStack.EMPTY;
+                }
+                int count = Math.min(amount, existing.getCount());
+                ItemStack out = existing.copyWithCount(count);
+                if (!simulate) {
+                    ItemStack remainder = existing.copyWithCount(existing.getCount() - count);
+                    inventory.setStackInSlot(slot, remainder.isEmpty() ? ItemStack.EMPTY : remainder);
+                }
+                return out;
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return 1;
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return slot != OUTPUT_SLOT && stack.is(ModTags.Items.MOTIFS);
+            }
+        };
+    }
+
+    @Nullable
+    public static String taleIdFor(ItemStack stack) {
+        for (FableBookDef.TaleDef tale : FableBookDef.get().tales()) {
+            ItemStack sample = FableBookDef.get().stackFor(tale.item());
+            if (!sample.isEmpty() && ItemStack.isSameItemSameComponents(stack, sample)) {
+                return tale.id();
+            }
+        }
+        return null;
     }
 
     public boolean isWeaving() {

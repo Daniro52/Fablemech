@@ -73,6 +73,11 @@ public class TulipMillBlockEntity extends BlockEntity {
         return tulipHandler;
     }
 
+    /** Progress of the current Hum-to-Radiance operation (0..1). */
+    public float getProgress() {
+        return progress;
+    }
+
     public boolean hasFreshTulip() {
         return tulipHandler.getStackInSlot(0).is(ModItems.TURBINE_TULIP.get());
     }

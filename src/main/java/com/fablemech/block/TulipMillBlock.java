@@ -2,6 +2,7 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.progress.FableProgressData;
 import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
@@ -90,16 +91,9 @@ public class TulipMillBlock extends Block implements EntityBlock {
             }
             return InteractionResult.CONSUME;
         }
-        Component flower = Component.translatable(be.hasFreshTulip()
-                ? "message.fablemech.tulip.fresh"
-                : be.hasWiltedTulip() ? "message.fablemech.tulip.wilted" : "message.fablemech.tulip.empty");
-        boolean water = TulipMillBlockEntity.hasWaterNearby(serverLevel, pos, FablemechConfig.TULIP_MILL_WATER_RADIUS.get());
-        int bloom = ChunkBloomData.getBloom(serverLevel, pos);
-        int gray = ChunkBloomData.getGray(serverLevel, pos);
-        player.displayClientMessage(Component.translatable("message.fablemech.tulip_mill_status",
-                be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity(),
-                be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
-                yesNo(water), bloom, FablemechConfig.TULIP_MILL_MIN_BLOOM.get(), flower, gray), true);
+        if (player instanceof ServerPlayer serverPlayer) {
+            FableMenus.openTulipMill(serverPlayer, pos);
+        }
         return InteractionResult.CONSUME;
     }
 

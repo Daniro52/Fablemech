@@ -28,5 +28,10 @@ public final class ClientEntityRenderers {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.GNOME_FILTER.get(), GnomeFilterScreen::new);
+        event.register(ModMenus.TULIP_MILL.get(), TulipMillScreen::new);
+        event.register(ModMenus.GARDEN_AUTOMATON.get(), GardenAutomatonScreen::new);
+        event.register(ModMenus.STORY_SPINNER.get(), StorySpinnerScreen::new);
+        event.register(ModMenus.MACHINE_INFO.get(), MachineInfoScreen::new);
+        event.register(ModMenus.ROOT_PIPE.get(), RootPipeScreen::new);
     }
 }

@@ -1,10 +1,12 @@
 package com.fablemech.block;
 
 import com.fablemech.blockentity.ResonatorBlockEntity;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -44,12 +46,9 @@ public class ResonatorBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof ResonatorBlockEntity be) {
-            if (level instanceof ServerLevel serverLevel) {
-                player.displayClientMessage(Component.translatable("message.fablemech.resonator_status",
-                        be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
-                        be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity(),
-                        ChunkBloomData.getBloom(serverLevel, pos), ChunkBloomData.getGray(serverLevel, pos)), true);
+        if (level.getBlockEntity(pos) instanceof ResonatorBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

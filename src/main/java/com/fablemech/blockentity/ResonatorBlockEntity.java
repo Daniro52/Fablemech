@@ -47,6 +47,11 @@ public class ResonatorBlockEntity extends BlockEntity {
         return radianceStorage;
     }
 
+    /** Ticks accumulated towards the next conversion operation. */
+    public float getProgress() {
+        return progress;
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, ResonatorBlockEntity be) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;

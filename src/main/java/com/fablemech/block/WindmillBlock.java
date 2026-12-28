@@ -2,6 +2,8 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.WindmillBlockEntity;
 import com.fablemech.energy.HumEnergy;
+import com.fablemech.menu.FableMenus;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -41,9 +43,9 @@ public class WindmillBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof WindmillBlockEntity be) {
-            if (!level.isClientSide) {
-                HumEnergy.showHum(player, be.getHumStorage());
+        if (level.getBlockEntity(pos) instanceof WindmillBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

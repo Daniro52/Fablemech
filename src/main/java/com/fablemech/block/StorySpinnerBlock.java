@@ -3,6 +3,7 @@ package com.fablemech.block;
 import com.fablemech.blockentity.StorySpinnerBlockEntity;
 import com.fablemech.book.FableBookDef;
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.progress.FableProgressData;
 import com.fablemech.registry.ModTags;
 import net.minecraft.core.BlockPos;
@@ -93,28 +94,10 @@ public class StorySpinnerBlock extends Block implements EntityBlock {
             }
             return InteractionResult.CONSUME;
         }
-        // Not sneaking: if a finished tale is waiting, take it and record the discovery.
-        if (!be.isWeaving() && !be.getInventory().getStackInSlot(StorySpinnerBlockEntity.OUTPUT_SLOT).isEmpty()) {
-            String taleId = taleIdFor(be.getInventory().getStackInSlot(StorySpinnerBlockEntity.OUTPUT_SLOT));
-            ItemStack taken = be.takeTale();
-            if (!taken.isEmpty()) {
-                if (taleId != null && player instanceof ServerPlayer serverPlayer) {
-                    FableProgressData.recordTale(serverPlayer, taleId);
-                }
-                player.getInventory().placeItemBackInInventory(taken);
-            }
-            return InteractionResult.CONSUME;
+        // Plain right-click: open the themed Story Spinner GUI (motifs, tale slot, progress, energy).
+        if (player instanceof ServerPlayer serverPlayer) {
+            FableMenus.openStorySpinner(serverPlayer, pos);
         }
-        int total = Math.max(1, FablemechConfig.STORY_SPINNER_WEAVE_TICKS.get());
-        int percent = be.isWeaving() ? Math.min(100, be.getWeaveProgress() * 100 / total) : 0;
-        int motifCount = be.countMotifs();
-        Component matchText = Component.translatable(motifCount == 0
-                ? "message.fablemech.spinner.no_motifs"
-                : be.hasMatchingTale() ? "message.fablemech.spinner.match" : "message.fablemech.spinner.no_match");
-        player.displayClientMessage(Component.translatable("message.fablemech.story_spinner_status",
-                be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
-                be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity(),
-                motifCount, matchText, percent), true);
         return InteractionResult.CONSUME;
     }
 

@@ -1,6 +1,7 @@
 package com.fablemech.block;
 
 import com.fablemech.blockentity.GardenAutomatonBlockEntity;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.progress.FableProgressData;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
@@ -48,11 +49,9 @@ public class GardenAutomatonBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof GardenAutomatonBlockEntity be) {
-            if (level instanceof ServerLevel serverLevel) {
-                player.displayClientMessage(Component.translatable("message.fablemech.garden_automaton_status",
-                        be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
-                        ChunkBloomData.getBloom(serverLevel, pos), ChunkBloomData.getGray(serverLevel, pos)), true);
+        if (level.getBlockEntity(pos) instanceof GardenAutomatonBlockEntity) {
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openGardenAutomaton(serverPlayer, pos);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
