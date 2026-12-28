@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — редизайн машин: стили и мельницы (выбор)</title>
+<style>
+  :root { --bg:#12181b; --panel:#1b2428; --panel2:#202b30; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; --brass:#c38f2f; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 70px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 8px; max-width:1320px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:25px; color:var(--gold); }
+  h2 { margin:30px 0 8px; font-size:20px; color:var(--teal); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { margin:4px 0; font-size:17px; color:var(--gold); }
+  p { margin:7px 0; }
+  .sub { color:var(--muted); max-width:1040px; }
+  main { max-width:1320px; margin:0 auto; padding:0 28px; }
+  .notice { margin:14px 0 10px; padding:12px 14px; border-left:3px solid var(--brass); background:rgba(195,143,47,.10); border-radius:6px; max-width:1040px; }
+  .wide img, .tile img { width:100%; display:block; border-radius:9px; border:1px solid #26343a; }
+  .grid2 { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:12px; }
+  @media (max-width:980px) { .grid2 { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:7px; }
+  .card.chosen { border-color:#6bc7b3; box-shadow:0 0 0 1px rgba(127,242,208,.25); }
+  .desc { font-size:13.5px; color:#cfe0df; }
+  .palette { display:flex; gap:7px; flex-wrap:wrap; margin-top:2px; }
+  .swatch { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; color:var(--muted); }
+  .swatch i { width:13px; height:13px; border-radius:3px; display:inline-block; border:1px solid rgba(255,255,255,.15); }
+  .choose { display:inline-flex; align-items:center; gap:6px; margin-top:2px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; cursor:pointer; font-size:13px; background:#1f2a2e; user-select:none; }
+  .choose input { accent-color:#61c9b7; }
+  .summary-wrap { margin-top:22px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; max-width:900px; }
+  #summary { width:100%; min-height:90px; background:#11181b; color:#d9e7e3; border:1px solid var(--line); border-radius:6px; padding:8px; font:13px Consolas, monospace; }
+  .toolbar { display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  button { background:#2a3a40; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button.primary { background:#2f5c55; border-color:#48877c; }
+  ul { margin:6px 0 0 20px; padding:0; }
+  li { margin:2px 0; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); background:var(--panel2); color:#cfe0df; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Редизайн функциональных блоков машин — выбор стиля и мельниц</h1>
+  <p class="sub">Сейчас машины похожи друг на друга и не передают смесь технологии и магии. Предлагаю 3 направления стиля (у каждой машины — своя эмблема на лицевой стороне, лианы с цветами/бутонами Сияния, латунь и звёздное дерево/камень) и 2 варианта «настоящих мельниц» для Ветряка и Мельницы-тюльпана. В игру пока ничего не внесено.</p>
+  <div class="notice">Отметь стиль и варианты мельниц, нажми «Скопировать выбор» и пришли в чат — после этого прорисую все машины в выбранном стиле и внедрю.</div>
+</header>
+<main>
+  <h2>1. Три направления стиля</h2>
+  <div class="wide"><img src="machine_styles.png" alt="Три направления стиля машин"></div>
+  <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" data-style="A">
+      <h3>A · «Живой звёздный механикум»</h3>
+      <div class="desc">Янтарные доски звёздного дерева, латунные углы и трубки, круглые порт-окна со светящейся сердцевиной (у Резонатора — кристалл, у Садового автомата — шестерня с ростком), живые зелёные лианы с бутонами Сияния прямо по доскам. Тёплый, «уютная сказочная мастерская».</div>
+      <div class="palette">
+        <span class="swatch"><i style="background:#c48c48"></i>звёздное дерево</span>
+        <span class="swatch"><i style="background:#c89534"></i>латунь</span>
+        <span class="swatch"><i style="background:#4f9a36"></i>лиана</span>
+        <span class="swatch"><i style="background:#7ff2d0"></i>Сияние</span>
+      </div>
+      <label class="choose"><input type="radio" name="style" value="A"> Беру стиль A</label>
+    </div>
+    <div class="card" data-style="B">
+      <h3>B · «Латунь и руны»</h3>
+      <div class="desc">Тёмная окисленная медь (бирюзово-зелёная патина), латунные трубы и шестерни, светящиеся руны и рунные циферблаты; лианы вьются рядом с латунными трубками. Более «механический» и контрастный, сильнее технологичный вайб.</div>
+      <div class="palette">
+        <span class="swatch"><i style="background:#1f4a48"></i>патина</span>
+        <span class="swatch"><i style="background:#c89534"></i>латунь</span>
+        <span class="swatch"><i style="background:#7ff2d0"></i>руны</span>
+        <span class="swatch"><i style="background:#4f9a36"></i>лиана</span>
+      </div>
+      <label class="choose"><input type="radio" name="style" value="B"> Беру стиль B</label>
+    </div>
+    <div class="card" data-style="C">
+      <h3>C · «Лунный сад»</h3>
+      <div class="desc">Светлый лунный камень/керамика с золотой филигранью, цветущие лианы с розовыми бутонами и нежные перламутрово-бирюзовые окна с золотым ободом. Самый воздушный, «магический» и светлый стиль.</div>
+      <div class="palette">
+        <span class="swatch"><i style="background:#e8e0cc"></i>лунный камень</span>
+        <span class="swatch"><i style="background:#c89534"></i>золото</span>
+        <span class="swatch"><i style="background:#f2a0c8"></i>цветы</span>
+        <span class="swatch"><i style="background:#7ff2d0"></i>Сияние</span>
+      </div>
+      <label class="choose"><input type="radio" name="style" value="C"> Беру стиль C</label>
+    </div>
+  </div>
+  <p class="sub">Во всех вариантах лицевая сторона каждой машины будет уникальной (порт-окно/эмблема/механизм), а бок и крыша — с лианами и своими деталями: Ручной привод, Маховик, Резонатор, Гриб-накопитель, Садовый автомат, Прялка сказок, Сердце мастерской, Светляковый фонарь, Ветряк и Мельница-тюльпан.</p>
+
+  <h2>2. Мельницы: «настоящие» мельницы вместо кубов</h2>
+  <div class="wide"><img src="mill_models.png" alt="Варианты моделей Ветряка и Мельницы-тюльпана"></div>
+  <div class="grid2">
+    <div class="card mill" data-mill="W1">
+      <h3>Ветряк · 1 «Башня с крыльями» <span class="tag">высокая</span></h3>
+      <div class="desc">Башня из звёздного дерева на мшистом каменном основании, фиолетовая черепичная крыша с золотым навершием, дверь и светящиеся окна, на лицевой стороне — ступица с 4 большими кремовыми парусами (бирюзовая звезда на парусе). Лианы с бутонами вьются по башне.</div>
+      <label class="choose"><input type="radio" name="windmill" value="W1"> Ветряк: беру 1</label>
+    </div>
+    <div class="card mill" data-mill="W2">
+      <h3>Ветряк · 2 «Компактный ветряк» <span class="tag">в 1 блок</span></h3>
+      <div class="desc">Компактная башенка с крышей и 4 парусами на латунном кольце прямо на лицевой стороне; целиком помещается в один блок, удобно для плотной застройки и крыш. Лица не перепутать: дверь, окна, паруса и лианы.</div>
+      <label class="choose"><input type="radio" name="windmill" value="W2"> Ветряк: беру 2</label>
+    </div>
+    <div class="card mill" data-mill="T1">
+      <h3>Мельница-тюльпан · 1 «Тюльпановая башня» <span class="tag">высокая</span></h3>
+      <div class="desc">Светлая башня с янтарными балками и фиолетовой крышей; на лицевой стороне — огромный цветочный ротор из 4 лепестков-парусов (оранжево-розовый градиент) вокруг золотой ступицы со светящимся бутоном, у основания — бирюзовый водяной жёлоб.</div>
+      <label class="choose"><input type="radio" name="tulipmill" value="T1"> Мельница-тюльпан: беру 1</label>
+    </div>
+    <div class="card mill" data-mill="T2">
+      <h3>Мельница-тюльпан · 2 «Водяная мельница-цветок» <span class="tag">в 1 блок</span></h3>
+      <div class="desc">Приземистая мельница: на лицевой стороне — большое латунно-лепестковое водяное колесо с сияющим центром, на крыше — цветущий розово-оранжевый тюльпан, сбоку — светящаяся бирюзовая вода; лианы по бокам. Компактно, но очень узнаваемо.</div>
+      <label class="choose"><input type="radio" name="tulipmill" value="T2"> Мельница-тюльпан: беру 2</label>
+    </div>
+  </div>
+  <p class="sub">Высокие варианты — модель выступает вверх за пределы блока (как декоративная башенка), компактные — строго в габаритах 1×1×1. Можно смешивать: например, Ветряк — высокая башня, а Мельница-тюльпан — компактная, или наоборот.</p>
+
+  <div class="summary-wrap">
+    <h2 style="margin-top:0;border:none;padding:0">Твой выбор</h2>
+    <textarea id="summary" readonly>Стиль: не выбран</textarea>
+    <div class="toolbar">
+      <button class="primary" id="copyBtn">Скопировать выбор</button>
+      <span id="copyStatus" class="sub"></span>
+    </div>
+  </div>
+</main>
+<script>
+const radios = document.querySelectorAll('input[type=radio]');
+function update() {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('chosen'));
+  const style = document.querySelector('input[name=style]:checked');
+  const wm = document.querySelector('input[name=windmill]:checked');
+  const tm = document.querySelector('input[name=tulipmill]:checked');
+  if (style) document.querySelector('.card[data-style=' + style.value + ']').classList.add('chosen');
+  if (wm) document.querySelector('.card[data-mill=' + wm.value + ']').classList.add('chosen');
+  if (tm) document.querySelector('.card[data-mill=' + tm.value + ']').classList.add('chosen');
+  const parts = [];
+  parts.push('Стиль машин: ' + (style ? ({A:'A — Живой звёздный механикум', B:'B — Латунь и руны', C:'C — Лунный сад'})[style.value] : 'не выбран'));
+  parts.push('Ветряк: ' + (wm ? (wm.value === 'W1' ? '1 — Башня с крыльями (высокая)' : '2 — Компактный ветряк (в 1 блок)') : 'не выбран'));
+  parts.push('Мельница-тюльпан: ' + (tm ? (tm.value === 'T1' ? '1 — Тюльпановая башня (высокая)' : '2 — Водяная мельница-цветок (в 1 блок)') : 'не выбран'));
+  document.getElementById('summary').value = parts.join('\n') + '\n';
+}
+radios.forEach(r => r.addEventListener('change', update));
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const t = document.getElementById('summary');
+  try { await navigator.clipboard.writeText(t.value); document.getElementById('copyStatus').textContent = 'Скопировано!'; }
+  catch (e) { t.select(); document.getElementById('copyStatus').textContent = 'Выделено — нажми Ctrl+C'; }
+});
+update();
+</script>
+</body>
+</html>
