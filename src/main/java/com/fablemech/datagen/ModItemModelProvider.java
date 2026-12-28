@@ -35,5 +35,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.AMETHYST_LENS.get());
         basicItem(ModItems.ASH_LILY_SEEDS.get());
         basicItem(ModItems.CHIMEBELL_SEEDS.get());
+
+        // Turbine Tulip items (M4)
+        basicItem(ModItems.TURBINE_BULB.get());
+        basicItem(ModItems.TURBINE_TULIP.get());
+        basicItem(ModItems.WILTED_TULIP.get());
     }
 }

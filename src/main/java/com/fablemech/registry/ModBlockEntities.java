@@ -10,6 +10,7 @@ import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
+import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -52,6 +53,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireflyLanternBlockEntity>> FIREFLY_LANTERN =
             BLOCK_ENTITIES.register("firefly_lantern", () ->
                     BlockEntityType.Builder.of(FireflyLanternBlockEntity::new, ModBlocks.FIREFLY_LANTERN.get()).build(null));
+
+    // ---- Tulip Mill (M4) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TulipMillBlockEntity>> TULIP_MILL =
+            BLOCK_ENTITIES.register("tulip_mill", () ->
+                    BlockEntityType.Builder.of(TulipMillBlockEntity::new, ModBlocks.TULIP_MILL.get()).build(null));
 
     // ---- Magic flowers (M3) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlowbloomBlockEntity>> GLOWBLOOM =

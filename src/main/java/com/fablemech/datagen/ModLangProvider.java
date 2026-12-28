@@ -67,6 +67,16 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.glowbloom_status", "Светоцвет %s/%s | Сияние: %s/%s | свет: %s (нужно 9+) | вода рядом: %s | день: %s | Цветение: %s | Серость: %s");
             add("message.fablemech.chimebell_status", "Колокольчик %s/%s | Сияние: %s/%s | машина рядом: %s | источник Гула рядом: %s | Цветение: %s | Серость: %s");
             add("message.fablemech.lantern_status", "Фонарь: Сияние %s/%s | горит: %s");
+            // Tulip Mill & Turbine Tulip (M4)
+            addBlock(ModBlocks.TULIP_MILL, "Мельница-тюльпан");
+            addBlock(ModBlocks.TURBINE_TULIP, "Турбинный тюльпан");
+            addItem(ModItems.TURBINE_BULB, "Луковица турбинного тюльпана");
+            addItem(ModItems.TURBINE_TULIP, "Турбинный тюльпан");
+            addItem(ModItems.WILTED_TULIP, "Увядший тюльпан");
+            add("message.fablemech.tulip.fresh", "свежий");
+            add("message.fablemech.tulip.wilted", "увядший");
+            add("message.fablemech.tulip.empty", "пусто");
+            add("message.fablemech.tulip_mill_status", "Мельница-тюльпан: Сияние %s/%s | Гул %s/%s | вода: %s | Цветение: %s (нужно %s+) | тюльпан: %s | Серость: %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -121,6 +131,16 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.glowbloom_status", "Glowbloom %s/%s | Radiance: %s/%s | light: %s (needs 9+) | water nearby: %s | day: %s | Bloom: %s | Gray: %s");
             add("message.fablemech.chimebell_status", "Chimebell %s/%s | Radiance: %s/%s | machine nearby: %s | Hum source nearby: %s | Bloom: %s | Gray: %s");
             add("message.fablemech.lantern_status", "Lantern: Radiance %s/%s | lit: %s");
+            // Tulip Mill & Turbine Tulip (M4)
+            addBlock(ModBlocks.TULIP_MILL, "Tulip Mill");
+            addBlock(ModBlocks.TURBINE_TULIP, "Turbine Tulip");
+            addItem(ModItems.TURBINE_BULB, "Turbine Bulb");
+            addItem(ModItems.TURBINE_TULIP, "Turbine Tulip");
+            addItem(ModItems.WILTED_TULIP, "Wilted Tulip");
+            add("message.fablemech.tulip.fresh", "fresh");
+            add("message.fablemech.tulip.wilted", "wilted");
+            add("message.fablemech.tulip.empty", "empty");
+            add("message.fablemech.tulip_mill_status", "Tulip Mill: Radiance %s/%s | Hum %s/%s | water: %s | Bloom: %s (needs %s+) | tulip: %s | Gray: %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config

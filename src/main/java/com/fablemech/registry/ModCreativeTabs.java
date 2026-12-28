@@ -52,6 +52,11 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.FIREFLY_LANTERN_ITEM.get());
                         output.accept(ModItems.CHIMEBELL_SEEDS.get());
                         output.accept(ModItems.ASH_LILY_SEEDS.get());
+                        // Tulip Mill & Turbine Tulip (M4)
+                        output.accept(ModItems.TULIP_MILL_ITEM.get());
+                        output.accept(ModItems.TURBINE_BULB.get());
+                        output.accept(ModItems.TURBINE_TULIP.get());
+                        output.accept(ModItems.WILTED_TULIP.get());
                     })
                     .build());
 

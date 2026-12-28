@@ -1,5 +1,6 @@
 package com.fablemech.datagen;
 
+import com.fablemech.block.FableFlowerBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.registry.ModBlocks;
 import com.fablemech.registry.ModItems;
@@ -73,6 +74,20 @@ public final class ModLootTableProvider extends LootTableProvider {
             add(ModBlocks.ASH_LILY.get(), seedDrop(ModBlocks.ASH_LILY.get(), ModItems.ASH_LILY_SEEDS.get()));
             add(ModBlocks.CHIMEBELL.get(), seedDrop(ModBlocks.CHIMEBELL.get(), ModItems.CHIMEBELL_SEEDS.get()));
 
+            // Tulip Mill & Turbine Tulip (M4)
+            dropSelf(ModBlocks.TULIP_MILL.get());
+            // Turbine Tulip: always drops its bulb back; a mature flower also drops the living Turbine Tulip.
+            add(ModBlocks.TURBINE_TULIP.get(), LootTable.lootTable()
+                    .withPool(LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .add(this.applyExplosionDecay(ModBlocks.TURBINE_TULIP.get(),
+                                    LootItem.lootTableItem(ModItems.TURBINE_BULB.get()))))
+                    .withPool(LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .when(fableFlowerGrownCondition(ModBlocks.TURBINE_TULIP.get()))
+                            .add(this.applyExplosionDecay(ModBlocks.TURBINE_TULIP.get(),
+                                    LootItem.lootTableItem(ModItems.TURBINE_TULIP.get())))));
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();
@@ -92,6 +107,12 @@ public final class ModLootTableProvider extends LootTableProvider {
                     .setRolls(ConstantValue.exactly(1.0F))
                     .add(this.applyExplosionDecay(block, LootItem.lootTableItem(seed)
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+        }
+
+        private static LootItemCondition.Builder fableFlowerGrownCondition(Block block) {
+            return LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                    .setProperties(StatePropertiesPredicate.Builder.properties()
+                            .hasProperty(FableFlowerBlock.AGE, FableFlowerBlock.MAX_AGE));
         }
 
         private static LootItemCondition.Builder grownCondition() {

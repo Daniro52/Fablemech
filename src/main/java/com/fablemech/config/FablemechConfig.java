@@ -206,6 +206,38 @@ public final class FablemechConfig {
             .comment("Maximum Radiance an Ash Lily pushes into each adjacent receiver per tick.")
             .defineInRange("ashLilyPushPerTick", 10, 1, 100000);
 
+    // ---------------------------------------------------------------------
+    // Tulip Mill (M4)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_HUM_BUFFER = BUILDER
+            .comment("Input Hum buffer of the Tulip Mill.")
+            .defineInRange("tulipMillHumBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_RADIANCE_BUFFER = BUILDER
+            .comment("Output Radiance buffer of the Tulip Mill.")
+            .defineInRange("tulipMillRadianceBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_HUM_PER_SECOND = BUILDER
+            .comment("Hum consumed per second by an active Tulip Mill.")
+            .defineInRange("tulipMillHumPerSecond", 2, 1, 10000);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_RADIANCE_PER_SECOND = BUILDER
+            .comment("Radiance produced per second by an active Tulip Mill (clean, no Gray).")
+            .defineInRange("tulipMillRadiancePerSecond", 2, 1, 10000);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_WATER_RADIUS = BUILDER
+            .comment("Radius in which the Tulip Mill needs water. Without water the tulip wilts.")
+            .defineInRange("tulipMillWaterRadius", 2, 1, 8);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_MIN_BLOOM = BUILDER
+            .comment("Minimum chunk Bloom for the Tulip Mill. Below this value the tulip wilts.")
+            .defineInRange("tulipMillMinBloom", 30, 0, 100);
+
+    public static final ModConfigSpec.IntValue TULIP_MILL_PUSH_PER_TICK = BUILDER
+            .comment("Maximum Radiance the Tulip Mill pushes into each adjacent receiver per tick.")
+            .defineInRange("tulipMillPushPerTick", 20, 1, 100000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

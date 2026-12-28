@@ -67,6 +67,19 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> CHIMEBELL_SEEDS = ITEMS.register("chimebell_seeds",
             () -> new ItemNameBlockItem(ModBlocks.CHIMEBELL.get(), new Item.Properties()));
 
+    // Tulip Mill & Turbine Tulip (M4)
+    /** Turbine bulb — plant it to grow a Turbine Tulip. */
+    public static final DeferredHolder<Item, Item> TURBINE_BULB = ITEMS.register("turbine_bulb",
+            () -> new ItemNameBlockItem(ModBlocks.TURBINE_TULIP.get(), new Item.Properties()));
+
+    /** Turbine Tulip — the fresh living core harvested from a mature Turbine Tulip plant. */
+    public static final DeferredHolder<Item, Item> TURBINE_TULIP = ITEMS.register("turbine_tulip",
+            () -> new Item(new Item.Properties()));
+
+    /** Wilted Tulip — a living core that stood without water or in a too-gray chunk; revive it with petals. */
+    public static final DeferredHolder<Item, Item> WILTED_TULIP = ITEMS.register("wilted_tulip",
+            () -> new Item(new Item.Properties()));
+
     // ---------------------------------------------------------------------
     // Block items
     // ---------------------------------------------------------------------
@@ -123,6 +136,10 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, Item> FIREFLY_LANTERN_ITEM = ITEMS.register("firefly_lantern",
             () -> new BlockItem(ModBlocks.FIREFLY_LANTERN.get(), new Item.Properties()));
+
+    // Tulip Mill (M4)
+    public static final DeferredHolder<Item, Item> TULIP_MILL_ITEM = ITEMS.register("tulip_mill",
+            () -> new BlockItem(ModBlocks.TULIP_MILL.get(), new Item.Properties()));
 
     private ModItems() {
     }

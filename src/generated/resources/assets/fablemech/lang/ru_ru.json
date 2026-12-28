@@ -18,6 +18,8 @@
   "block.fablemech.starwood_planks": "Звёздные доски",
   "block.fablemech.starwood_sapling": "Саженец звёздного древа",
   "block.fablemech.starwood_wood": "Звёздная древесина",
+  "block.fablemech.tulip_mill": "Мельница-тюльпан",
+  "block.fablemech.turbine_tulip": "Турбинный тюльпан",
   "block.fablemech.windmill": "Ветряк",
   "block.fablemech.zinc_block": "Цинковый блок",
   "block.fablemech.zinc_ore": "Цинковая руда",
@@ -31,6 +33,9 @@
   "item.fablemech.glowbloom_petals": "Лепестки Светоцвета",
   "item.fablemech.glowbloom_seeds": "Семена Светоцвета",
   "item.fablemech.raw_zinc": "Сырой цинк",
+  "item.fablemech.turbine_bulb": "Луковица турбинного тюльпана",
+  "item.fablemech.turbine_tulip": "Турбинный тюльпан",
+  "item.fablemech.wilted_tulip": "Увядший тюльпан",
   "item.fablemech.zinc_ingot": "Цинковый слиток",
   "itemGroup.fablemech": "Фейблмек",
   "message.fablemech.bloom": "Цветение: %s | Серость: %s",
@@ -44,5 +49,9 @@
   "message.fablemech.no": "нет",
   "message.fablemech.radiance": "Сияние: %s / %s",
   "message.fablemech.resonator_status": "Гул: %s/%s | Сияние: %s/%s | Цветение: %s | Серость: %s",
+  "message.fablemech.tulip.empty": "пусто",
+  "message.fablemech.tulip.fresh": "свежий",
+  "message.fablemech.tulip.wilted": "увядший",
+  "message.fablemech.tulip_mill_status": "Мельница-тюльпан: Сияние %s/%s | Гул %s/%s | вода: %s | Цветение: %s (нужно %s+) | тюльпан: %s | Серость: %s",
   "message.fablemech.yes": "да"
 }

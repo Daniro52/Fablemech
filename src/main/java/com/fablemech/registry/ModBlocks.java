@@ -11,6 +11,8 @@ import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
 import com.fablemech.block.LightvineBlock;
 import com.fablemech.block.ResonatorBlock;
+import com.fablemech.block.TulipMillBlock;
+import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.block.WindmillBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -209,6 +211,28 @@ public final class ModBlocks {
                     .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)
                     .lightLevel(state -> state.getValue(AshLilyBlock.AGE) >= AshLilyBlock.MAX_AGE ? 4 : 0)));
+
+    // ---------------------------------------------------------------------
+    // Tulip Mill & Turbine Tulip (M4)
+    // ---------------------------------------------------------------------
+
+    /** Turbine Tulip — a living flower grown from a bulb; its bloom is the living core of the Tulip Mill. */
+    public static final DeferredHolder<Block, Block> TURBINE_TULIP = BLOCKS.register("turbine_tulip",
+            () -> new TurbineTulipBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(TurbineTulipBlock.AGE) >= TurbineTulipBlock.MAX_AGE ? 6 : 0)));
+
+    /** Tulip Mill — the hero machine: Hum + water + Turbine Tulip -> 2 Radiance/s, clean. */
+    public static final DeferredHolder<Block, Block> TULIP_MILL = BLOCKS.register("tulip_mill",
+            () -> new TulipMillBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.WOOD)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

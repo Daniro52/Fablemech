@@ -60,11 +60,13 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SMALL_FLOWERS)
                 .add(ModBlocks.GLOWBLOOM.get())
                 .add(ModBlocks.CHIMEBELL.get())
-                .add(ModBlocks.ASH_LILY.get());
+                .add(ModBlocks.ASH_LILY.get())
+                .add(ModBlocks.TURBINE_TULIP.get());
         tag(BlockTags.FLOWERS)
                 .add(ModBlocks.GLOWBLOOM.get())
                 .add(ModBlocks.CHIMEBELL.get())
-                .add(ModBlocks.ASH_LILY.get());
+                .add(ModBlocks.ASH_LILY.get())
+                .add(ModBlocks.TURBINE_TULIP.get());
 
         // Hum machines (M2): wooden machines are mined with an axe, metal ones with a pickaxe
         tag(BlockTags.MINEABLE_WITH_AXE)
@@ -77,7 +79,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         // Radiance machines & flowers (M3)
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.RESONATOR.get())
-                .add(ModBlocks.FIREFLY_LANTERN.get());
+                .add(ModBlocks.FIREFLY_LANTERN.get())
+                .add(ModBlocks.TULIP_MILL.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.GLIMMER_POD.get());
         tag(BlockTags.MINEABLE_WITH_HOE)

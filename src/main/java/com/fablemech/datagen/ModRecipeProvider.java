@@ -228,5 +228,35 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.BRASS_GEAR.get())
                 .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Tulip Mill & Turbine Tulip (M4)
+        // -----------------------------------------------------------------
+
+        // Turbine bulbs: Glowbloom seeds with a brass ingot (temporary recipe until the Forgotten Workshop)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.TURBINE_BULB.get(), 2)
+                .requires(ModItems.GLOWBLOOM_SEEDS.get())
+                .requires(ModItems.BRASS_INGOT.get())
+                .unlockedBy("has_brass_ingot", has(ModItems.BRASS_INGOT.get()))
+                .save(output);
+
+        // Tulip Mill: a brass-and-wood housing with two gears, copper coils and a Starwood frame
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TULIP_MILL_ITEM.get())
+                .pattern("BGB")
+                .pattern("PCP")
+                .pattern("BGB")
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .define('C', Items.COPPER_INGOT)
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
+
+        // Reviving a Wilted Tulip with Glowbloom petals (temporary recipe until the Story Spinner, M7)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.TURBINE_TULIP.get())
+                .requires(ModItems.WILTED_TULIP.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get())
+                .unlockedBy("has_wilted_tulip", has(ModItems.WILTED_TULIP.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "turbine_tulip_from_wilted_tulip"));
     }
 }

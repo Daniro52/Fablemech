@@ -6,6 +6,7 @@ import com.fablemech.block.ChimebellBlock;
 import com.fablemech.block.FableFlowerBlock;
 import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.GlowbloomBlock;
+import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -112,5 +113,18 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 ConfiguredModel.builder().modelFile(ashLilyStages[state.getValue(AshLilyBlock.AGE)]).build());
         getVariantBuilder(ModBlocks.CHIMEBELL.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(chimebellStages[state.getValue(ChimebellBlock.AGE)]).build());
+
+        // ---- Tulip Mill & Turbine Tulip (M4) ----
+        ModelFile tulipMillModel = models().cubeBottomTop("tulip_mill",
+                modLoc("block/tulip_mill_side"), modLoc("block/starwood_planks"), modLoc("block/tulip_mill_top"));
+        simpleBlockWithItem(ModBlocks.TULIP_MILL.get(), tulipMillModel);
+
+        ModelFile[] turbineTulipStages = new ModelFile[FableFlowerBlock.MAX_AGE + 1];
+        for (int age = 0; age <= FableFlowerBlock.MAX_AGE; age++) {
+            turbineTulipStages[age] = models().cross("turbine_tulip_stage" + age,
+                    modLoc("block/turbine_tulip_stage" + age)).renderType("minecraft:cutout");
+        }
+        getVariantBuilder(ModBlocks.TURBINE_TULIP.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(turbineTulipStages[state.getValue(TurbineTulipBlock.AGE)]).build());
     }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:wilted_tulip"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:turbine_tulip"
+  }
+}

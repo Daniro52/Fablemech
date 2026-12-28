@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:glowbloom_seeds"
+    },
+    {
+      "item": "fablemech:brass_ingot"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "fablemech:turbine_bulb"
+  }
+}

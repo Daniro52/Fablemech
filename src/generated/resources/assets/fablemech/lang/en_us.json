@@ -18,6 +18,8 @@
   "block.fablemech.starwood_planks": "Starwood Planks",
   "block.fablemech.starwood_sapling": "Starwood Sapling",
   "block.fablemech.starwood_wood": "Starwood Wood",
+  "block.fablemech.tulip_mill": "Tulip Mill",
+  "block.fablemech.turbine_tulip": "Turbine Tulip",
   "block.fablemech.windmill": "Windmill",
   "block.fablemech.zinc_block": "Block of Zinc",
   "block.fablemech.zinc_ore": "Zinc Ore",
@@ -31,6 +33,9 @@
   "item.fablemech.glowbloom_petals": "Glowbloom Petals",
   "item.fablemech.glowbloom_seeds": "Glowbloom Seeds",
   "item.fablemech.raw_zinc": "Raw Zinc",
+  "item.fablemech.turbine_bulb": "Turbine Bulb",
+  "item.fablemech.turbine_tulip": "Turbine Tulip",
+  "item.fablemech.wilted_tulip": "Wilted Tulip",
   "item.fablemech.zinc_ingot": "Zinc Ingot",
   "itemGroup.fablemech": "Fablemech",
   "message.fablemech.bloom": "Bloom: %s | Gray: %s",
@@ -44,5 +49,9 @@
   "message.fablemech.no": "no",
   "message.fablemech.radiance": "Radiance: %s / %s",
   "message.fablemech.resonator_status": "Hum: %s/%s | Radiance: %s/%s | Bloom: %s | Gray: %s",
+  "message.fablemech.tulip.empty": "empty",
+  "message.fablemech.tulip.fresh": "fresh",
+  "message.fablemech.tulip.wilted": "wilted",
+  "message.fablemech.tulip_mill_status": "Tulip Mill: Radiance %s/%s | Hum %s/%s | water: %s | Bloom: %s (needs %s+) | tulip: %s | Gray: %s",
   "message.fablemech.yes": "yes"
 }
