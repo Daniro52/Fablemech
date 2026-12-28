@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fablemech:block/flywheel"
+    },
+    "facing=east": {
+      "model": "fablemech:block/flywheel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fablemech:block/flywheel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fablemech:block/flywheel",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fablemech:block/garden_automaton"
+    },
+    "facing=east": {
+      "model": "fablemech:block/garden_automaton",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fablemech:block/garden_automaton",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fablemech:block/garden_automaton",
+      "y": 270
+    }
+  }
+}

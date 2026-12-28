@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fablemech:block/resonator"
+    },
+    "facing=east": {
+      "model": "fablemech:block/resonator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fablemech:block/resonator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fablemech:block/resonator",
+      "y": 270
+    }
+  }
+}

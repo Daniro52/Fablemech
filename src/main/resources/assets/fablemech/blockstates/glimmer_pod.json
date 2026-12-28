@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fablemech:block/glimmer_pod"
+    },
+    "facing=east": {
+      "model": "fablemech:block/glimmer_pod",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fablemech:block/glimmer_pod",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fablemech:block/glimmer_pod",
+      "y": 270
+    }
+  }
+}

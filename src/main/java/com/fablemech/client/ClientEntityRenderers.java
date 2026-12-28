@@ -23,6 +23,8 @@ public final class ClientEntityRenderers {
         event.registerEntityRenderer(ModEntities.GRAY_KING.get(), GrayKingRenderer::new);
         event.registerEntityRenderer(ModEntities.WILTED.get(), WiltedRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.LIGHTVINE.get(), LightvineRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WINDMILL.get(), WindmillRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TULIP_MILL.get(), TulipMillRenderer::new);
     }
 
     @SubscribeEvent

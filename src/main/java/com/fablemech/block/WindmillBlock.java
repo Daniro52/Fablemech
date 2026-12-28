@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Windmill: a passive Hum generator (see {@link WindmillBlockEntity}).
  */
-public class WindmillBlock extends Block implements EntityBlock {
+public class WindmillBlock extends FacedMachineBlock implements EntityBlock {
     public WindmillBlock(Properties properties) {
         super(properties);
     }

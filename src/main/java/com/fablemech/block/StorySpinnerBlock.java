@@ -28,13 +28,13 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Story Spinner — weaves motifs into tales (see {@link StorySpinnerBlockEntity}).
+ * Story Spinner вЂ” weaves motifs into tales (see {@link StorySpinnerBlockEntity}).
  * <p>
  * Right-click with a motif to insert it; right-click with an empty hand to take the finished tale
  * (this records the tale in your Book of Wonders) or to see the status; sneak + right-click with an
  * empty hand to return the inserted motifs.
  */
-public class StorySpinnerBlock extends Block implements EntityBlock {
+public class StorySpinnerBlock extends FacedMachineBlock implements EntityBlock {
     public StorySpinnerBlock(Properties properties) {
         super(properties);
     }

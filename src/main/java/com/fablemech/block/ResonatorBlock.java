@@ -20,10 +20,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Resonator — the fast and dirty Hum-to-Radiance converter (see {@link ResonatorBlockEntity}).
+ * Resonator вЂ” the fast and dirty Hum-to-Radiance converter (see {@link ResonatorBlockEntity}).
  * Right-click reports Hum, Radiance and the chunk's Bloom/Gray in the action bar.
  */
-public class ResonatorBlock extends Block implements EntityBlock {
+public class ResonatorBlock extends FacedMachineBlock implements EntityBlock {
     public ResonatorBlock(Properties properties) {
         super(properties);
     }

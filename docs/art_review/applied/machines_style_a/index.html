@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — стиль A машин и роторные мельницы (внедрено)</title>
+<style>
+  :root { --bg:#12181b; --panel:#1b2428; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 8px; max-width:1240px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:25px; color:var(--gold); }
+  h2 { margin:30px 0 8px; font-size:20px; color:var(--teal); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p { margin:7px 0; }
+  .sub { color:var(--muted); max-width:1040px; }
+  main { max-width:1240px; margin:0 auto; padding:0 28px; }
+  .wide img { width:100%; display:block; border-radius:9px; border:1px solid #26343a; }
+  .grid2 { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin-top:12px; }
+  @media (max-width:980px) { .grid2 { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .card img { width:100%; display:block; border-radius:8px; border:1px solid #26343a; }
+  .card h3 { margin:10px 0 4px; font-size:17px; color:var(--gold); }
+  .desc { font-size:13.5px; color:#cfe0df; }
+  ul { margin:6px 0 0 20px; padding:0; }
+  li { margin:2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Стиль A «Живой звёздный механикум» и роторные мельницы — внедрено</h1>
+  <p class="sub">Выбранный стиль машин (янтарное звёздное дерево, латунь, живые лианы с бутонами Сияния, уникальная лицевая сторона у каждой машины) и роторные Ветряк (В-1 «Классические паруса») и Мельница-тюльпан (Т-2 «Тюльпановая вертушка») внесены в игру. Ниже — рендеры по финальным текстурам и геометрии.</p>
+</header>
+<main>
+  <h2>Функциональные машины</h2>
+  <div class="wide"><img src="machines_style_a.png" alt="Машины в стиле A"></div>
+  <div class="card" style="margin-top:12px">
+    <div class="desc">У каждой машины своя лицевая сторона в латунном порт-окне: Ручной привод (латунный рычаг), Маховик (шестерня-маховик), Резонатор (кристалл), Гриб-накопитель (светящаяся сфера), Садовый автомат (шестерня с ростком), Прялка сказок (веретено/звёздный крест), Сердце мастерской (сердце в латунной клетке; в активном состоянии ярко светится), Светляковый фонарь (банка со светлячками в латунной/звёздной раме). На боках — лианы с розовыми цветами и бутонами Сияния, на крыше — бирюзовая пластина с латунной шестернёй и светящимся сердцем.</div>
+    <ul>
+      <li>Лицевая сторона поворачивается к игроку при установке: у всех машин есть свойство <code>facing</code> (north/east/south/west); у Сердца мастерской — <code>facing</code> + <code>active</code>.</li>
+      <li>Текстуры: <code>textures/block/*_front.png</code>, <code>*_side.png</code>, <code>*_top.png</code>; старые версии сохранены для отката в <code>docs/art_review/rollback/machines/block/</code>.</li>
+    </ul>
+  </div>
+
+  <h2>Мельницы: ножка + медный разъём + крутящийся ротор</h2>
+  <div class="grid2">
+    <div class="card">
+      <img src="windmill_b1_final.png" alt="Ветряк В-1 Классические паруса">
+      <h3>Ветряк · В-1 «Классические паруса»</h3>
+      <div class="desc">Мшистое каменное основание, звёздная ножка с латунными кольцами, лиана с бутонами и медный разъём для Медной жилы на лицевой стороне. Ротор — 4 деревянных луча с кремовыми парусами (бирюзовая звезда и золотые линии) вокруг латунной ступицы со светящимся бутоном. Ротор крутится в <code>WindmillRenderer</code>: быстрее при открытом небе и выше Y=120, медленнее без неба. В инвентаре — модель с ротором.</div>
+    </div>
+    <div class="card">
+      <img src="tulip_mill_t2_final.png" alt="Мельница-тюльпан Т-2 Тюльпановая вертушка">
+      <h3>Мельница-тюльпан · Т-2 «Тюльпановая вертушка»</h3>
+      <div class="desc">Стройная звёздная ножка с лианой и латунными кольцами, медный разъём на основании и бирюзовый водяной жёлоб. Ротор — 4 больших лепестка-паруса (оранжево-розовый градиент с прожилками) и 4 зелёных листа-лопасти вокруг латунной ступицы со светящимся бутоном. Крутится в <code>TulipMillRenderer</code>, пока в мельнице свежий Турбинный тюльпан; без него или с увядшим — стоит. В инвентаре — модель с ротором.</div>
+    </div>
+  </div>
+  <p class="sub">Обе мельницы сохраняют прежнюю механику (Гул/Сияние, вода, тюльпан, трубы/воронки) — изменились только модель, текстуры и анимация ротора. Высота статичной модели — в пределах блока, ротор выступает вперёд/в стороны и рендерится отдельно.</p>
+</main>
+</body>
+</html>

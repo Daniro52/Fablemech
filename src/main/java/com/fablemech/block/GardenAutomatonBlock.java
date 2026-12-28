@@ -23,10 +23,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Garden Automaton — harvests and replants mature flowers/crops around itself for Hum
+ * Garden Automaton вЂ” harvests and replants mature flowers/crops around itself for Hum
  * (see {@link GardenAutomatonBlockEntity}). Right-click with an empty hand shows its status.
  */
-public class GardenAutomatonBlock extends Block implements EntityBlock {
+public class GardenAutomatonBlock extends FacedMachineBlock implements EntityBlock {
     public GardenAutomatonBlock(Properties properties) {
         super(properties);
     }

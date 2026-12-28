@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "fablemech:block/flywheel_top",
-    "side": "fablemech:block/flywheel_side"
-  }
-}

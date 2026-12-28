@@ -16,10 +16,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Glimmer Pod — a glowing mushroom that stores up to 2000 Radiance.
+ * Glimmer Pod вЂ” a glowing mushroom that stores up to 2000 Radiance.
  * Right-click to see the stored Radiance in the action bar.
  */
-public class GlimmerPodBlock extends Block implements EntityBlock {
+public class GlimmerPodBlock extends FacedMachineBlock implements EntityBlock {
     public GlimmerPodBlock(Properties properties) {
         super(properties);
     }

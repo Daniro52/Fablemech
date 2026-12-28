@@ -8,7 +8,6 @@ import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HeartFlowerBlock;
 import com.fablemech.block.TurbineTulipBlock;
-import com.fablemech.block.WorkshopCoreBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.DoorBlock;
@@ -71,29 +70,18 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 ConfiguredModel.builder().modelFile(stages[state.getValue(GlowbloomBlock.AGE)]).build());
 
         // ---- Hum machines (M2) ----
-        ModelFile handCrankModel = models().cubeBottomTop("hand_crank",
-                modLoc("block/hand_crank_side"), modLoc("block/starwood_planks"), modLoc("block/hand_crank_top"));
-        simpleBlockWithItem(ModBlocks.HAND_CRANK.get(), handCrankModel);
-
-        ModelFile windmillModel = models().cubeBottomTop("windmill",
-                modLoc("block/windmill_side"), modLoc("block/starwood_planks"), modLoc("block/windmill_top"));
-        simpleBlockWithItem(ModBlocks.WINDMILL.get(), windmillModel);
-
-        ModelFile flywheelModel = models().cubeColumn("flywheel",
-                modLoc("block/flywheel_side"), modLoc("block/flywheel_top"));
-        simpleBlockWithItem(ModBlocks.FLYWHEEL.get(), flywheelModel);
+        // Style A block models and facing blockstates are hand-written in src/main/resources
+        // (each machine has a unique front panel; Windmill/Tulip Mill use a BER-animated rotor).
+        simpleBlockItem(ModBlocks.HAND_CRANK.get(), models().getExistingFile(modLoc("block/hand_crank")));
+        simpleBlockItem(ModBlocks.WINDMILL.get(), models().getExistingFile(modLoc("block/windmill_inventory")));
+        simpleBlockItem(ModBlocks.FLYWHEEL.get(), models().getExistingFile(modLoc("block/flywheel")));
 
         // Copper vein: 6-side multipart blockstate + hub/arm models are hand-written (M12)
         simpleBlockItem(ModBlocks.COPPER_VEIN.get(), models().getExistingFile(modLoc("block/copper_vein_inventory")));
 
         // ---- Radiance machines & flowers (M3) ----
-        ModelFile resonatorModel = models().cubeColumn("resonator",
-                modLoc("block/resonator_side"), modLoc("block/resonator_top"));
-        simpleBlockWithItem(ModBlocks.RESONATOR.get(), resonatorModel);
-
-        ModelFile glimmerPodModel = models().cubeBottomTop("glimmer_pod",
-                modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_top"));
-        simpleBlockWithItem(ModBlocks.GLIMMER_POD.get(), glimmerPodModel);
+        simpleBlockItem(ModBlocks.RESONATOR.get(), models().getExistingFile(modLoc("block/resonator")));
+        simpleBlockItem(ModBlocks.GLIMMER_POD.get(), models().getExistingFile(modLoc("block/glimmer_pod")));
 
         // Lightvine anchor uses a hand-written small anchor model (M12); links are drawn by LightvineRenderer
         simpleBlockWithItem(ModBlocks.LIGHTVINE.get(), models().getExistingFile(modLoc("block/lightvine")));
@@ -120,9 +108,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 ConfiguredModel.builder().modelFile(chimebellStages[state.getValue(ChimebellBlock.AGE)]).build());
 
         // ---- Tulip Mill & Turbine Tulip (M4) ----
-        ModelFile tulipMillModel = models().cubeBottomTop("tulip_mill",
-                modLoc("block/tulip_mill_side"), modLoc("block/starwood_planks"), modLoc("block/tulip_mill_top"));
-        simpleBlockWithItem(ModBlocks.TULIP_MILL.get(), tulipMillModel);
+        simpleBlockItem(ModBlocks.TULIP_MILL.get(), models().getExistingFile(modLoc("block/tulip_mill_inventory")));
 
         ModelFile[] turbineTulipStages = new ModelFile[FableFlowerBlock.MAX_AGE + 1];
         for (int age = 0; age <= FableFlowerBlock.MAX_AGE; age++) {
@@ -137,23 +123,14 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.ROOT_PIPE.get(), models().getExistingFile(modLoc("block/root_pipe_inventory")));
 
         // ---- Garden Automaton (M6) ----
-        ModelFile gardenAutomatonModel = models().cubeBottomTop("garden_automaton",
-                modLoc("block/garden_automaton_side"), modLoc("block/starwood_planks"), modLoc("block/garden_automaton_top"));
-        simpleBlockWithItem(ModBlocks.GARDEN_AUTOMATON.get(), gardenAutomatonModel);
+        simpleBlockItem(ModBlocks.GARDEN_AUTOMATON.get(), models().getExistingFile(modLoc("block/garden_automaton")));
 
         // ---- Story Spinner (M7) ----
-        ModelFile storySpinnerModel = models().cubeBottomTop("story_spinner",
-                modLoc("block/story_spinner_side"), modLoc("block/starwood_planks"), modLoc("block/story_spinner_top"));
-        simpleBlockWithItem(ModBlocks.STORY_SPINNER.get(), storySpinnerModel);
+        simpleBlockItem(ModBlocks.STORY_SPINNER.get(), models().getExistingFile(modLoc("block/story_spinner")));
 
         // ---- Forgotten Workshop arena & Gray King (M9) ----
-        ModelFile coreInactive = models().cubeBottomTop("workshop_core",
-                modLoc("block/workshop_core_side"), modLoc("block/workshop_core_bottom"), modLoc("block/workshop_core_top"));
-        ModelFile coreActive = models().cubeBottomTop("workshop_core_active",
-                modLoc("block/workshop_core_active_side"), modLoc("block/workshop_core_bottom"), modLoc("block/workshop_core_active_top"));
-        getVariantBuilder(ModBlocks.WORKSHOP_CORE.get()).forAllStates(state ->
-                ConfiguredModel.builder().modelFile(state.getValue(WorkshopCoreBlock.ACTIVE) ? coreActive : coreInactive).build());
-        simpleBlockItem(ModBlocks.WORKSHOP_CORE.get(), coreInactive);
+        // Workshop Core: hand-written inactive/active models + facing blockstate.
+        simpleBlockItem(ModBlocks.WORKSHOP_CORE.get(), models().getExistingFile(modLoc("block/workshop_core")));
 
         ModelFile heartDormant = models().cross("heart_flower_dormant",
                 modLoc("block/heart_flower_dormant")).renderType("minecraft:cutout");

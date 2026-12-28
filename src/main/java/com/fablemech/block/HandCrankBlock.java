@@ -26,9 +26,9 @@ import org.jetbrains.annotations.Nullable;
  * a Flywheel or a Copper Vein (which then carries the Hum further). Tries the clicked side first,
  * then the other sides of the block.
  * <p>
- * The Hand Crank itself stores no Hum — the action bar reports how much Hum went into the receiver.
+ * The Hand Crank itself stores no Hum вЂ” the action bar reports how much Hum went into the receiver.
  */
-public class HandCrankBlock extends Block {
+public class HandCrankBlock extends FacedMachineBlock {
     public HandCrankBlock(Properties properties) {
         super(properties);
     }

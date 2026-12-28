@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Flywheel: a Hum buffer (see {@link FlywheelBlockEntity}). Right-click to see the stored Hum.
  */
-public class FlywheelBlock extends Block implements EntityBlock {
+public class FlywheelBlock extends FacedMachineBlock implements EntityBlock {
     public FlywheelBlock(Properties properties) {
         super(properties);
     }

@@ -24,13 +24,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Workshop Core (M9) — the heart of the Forgotten Workshop arena.
+ * Workshop Core (M9) вЂ” the heart of the Forgotten Workshop arena.
  * <p>
  * Right-click with a Radiance Crystal to awaken the Gray King and reset the arena's Heart Flowers.
  * While the King lives, the core stays active; when he is defeated it calms down and can be fed
  * another Radiance Crystal to fight him again.
  */
-public class WorkshopCoreBlock extends Block implements EntityBlock {
+public class WorkshopCoreBlock extends FacedMachineBlock implements EntityBlock {
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
     public WorkshopCoreBlock(Properties properties) {
@@ -92,6 +92,7 @@ public class WorkshopCoreBlock extends Block implements EntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
         builder.add(ACTIVE);
     }
 }

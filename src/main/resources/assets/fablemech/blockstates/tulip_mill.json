@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "fablemech:block/tulip_mill"
+    },
+    "facing=east": {
+      "model": "fablemech:block/tulip_mill",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "fablemech:block/tulip_mill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "fablemech:block/tulip_mill",
+      "y": 270
+    }
+  }
+}

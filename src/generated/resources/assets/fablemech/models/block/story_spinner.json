@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "fablemech:block/starwood_planks",
-    "side": "fablemech:block/story_spinner_side",
-    "top": "fablemech:block/story_spinner_top"
-  }
-}

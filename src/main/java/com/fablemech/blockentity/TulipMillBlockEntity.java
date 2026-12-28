@@ -12,6 +12,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -35,6 +38,8 @@ public class TulipMillBlockEntity extends BlockEntity {
     private final RadianceStorage radianceStorage;
     private float progress;
     private int particleCooldown;
+    /** Last "fresh tulip" state sent to clients, so the rotor renderer knows when to spin. */
+    private boolean lastFreshSynced;
 
     private final ItemStackHandler tulipHandler = new ItemStackHandler(1) {
         @Override
@@ -108,6 +113,13 @@ public class TulipMillBlockEntity extends BlockEntity {
         if (be.particleCooldown > 0) {
             be.particleCooldown--;
         }
+        // Keep the client block entity in sync only when the rotor's spinning state changes.
+        boolean freshForRender = be.hasFreshTulip();
+        if (freshForRender != be.lastFreshSynced) {
+            be.lastFreshSynced = freshForRender;
+            be.setChanged();
+            serverLevel.sendBlockUpdated(pos, state, state, 3);
+        }
         ItemStack tulip = be.tulipHandler.getStackInSlot(0);
         if (!tulip.isEmpty() && tulip.is(ModItems.TURBINE_TULIP.get())) {
             boolean water = hasWaterNearby(serverLevel, pos, FablemechConfig.TULIP_MILL_WATER_RADIUS.get());
@@ -180,5 +192,15 @@ public class TulipMillBlockEntity extends BlockEntity {
             ItemStack.parse(registries, tag.getCompound("Tulip"))
                     .ifPresent(stack -> tulipHandler.setStackInSlot(0, stack));
         }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

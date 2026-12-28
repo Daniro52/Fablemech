@@ -27,13 +27,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Tulip Mill — the first hero machine (see {@link TulipMillBlockEntity}).
+ * Tulip Mill вЂ” the first hero machine (see {@link TulipMillBlockEntity}).
  * <p>
  * Right-click with a Turbine Tulip to insert it into the living slot; right-click with an empty hand
  * for the status line; sneak + right-click with an empty hand to take the tulip back out.
  * A hopper or a Root Pipe (M5) can insert/extract through the item handler capability.
  */
-public class TulipMillBlock extends Block implements EntityBlock {
+public class TulipMillBlock extends FacedMachineBlock implements EntityBlock {
     public TulipMillBlock(Properties properties) {
         super(properties);
     }
