@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fablemech:block/resonator_top",
+    "side": "fablemech:block/resonator_side"
+  }
+}

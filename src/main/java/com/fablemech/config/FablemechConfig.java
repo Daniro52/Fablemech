@@ -66,6 +66,146 @@ public final class FablemechConfig {
             .comment("Maximum Hum a Copper Vein moves per neighbor per tick.")
             .defineInRange("copperVeinTransferRate", 32, 1, 100000);
 
+    // ---------------------------------------------------------------------
+    // Bloom / Gray thresholds (M3)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue BLOOM_HIGH_THRESHOLD = BUILDER
+            .comment("Bloom at or above this value: thriving chunk (+15% machine speed, faster plants, firefly motes).")
+            .defineInRange("bloomHighThreshold", 70, 0, 100);
+
+    public static final ModConfigSpec.IntValue BLOOM_LOW_THRESHOLD = BUILDER
+            .comment("Bloom below this value: machines -20%, plants grow slower.")
+            .defineInRange("bloomLowThreshold", 40, 0, 100);
+
+    public static final ModConfigSpec.IntValue BLOOM_WITHERED_THRESHOLD = BUILDER
+            .comment("Bloom below this value: machines -50% and jam, plants cannot grow, ashen motes appear.")
+            .defineInRange("bloomWitheredThreshold", 20, 0, 100);
+
+    public static final ModConfigSpec.IntValue BLOOM_NATURAL_REGEN_TICKS = BUILDER
+            .comment("Ticks of recovery per +1 Bloom when a chunk has no Gray (accumulated at 20 per second: 100 = +1 Bloom every 5 seconds).")
+            .defineInRange("bloomNaturalRegenTicks", 100, 20, 24000);
+
+    // ---------------------------------------------------------------------
+    // Radiance machines & plants (M3)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue RESONATOR_HUM_BUFFER = BUILDER
+            .comment("Input Hum buffer of the Resonator.")
+            .defineInRange("resonatorHumBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_RADIANCE_BUFFER = BUILDER
+            .comment("Output Radiance buffer of the Resonator.")
+            .defineInRange("resonatorRadianceBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_HUM_PER_OPERATION = BUILDER
+            .comment("Hum consumed per Resonator operation (4 Hum -> 1 Radiance by default, 25% efficiency).")
+            .defineInRange("resonatorHumPerOperation", 4, 1, 10000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_RADIANCE_PER_OPERATION = BUILDER
+            .comment("Radiance produced per Resonator operation.")
+            .defineInRange("resonatorRadiancePerOperation", 1, 1, 10000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_TICKS_PER_OPERATION = BUILDER
+            .comment("Ticks per Resonator operation at normal Bloom (20 ticks = up to 1 Radiance/s, consuming up to 4 Hum/s).")
+            .defineInRange("resonatorTicksPerOperation", 20, 1, 12000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_OPERATIONS_PER_GRAY = BUILDER
+            .comment("Resonator operations per +1 Gray in the chunk (2 operations = 1 Gray per 2 Radiance).")
+            .defineInRange("resonatorOperationsPerGray", 2, 1, 1000);
+
+    public static final ModConfigSpec.IntValue RESONATOR_PUSH_PER_TICK = BUILDER
+            .comment("Maximum Radiance the Resonator pushes into each adjacent receiver per tick.")
+            .defineInRange("resonatorPushPerTick", 20, 1, 100000);
+
+    public static final ModConfigSpec.IntValue GLOWBLOOM_RADIANCE_PER_SECOND = BUILDER
+            .comment("Radiance produced per second by a mature Glowbloom during the day.")
+            .defineInRange("glowbloomRadiancePerSecond", 1, 1, 10000);
+
+    public static final ModConfigSpec.IntValue GLOWBLOOM_BUFFER_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of a Glowbloom.")
+            .defineInRange("glowbloomBufferCapacity", 64, 1, 100000);
+
+    public static final ModConfigSpec.IntValue GLOWBLOOM_PUSH_PER_TICK = BUILDER
+            .comment("Maximum Radiance a Glowbloom pushes into each adjacent receiver per tick.")
+            .defineInRange("glowbloomPushPerTick", 10, 1, 100000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_HUM_PER_OPERATION = BUILDER
+            .comment("Hum consumed per Chimebell operation (4 Hum -> 1 Radiance = 2:1, clean).")
+            .defineInRange("chimebellHumPerOperation", 4, 1, 10000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_RADIANCE_PER_OPERATION = BUILDER
+            .comment("Radiance produced per Chimebell operation.")
+            .defineInRange("chimebellRadiancePerOperation", 1, 1, 10000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_TICKS_PER_OPERATION = BUILDER
+            .comment("Ticks per Chimebell operation (40 ticks = 0.5 Radiance/s).")
+            .defineInRange("chimebellTicksPerOperation", 40, 1, 12000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_BUFFER_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of a Chimebell.")
+            .defineInRange("chimebellBufferCapacity", 64, 1, 100000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_PUSH_PER_TICK = BUILDER
+            .comment("Maximum Radiance a Chimebell pushes into each adjacent receiver per tick.")
+            .defineInRange("chimebellPushPerTick", 10, 1, 100000);
+
+    public static final ModConfigSpec.IntValue CHIMEBELL_MACHINE_RADIUS = BUILDER
+            .comment("Radius in which a Chimebell needs a machine/generator (Windmill, Resonator, Flywheel) to wake up.")
+            .defineInRange("chimebellMachineRadius", 5, 1, 16);
+
+    public static final ModConfigSpec.IntValue GLIMMER_POD_CAPACITY = BUILDER
+            .comment("Radiance capacity of the Glimmer Pod buffer.")
+            .defineInRange("glimmerPodCapacity", 2000, 1, 10000000);
+
+    public static final ModConfigSpec.IntValue GLIMMER_POD_MAX_TRANSFER = BUILDER
+            .comment("Maximum Radiance the Glimmer Pod can receive or give per operation.")
+            .defineInRange("glimmerPodMaxTransfer", 1000, 1, 10000000);
+
+    public static final ModConfigSpec.IntValue LIGHTVINE_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of a Lightvine conduit.")
+            .defineInRange("lightvineCapacity", 128, 1, 100000);
+
+    public static final ModConfigSpec.IntValue LIGHTVINE_TRANSFER_RATE = BUILDER
+            .comment("Maximum Radiance a Lightvine moves per neighbor per tick.")
+            .defineInRange("lightvineTransferRate", 32, 1, 100000);
+
+    public static final ModConfigSpec.IntValue FIREFLY_LANTERN_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of a Firefly Lantern.")
+            .defineInRange("fireflyLanternCapacity", 100, 1, 100000);
+
+    public static final ModConfigSpec.IntValue FIREFLY_LANTERN_TICKS_PER_RADIANCE = BUILDER
+            .comment("Ticks per 1 Radiance consumed by a lit Firefly Lantern (40 ticks = 0.5 Radiance/s).")
+            .defineInRange("fireflyLanternTicksPerRadiance", 40, 1, 12000);
+
+    public static final ModConfigSpec.IntValue FIREFLY_LANTERN_TICKS_PER_BLOOM = BUILDER
+            .comment("Ticks a Firefly Lantern must be lit to restore +1 Bloom (1200 ticks = 1 minute).")
+            .defineInRange("fireflyLanternTicksPerBloom", 1200, 20, 240000);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_TICKS_PER_OPERATION = BUILDER
+            .comment("Ticks per Ash Lily cleaning operation (80 ticks = 1 Gray per 4 seconds).")
+            .defineInRange("ashLilyTicksPerOperation", 80, 1, 24000);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_BLOOM_PER_OPERATION = BUILDER
+            .comment("Bloom restored per Ash Lily cleaning operation.")
+            .defineInRange("ashLilyBloomPerOperation", 2, 1, 100);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_RADIANCE_ACCUMULATION_PER_OPERATION = BUILDER
+            .comment("Radiance accumulation per Ash Lily cleaning operation (4 per op with threshold 10 gives 0.1 Radiance/s).")
+            .defineInRange("ashLilyRadianceAccumulationPerOperation", 4, 1, 1000);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_RADIANCE_THRESHOLD = BUILDER
+            .comment("Accumulated Radiance needed for +1 Radiance from an Ash Lily.")
+            .defineInRange("ashLilyRadianceThreshold", 10, 1, 10000);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_BUFFER_CAPACITY = BUILDER
+            .comment("Internal Radiance buffer of an Ash Lily.")
+            .defineInRange("ashLilyBufferCapacity", 32, 1, 100000);
+
+    public static final ModConfigSpec.IntValue ASH_LILY_PUSH_PER_TICK = BUILDER
+            .comment("Maximum Radiance an Ash Lily pushes into each adjacent receiver per tick.")
+            .defineInRange("ashLilyPushPerTick", 10, 1, 100000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

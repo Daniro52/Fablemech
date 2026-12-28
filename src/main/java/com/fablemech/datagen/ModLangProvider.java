@@ -46,6 +46,22 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.FLYWHEEL, "Маховик");
             addBlock(ModBlocks.COPPER_VEIN, "Медная жила");
             add("message.fablemech.hum", "Гул: %s / %s");
+            add("message.fablemech.hand_crank.transferred", "Ручной привод: +%s Гула → в приёмнике %s / %s");
+            add("message.fablemech.hand_crank.full", "Ручной привод: приёмник полон (%s / %s)");
+            add("message.fablemech.hand_crank.no_target", "Ручной привод: рядом нет приёмника Гула");
+            // Radiance machines & flowers (M3)
+            addItem(ModItems.AMETHYST_LENS, "Аметистовая линза");
+            addBlock(ModBlocks.RESONATOR, "Резонатор");
+            addBlock(ModBlocks.GLIMMER_POD, "Гриб-накопитель");
+            addBlock(ModBlocks.LIGHTVINE, "Светолиана");
+            addBlock(ModBlocks.FIREFLY_LANTERN, "Светляковый фонарь");
+            addBlock(ModBlocks.CHIMEBELL, "Колокольчик-резонатор");
+            addItem(ModItems.CHIMEBELL_SEEDS, "Семена Колокольчика-резонатора");
+            addBlock(ModBlocks.ASH_LILY, "Пепельная лилия");
+            addItem(ModItems.ASH_LILY_SEEDS, "Семена Пепельной лилии");
+            add("message.fablemech.radiance", "Сияние: %s / %s");
+            add("message.fablemech.bloom", "Цветение: %s | Серость: %s");
+            add("message.fablemech.resonator_status", "Гул: %s/%s | Сияние: %s/%s | Цветение: %s | Серость: %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -79,6 +95,22 @@ public final class ModLangProvider extends LanguageProvider {
             addBlock(ModBlocks.FLYWHEEL, "Flywheel");
             addBlock(ModBlocks.COPPER_VEIN, "Copper Vein");
             add("message.fablemech.hum", "Hum: %s / %s");
+            add("message.fablemech.hand_crank.transferred", "Hand Crank: +%s Hum → receiver %s / %s");
+            add("message.fablemech.hand_crank.full", "Hand Crank: receiver is full (%s / %s)");
+            add("message.fablemech.hand_crank.no_target", "Hand Crank: no Hum receiver nearby");
+            // Radiance machines & flowers (M3)
+            addItem(ModItems.AMETHYST_LENS, "Amethyst Lens");
+            addBlock(ModBlocks.RESONATOR, "Resonator");
+            addBlock(ModBlocks.GLIMMER_POD, "Glimmer Pod");
+            addBlock(ModBlocks.LIGHTVINE, "Lightvine");
+            addBlock(ModBlocks.FIREFLY_LANTERN, "Firefly Lantern");
+            addBlock(ModBlocks.CHIMEBELL, "Chimebell");
+            addItem(ModItems.CHIMEBELL_SEEDS, "Chimebell Seeds");
+            addBlock(ModBlocks.ASH_LILY, "Ash Lily");
+            addItem(ModItems.ASH_LILY_SEEDS, "Ash Lily Seeds");
+            add("message.fablemech.radiance", "Radiance: %s / %s");
+            add("message.fablemech.bloom", "Bloom: %s | Gray: %s");
+            add("message.fablemech.resonator_status", "Hum: %s/%s | Radiance: %s/%s | Bloom: %s | Gray: %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config

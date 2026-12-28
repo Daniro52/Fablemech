@@ -1,8 +1,15 @@
 package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
+import com.fablemech.blockentity.AshLilyBlockEntity;
+import com.fablemech.blockentity.ChimebellBlockEntity;
 import com.fablemech.blockentity.CopperVeinBlockEntity;
+import com.fablemech.blockentity.FireflyLanternBlockEntity;
 import com.fablemech.blockentity.FlywheelBlockEntity;
+import com.fablemech.blockentity.GlimmerPodBlockEntity;
+import com.fablemech.blockentity.GlowbloomBlockEntity;
+import com.fablemech.blockentity.LightvineBlockEntity;
+import com.fablemech.blockentity.ResonatorBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -16,6 +23,7 @@ public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Fablemech.MOD_ID);
 
+    // ---- Hum machines (M2) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WindmillBlockEntity>> WINDMILL =
             BLOCK_ENTITIES.register("windmill", () ->
                     BlockEntityType.Builder.of(WindmillBlockEntity::new, ModBlocks.WINDMILL.get()).build(null));
@@ -27,6 +35,36 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperVeinBlockEntity>> COPPER_VEIN =
             BLOCK_ENTITIES.register("copper_vein", () ->
                     BlockEntityType.Builder.of(CopperVeinBlockEntity::new, ModBlocks.COPPER_VEIN.get()).build(null));
+
+    // ---- Radiance machines (M3) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ResonatorBlockEntity>> RESONATOR =
+            BLOCK_ENTITIES.register("resonator", () ->
+                    BlockEntityType.Builder.of(ResonatorBlockEntity::new, ModBlocks.RESONATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlimmerPodBlockEntity>> GLIMMER_POD =
+            BLOCK_ENTITIES.register("glimmer_pod", () ->
+                    BlockEntityType.Builder.of(GlimmerPodBlockEntity::new, ModBlocks.GLIMMER_POD.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LightvineBlockEntity>> LIGHTVINE =
+            BLOCK_ENTITIES.register("lightvine", () ->
+                    BlockEntityType.Builder.of(LightvineBlockEntity::new, ModBlocks.LIGHTVINE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireflyLanternBlockEntity>> FIREFLY_LANTERN =
+            BLOCK_ENTITIES.register("firefly_lantern", () ->
+                    BlockEntityType.Builder.of(FireflyLanternBlockEntity::new, ModBlocks.FIREFLY_LANTERN.get()).build(null));
+
+    // ---- Magic flowers (M3) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlowbloomBlockEntity>> GLOWBLOOM =
+            BLOCK_ENTITIES.register("glowbloom", () ->
+                    BlockEntityType.Builder.of(GlowbloomBlockEntity::new, ModBlocks.GLOWBLOOM.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChimebellBlockEntity>> CHIMEBELL =
+            BLOCK_ENTITIES.register("chimebell", () ->
+                    BlockEntityType.Builder.of(ChimebellBlockEntity::new, ModBlocks.CHIMEBELL.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AshLilyBlockEntity>> ASH_LILY =
+            BLOCK_ENTITIES.register("ash_lily", () ->
+                    BlockEntityType.Builder.of(AshLilyBlockEntity::new, ModBlocks.ASH_LILY.get()).build(null));
 
     private ModBlockEntities() {
     }

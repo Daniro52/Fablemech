@@ -30,5 +30,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Glowbloom
         basicItem(ModItems.GLOWBLOOM_SEEDS.get());
         basicItem(ModItems.GLOWBLOOM_PETALS.get());
+
+        // Radiance flowers & components (M3)
+        basicItem(ModItems.AMETHYST_LENS.get());
+        basicItem(ModItems.ASH_LILY_SEEDS.get());
+        basicItem(ModItems.CHIMEBELL_SEEDS.get());
     }
 }

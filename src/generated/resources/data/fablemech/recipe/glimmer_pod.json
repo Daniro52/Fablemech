@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:starwood_planks"
+    },
+    {
+      "item": "fablemech:starwood_planks"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    },
+    {
+      "item": "fablemech:brass_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:glimmer_pod"
+  }
+}

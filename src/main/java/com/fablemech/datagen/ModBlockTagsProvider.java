@@ -56,11 +56,15 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SAPLINGS)
                 .add(ModBlocks.STARWOOD_SAPLING.get());
 
-        // Glowbloom is a flower (bees like it, flower pots / mods can detect it)
+        // Magical flowers (bees like them, flower pots / mods can detect them)
         tag(BlockTags.SMALL_FLOWERS)
-                .add(ModBlocks.GLOWBLOOM.get());
+                .add(ModBlocks.GLOWBLOOM.get())
+                .add(ModBlocks.CHIMEBELL.get())
+                .add(ModBlocks.ASH_LILY.get());
         tag(BlockTags.FLOWERS)
-                .add(ModBlocks.GLOWBLOOM.get());
+                .add(ModBlocks.GLOWBLOOM.get())
+                .add(ModBlocks.CHIMEBELL.get())
+                .add(ModBlocks.ASH_LILY.get());
 
         // Hum machines (M2): wooden machines are mined with an axe, metal ones with a pickaxe
         tag(BlockTags.MINEABLE_WITH_AXE)
@@ -69,5 +73,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.FLYWHEEL.get())
                 .add(ModBlocks.COPPER_VEIN.get());
+
+        // Radiance machines & flowers (M3)
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.RESONATOR.get())
+                .add(ModBlocks.FIREFLY_LANTERN.get());
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.GLIMMER_POD.get());
+        tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.LIGHTVINE.get());
     }
 }

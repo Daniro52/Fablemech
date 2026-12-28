@@ -51,9 +51,21 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> GLOWBLOOM_SEEDS = ITEMS.register("glowbloom_seeds",
             () -> new ItemNameBlockItem(ModBlocks.GLOWBLOOM.get(), new Item.Properties()));
 
-    /** Glowbloom petals — harvested from a mature flower; used in future magical recipes. */
+    /** Glowbloom petals — harvested from a mature flower; used in magical recipes. */
     public static final DeferredHolder<Item, Item> GLOWBLOOM_PETALS = ITEMS.register("glowbloom_petals",
             () -> new Item(new Item.Properties()));
+
+    /** Amethyst lens — Glowbloom petals grown around an amethyst shard; the heart of the Resonator. */
+    public static final DeferredHolder<Item, Item> AMETHYST_LENS = ITEMS.register("amethyst_lens",
+            () -> new Item(new Item.Properties()));
+
+    /** Ash Lily seeds — place an Ash Lily, the cleaner of the Gray. */
+    public static final DeferredHolder<Item, Item> ASH_LILY_SEEDS = ITEMS.register("ash_lily_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.ASH_LILY.get(), new Item.Properties()));
+
+    /** Chimebell seeds — place a Chimebell, the living Hum-to-Radiance converter. */
+    public static final DeferredHolder<Item, Item> CHIMEBELL_SEEDS = ITEMS.register("chimebell_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.CHIMEBELL.get(), new Item.Properties()));
 
     // ---------------------------------------------------------------------
     // Block items
@@ -98,6 +110,19 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, Item> COPPER_VEIN_ITEM = ITEMS.register("copper_vein",
             () -> new BlockItem(ModBlocks.COPPER_VEIN.get(), new Item.Properties()));
+
+    // Radiance machines & flowers (M3)
+    public static final DeferredHolder<Item, Item> RESONATOR_ITEM = ITEMS.register("resonator",
+            () -> new BlockItem(ModBlocks.RESONATOR.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> GLIMMER_POD_ITEM = ITEMS.register("glimmer_pod",
+            () -> new BlockItem(ModBlocks.GLIMMER_POD.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> LIGHTVINE_ITEM = ITEMS.register("lightvine",
+            () -> new BlockItem(ModBlocks.LIGHTVINE.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> FIREFLY_LANTERN_ITEM = ITEMS.register("firefly_lantern",
+            () -> new BlockItem(ModBlocks.FIREFLY_LANTERN.get(), new Item.Properties()));
 
     private ModItems() {
     }

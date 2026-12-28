@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "L": {
+      "item": "fablemech:amethyst_lens"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "GLG",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:resonator"
+  }
+}

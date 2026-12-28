@@ -1,10 +1,16 @@
 package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
+import com.fablemech.block.AshLilyBlock;
+import com.fablemech.block.ChimebellBlock;
 import com.fablemech.block.CopperVeinBlock;
+import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.FlywheelBlock;
+import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
+import com.fablemech.block.LightvineBlock;
+import com.fablemech.block.ResonatorBlock;
 import com.fablemech.block.WindmillBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -132,7 +138,7 @@ public final class ModBlocks {
     // Glowbloom — the first magical flower
     // ---------------------------------------------------------------------
 
-    /** Glowbloom — crop-like flower with four growth stages. */
+    /** Glowbloom — crop-like flower with four growth stages; a mature flower glows softly. */
     public static final DeferredHolder<Block, Block> GLOWBLOOM = BLOCKS.register("glowbloom",
             () -> new GlowbloomBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
@@ -140,7 +146,69 @@ public final class ModBlocks {
                     .randomTicks()
                     .instabreak()
                     .sound(SoundType.CROP)
-                    .pushReaction(PushReaction.DESTROY)));
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(GlowbloomBlock.AGE) >= GlowbloomBlock.MAX_AGE ? 10 : 0)));
+
+    // ---------------------------------------------------------------------
+    // Radiance machines & flowers (M3)
+    // ---------------------------------------------------------------------
+
+    /** Resonator — fast and dirty Hum -> Radiance converter; produces Gray. */
+    public static final DeferredHolder<Block, Block> RESONATOR = BLOCKS.register("resonator",
+            () -> new ResonatorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.METAL)));
+
+    /** Glimmer Pod — glowing mushroom that stores 2000 Radiance. */
+    public static final DeferredHolder<Block, Block> GLIMMER_POD = BLOCKS.register("glimmer_pod",
+            () -> new GlimmerPodBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(1.5F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .lightLevel(state -> 7)));
+
+    /** Lightvine — the Radiance conduit. */
+    public static final DeferredHolder<Block, Block> LIGHTVINE = BLOCKS.register("lightvine",
+            () -> new LightvineBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .strength(0.6F)
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> 4)));
+
+    /** Firefly Lantern — consumes 0.5 Radiance/s to glow and restore Bloom. */
+    public static final DeferredHolder<Block, Block> FIREFLY_LANTERN = BLOCKS.register("firefly_lantern",
+            () -> new FireflyLanternBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(0.8F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> state.getValue(FireflyLanternBlock.LIT) ? 15 : 0)));
+
+    /** Chimebell — clean, slow Hum -> Radiance converter (living resonator). */
+    public static final DeferredHolder<Block, Block> CHIMEBELL = BLOCKS.register("chimebell",
+            () -> new ChimebellBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(ChimebellBlock.AGE) >= ChimebellBlock.MAX_AGE ? 8 : 0)));
+
+    /** Ash Lily — eats Gray and restores Bloom. */
+    public static final DeferredHolder<Block, Block> ASH_LILY = BLOCKS.register("ash_lily",
+            () -> new AshLilyBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(AshLilyBlock.AGE) >= AshLilyBlock.MAX_AGE ? 4 : 0)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

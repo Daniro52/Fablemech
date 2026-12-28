@@ -5,6 +5,7 @@ import com.fablemech.energy.HumEnergy;
 import com.fablemech.energy.IHumStorage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -22,6 +23,8 @@ import org.jetbrains.annotations.Nullable;
  * Right-click to push {@code handCrankHumPerUse} Hum (20 by default) into an adjacent Hum storage:
  * a Flywheel or a Copper Vein (which then carries the Hum further). Tries the clicked side first,
  * then the other sides of the block.
+ * <p>
+ * The Hand Crank itself stores no Hum — the action bar reports how much Hum went into the receiver.
  */
 public class HandCrankBlock extends Block {
     public HandCrankBlock(Properties properties) {
@@ -35,14 +38,18 @@ public class HandCrankBlock extends Block {
         }
         IHumStorage target = findTarget(level, pos, hitResult.getDirection());
         if (target == null) {
+            player.displayClientMessage(Component.translatable("message.fablemech.hand_crank.no_target"), true);
             return InteractionResult.PASS;
         }
         int amount = FablemechConfig.HAND_CRANK_HUM_PER_USE.get();
         int accepted = target.receiveHum(amount, false);
         if (accepted <= 0) {
+            player.displayClientMessage(Component.translatable("message.fablemech.hand_crank.full",
+                    target.getHumStored(), target.getHumCapacity()), true);
             return InteractionResult.PASS;
         }
-        HumEnergy.showHum(player, target);
+        player.displayClientMessage(Component.translatable("message.fablemech.hand_crank.transferred",
+                accepted, target.getHumStored(), target.getHumCapacity()), true);
         level.playSound(null, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6F, 1.1F);
         player.swing(InteractionHand.MAIN_HAND, true);
         return InteractionResult.CONSUME;
@@ -72,6 +79,6 @@ public class HandCrankBlock extends Block {
         if (storage == null || !storage.canReceiveHum()) {
             return null;
         }
-        return storage.receiveHum(1, true) > 0 ? storage : null;
+        return storage;
     }
 }

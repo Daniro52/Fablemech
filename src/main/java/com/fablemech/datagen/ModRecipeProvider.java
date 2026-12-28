@@ -168,5 +168,65 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.COPPER_INGOT)
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Radiance machines & flowers (M3)
+        // -----------------------------------------------------------------
+
+        // Amethyst Lens: an amethyst shard grown with two Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.AMETHYST_LENS.get())
+                .requires(Items.AMETHYST_SHARD)
+                .requires(ModItems.GLOWBLOOM_PETALS.get(), 2)
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // Resonator: brass casing + copper coils + brass gears around an Amethyst Lens
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.RESONATOR_ITEM.get())
+                .pattern("BCB")
+                .pattern("GLG")
+                .pattern("BCB")
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('C', Items.COPPER_INGOT)
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('L', ModItems.AMETHYST_LENS.get())
+                .unlockedBy("has_amethyst_lens", has(ModItems.AMETHYST_LENS.get()))
+                .save(output);
+
+        // Glimmer Pod: Starwood planks, a brass ring and Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.GLIMMER_POD_ITEM.get())
+                .requires(ModBlocks.STARWOOD_PLANKS.get(), 2)
+                .requires(ModItems.GLOWBLOOM_PETALS.get())
+                .requires(ModItems.BRASS_INGOT.get())
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // Lightvine: living Starwood leaves woven with Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.LIGHTVINE_ITEM.get(), 3)
+                .requires(ModBlocks.STARWOOD_LEAVES.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get())
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // Firefly Lantern: a glass jar with a brass lid, filled with Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FIREFLY_LANTERN_ITEM.get())
+                .requires(Items.GLASS)
+                .requires(ModItems.BRASS_INGOT.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get(), 2)
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // Ash Lily seeds: Glowbloom seeds crossed with charcoal (temporary recipe until the Gray Glade)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ASH_LILY_SEEDS.get(), 2)
+                .requires(ModItems.GLOWBLOOM_SEEDS.get())
+                .requires(Items.CHARCOAL)
+                .unlockedBy("has_glowbloom_seeds", has(ModItems.GLOWBLOOM_SEEDS.get()))
+                .save(output);
+
+        // Chimebell seeds: Glowbloom seeds grafted onto a brass gear (temporary recipe until the Forgotten Workshop)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CHIMEBELL_SEEDS.get(), 2)
+                .requires(ModItems.GLOWBLOOM_SEEDS.get())
+                .requires(ModItems.BRASS_GEAR.get())
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
     }
 }

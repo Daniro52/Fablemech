@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "fablemech:block/firefly_lantern_unlit"
+    },
+    "lit=true": {
+      "model": "fablemech:block/firefly_lantern_lit"
+    }
+  }
+}

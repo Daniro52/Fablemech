@@ -9,13 +9,16 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.List;
@@ -62,6 +65,14 @@ public final class ModLootTableProvider extends LootTableProvider {
             dropSelf(ModBlocks.FLYWHEEL.get());
             dropSelf(ModBlocks.COPPER_VEIN.get());
 
+            // Radiance machines & flowers (M3)
+            dropSelf(ModBlocks.RESONATOR.get());
+            dropSelf(ModBlocks.GLIMMER_POD.get());
+            dropSelf(ModBlocks.LIGHTVINE.get());
+            dropSelf(ModBlocks.FIREFLY_LANTERN.get());
+            add(ModBlocks.ASH_LILY.get(), seedDrop(ModBlocks.ASH_LILY.get(), ModItems.ASH_LILY_SEEDS.get()));
+            add(ModBlocks.CHIMEBELL.get(), seedDrop(ModBlocks.CHIMEBELL.get(), ModItems.CHIMEBELL_SEEDS.get()));
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();
@@ -71,6 +82,16 @@ public final class ModLootTableProvider extends LootTableProvider {
                                     .when(grownForExtra)
                                     .add(LootItem.lootTableItem(ModItems.GLOWBLOOM_PETALS.get())
                                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+        }
+
+        /**
+         * Simple seed drop: 1-2 seeds, no matter the growth stage.
+         */
+        private LootTable.Builder seedDrop(Block block, Item seed) {
+            return LootTable.lootTable().withPool(LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(this.applyExplosionDecay(block, LootItem.lootTableItem(seed)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
         }
 
         private static LootItemCondition.Builder grownCondition() {

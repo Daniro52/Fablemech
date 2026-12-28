@@ -6,6 +6,8 @@
     "fablemech:zinc_block",
     "fablemech:raw_zinc_block",
     "fablemech:flywheel",
-    "fablemech:copper_vein"
+    "fablemech:copper_vein",
+    "fablemech:resonator",
+    "fablemech:firefly_lantern"
   ]
 }

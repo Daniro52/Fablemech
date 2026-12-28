@@ -44,6 +44,14 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.WINDMILL_ITEM.get());
                         output.accept(ModItems.FLYWHEEL_ITEM.get());
                         output.accept(ModItems.COPPER_VEIN_ITEM.get());
+                        // Radiance machines & flowers (M3)
+                        output.accept(ModItems.AMETHYST_LENS.get());
+                        output.accept(ModItems.RESONATOR_ITEM.get());
+                        output.accept(ModItems.GLIMMER_POD_ITEM.get());
+                        output.accept(ModItems.LIGHTVINE_ITEM.get());
+                        output.accept(ModItems.FIREFLY_LANTERN_ITEM.get());
+                        output.accept(ModItems.CHIMEBELL_SEEDS.get());
+                        output.accept(ModItems.ASH_LILY_SEEDS.get());
                     })
                     .build());
 

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fablemech:block/starwood_planks",
+    "side": "fablemech:block/firefly_lantern_side_unlit",
+    "top": "fablemech:block/firefly_lantern_top_unlit"
+  }
+}

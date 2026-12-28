@@ -1,6 +1,10 @@
 package com.fablemech.datagen;
 
 import com.fablemech.Fablemech;
+import com.fablemech.block.AshLilyBlock;
+import com.fablemech.block.ChimebellBlock;
+import com.fablemech.block.FableFlowerBlock;
+import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
@@ -75,5 +79,38 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
         // Copper vein uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/copper_vein.json)
         simpleBlockWithItem(ModBlocks.COPPER_VEIN.get(), models().getExistingFile(modLoc("block/copper_vein")));
+
+        // ---- Radiance machines & flowers (M3) ----
+        ModelFile resonatorModel = models().cubeColumn("resonator",
+                modLoc("block/resonator_side"), modLoc("block/resonator_top"));
+        simpleBlockWithItem(ModBlocks.RESONATOR.get(), resonatorModel);
+
+        ModelFile glimmerPodModel = models().cubeBottomTop("glimmer_pod",
+                modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_top"));
+        simpleBlockWithItem(ModBlocks.GLIMMER_POD.get(), glimmerPodModel);
+
+        // Lightvine uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/lightvine.json)
+        simpleBlockWithItem(ModBlocks.LIGHTVINE.get(), models().getExistingFile(modLoc("block/lightvine")));
+
+        ModelFile lanternLit = models().cubeBottomTop("firefly_lantern_lit",
+                modLoc("block/firefly_lantern_side_lit"), modLoc("block/starwood_planks"), modLoc("block/firefly_lantern_top_lit"));
+        ModelFile lanternUnlit = models().cubeBottomTop("firefly_lantern_unlit",
+                modLoc("block/firefly_lantern_side_unlit"), modLoc("block/starwood_planks"), modLoc("block/firefly_lantern_top_unlit"));
+        getVariantBuilder(ModBlocks.FIREFLY_LANTERN.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(FireflyLanternBlock.LIT) ? lanternLit : lanternUnlit).build());
+        simpleBlockItem(ModBlocks.FIREFLY_LANTERN.get(), lanternUnlit);
+
+        ModelFile[] ashLilyStages = new ModelFile[FableFlowerBlock.MAX_AGE + 1];
+        ModelFile[] chimebellStages = new ModelFile[FableFlowerBlock.MAX_AGE + 1];
+        for (int age = 0; age <= FableFlowerBlock.MAX_AGE; age++) {
+            ashLilyStages[age] = models().cross("ash_lily_stage" + age, modLoc("block/ash_lily_stage" + age))
+                    .renderType("minecraft:cutout");
+            chimebellStages[age] = models().cross("chimebell_stage" + age, modLoc("block/chimebell_stage" + age))
+                    .renderType("minecraft:cutout");
+        }
+        getVariantBuilder(ModBlocks.ASH_LILY.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(ashLilyStages[state.getValue(AshLilyBlock.AGE)]).build());
+        getVariantBuilder(ModBlocks.CHIMEBELL.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(chimebellStages[state.getValue(ChimebellBlock.AGE)]).build());
     }
 }

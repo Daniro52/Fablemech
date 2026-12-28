@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "fablemech:brass_ingot"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    },
+    {
+      "item": "fablemech:glowbloom_petals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:firefly_lantern"
+  }
+}

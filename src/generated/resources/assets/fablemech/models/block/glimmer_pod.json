@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fablemech:block/glimmer_pod_side",
+    "side": "fablemech:block/glimmer_pod_side",
+    "top": "fablemech:block/glimmer_pod_top"
+  }
+}

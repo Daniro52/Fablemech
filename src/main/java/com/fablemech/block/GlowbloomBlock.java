@@ -1,40 +1,32 @@
 package com.fablemech.block;
 
+import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Glowbloom — the first magical flower of the Singing Forest.
  * <p>
- * A crop-like plant with four growth stages. It grows only when both conditions from the GDD are met:
- * light level 9 or higher, and water within a 3-block radius. When mature (age 3) it drops petals and seeds.
- * Producing Radiance is planned for M3 (energy system).
+ * Grows when light level is 9+ and water is within a 3-block radius. When mature (age 3) it produces
+ * 1 Radiance per second during the day and pushes it into adjacent Glimmer Pods, Lightvines or
+ * Firefly Lanterns (see {@link GlowbloomBlockEntity}).
  */
-public class GlowbloomBlock extends BushBlock implements BonemealableBlock {
+public class GlowbloomBlock extends FableFlowerBlock {
     public static final MapCodec<GlowbloomBlock> CODEC = simpleCodec(GlowbloomBlock::new);
-    public static final int MAX_AGE = 3;
-    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int WATER_RADIUS = 3;
-    private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
 
     public GlowbloomBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }
 
     @Override
@@ -43,30 +35,14 @@ public class GlowbloomBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
-    }
-
-    @Override
-    protected boolean isRandomlyTicking(BlockState state) {
-        return state.getValue(AGE) < MAX_AGE;
-    }
-
-    @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isAreaLoaded(pos, WATER_RADIUS)) {
-            return;
-        }
-        int age = state.getValue(AGE);
-        if (age < MAX_AGE && canGrow(level, pos) && random.nextInt(3) == 0) {
-            level.setBlock(pos, state.setValue(AGE, age + 1), 2);
-        }
+    public boolean canGrow(LevelReader level, BlockPos pos) {
+        return hasGrowthConditions(level, pos);
     }
 
     /**
-     * Growth conditions: light level >= 9 and water within {@link #WATER_RADIUS} blocks.
+     * Growth and production conditions: light level >= 9 and water within {@link #WATER_RADIUS} blocks.
      */
-    public static boolean canGrow(LevelReader level, BlockPos pos) {
+    public static boolean hasGrowthConditions(LevelReader level, BlockPos pos) {
         return level.getMaxLocalRawBrightness(pos) >= 9 && hasWaterNearby(level, pos);
     }
 
@@ -85,26 +61,19 @@ public class GlowbloomBlock extends BushBlock implements BonemealableBlock {
         return false;
     }
 
+    @Nullable
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < MAX_AGE;
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new GlowbloomBlockEntity(pos, state);
     }
 
+    @Nullable
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < MAX_AGE && canGrow(level, pos);
-    }
-
-    @Override
-    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        int age = state.getValue(AGE);
-        if (age < MAX_AGE && canGrow(level, pos)) {
-            level.setBlock(pos, state.setValue(AGE, age + 1), 2);
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide) {
+            return null;
         }
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE);
+        return (BlockEntityTicker<T>) (BlockEntityTicker<GlowbloomBlockEntity>) GlowbloomBlockEntity::serverTick;
     }
 }
