@@ -30,7 +30,8 @@ import org.jetbrains.annotations.Nullable;
  * {@code LightvineRenderer} and carry Radiance between the anchors.
  */
 public class LightvineBlock extends Block implements EntityBlock {
-    private static final VoxelShape SHAPE = Block.box(4.5, 0.0, 4.5, 11.5, 10.0, 11.5);
+    // Regular fairytale mushroom anchor: wide cap with a cream stem and a glowing dewdrop on top.
+    private static final VoxelShape SHAPE = Block.box(2.5, 0.0, 2.5, 13.5, 10.5, 13.5);
 
     public LightvineBlock(Properties properties) {
         super(properties);

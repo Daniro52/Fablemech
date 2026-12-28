@@ -98,8 +98,8 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
             double fanAmp = (dupIndex - (dupTotal - 1) / 2.0) * 0.26;
             double sag = 0.09 * dist + 0.20 + dupIndex * 0.11;
             sag = Math.min(sag, 2.6);
-            double sx = 0.5, sy = 0.52, sz = 0.5;
-            double ex = dx + 0.5, ey = dy + 0.52, ez = dz + 0.5;
+            double sx = 0.5, sy = 0.64, sz = 0.5;
+            double ex = dx + 0.5, ey = dy + 0.64, ez = dz + 0.5;
 
             double[][] pts = new double[SEGMENTS + 1][3];
             for (int s = 0; s <= SEGMENTS; s++) {

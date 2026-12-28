@@ -3,133 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fablemech — крепления Светолианы: грибочки (варианты)</title>
+<title>Fablemech — крепление Светолианы: сказочный гриб</title>
 <style>
-  :root {
-    --bg: #12181b; --panel: #1b2428; --panel2: #202b30; --line: #2f3f45;
-    --text: #e6efea; --muted: #9fb3b5; --gold: #ffe38a; --teal: #7ff2d0; --brass: #c38f2f;
-  }
+  :root { --bg:#12181b; --panel:#1b2428; --line:#2f3f45; --text:#e6efea; --muted:#9fb3b5; --gold:#ffe38a; --teal:#7ff2d0; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 0 0 70px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%);
-         color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
-  header { padding: 26px 28px 8px; max-width: 1280px; margin: 0 auto; }
-  h1 { margin: 0 0 6px; font-size: 25px; color: var(--gold); font-weight: 700; }
-  h2 { margin: 30px 0 8px; font-size: 20px; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-  h3 { margin: 4px 0 4px; font-size: 18px; color: var(--gold); }
-  p { margin: 7px 0; }
-  .sub { color: var(--muted); max-width: 980px; }
-  main { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
-  .notice { margin: 14px 0 10px; padding: 12px 14px; border-left: 3px solid var(--brass); background: rgba(195,143,47,.10); border-radius: 6px; max-width: 1020px; }
-  .hero img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
-  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-  .card.chosen { border-color: #6bc7b3; box-shadow: 0 0 0 1px rgba(127,242,208,.25); }
-  .card img { width: 100%; border-radius: 8px; border: 1px solid #26343a; display: block; }
-  .desc { font-size: 13.5px; color: #cfe0df; }
-  .palette { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
-  .swatch { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); }
-  .swatch i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.15); }
-  .plus { font-size: 12.5px; color: var(--teal); }
-  .minus { font-size: 12.5px; color: #c9a8a8; }
-  .choose { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 13px; background: #1f2a2e; user-select: none; }
-  .choose input { accent-color: #61c9b7; }
-  .summary-wrap { margin-top: 22px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; max-width: 760px; }
-  #summary { width: 100%; min-height: 70px; background: #11181b; color: #d9e7e3; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font: 13px Consolas, monospace; }
-  .toolbar { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-  button { background: #2a3a40; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; font: inherit; }
-  button.primary { background: #2f5c55; border-color: #48877c; }
-  .scene img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--panel2); color: #cfe0df; }
+  body { margin:0; padding:0 0 60px; background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding:26px 28px 8px; max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:25px; color:var(--gold); }
+  p { margin:7px 0; }
+  .sub { color:var(--muted); max-width:900px; }
+  main { max-width:1100px; margin:0 auto; padding:0 28px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:14px; }
+  .card img { width:100%; border-radius:8px; border:1px solid #26343a; display:block; }
+  .palette { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .swatch { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; color:var(--muted); }
+  .swatch i { width:14px; height:14px; border-radius:3px; display:inline-block; border:1px solid rgba(255,255,255,.15); }
+  ul { margin:8px 0 0 20px; padding:0; }
+  li { margin:3px 0; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Светолиана · Крепление в виде механо-природного грибочка — варианты</h1>
-  <p class="sub">Это примеры для выбора — в игру пока ничего не внесено. Общая идея: крепление-анкер для лиан выглядит как маленький сказочный гриб, выращенный вокруг латунной шестерни: звёздное дерево/корни + шляпка + латунь + бирюзовое свечение Сияния. Лианы цепляются к светящемуся бутону на макушке.</p>
-  <div class="notice">
-    Посмотри три варианта и напиши в чат, какой берём (например: «B» или «A, но с трубкой как у C»). После выбора сделаю финальные текстуры/модель и внесу в игру.
-  </div>
+  <h1>Крепление Светолианы — обычный сказочный гриб (внесено в игру)</h1>
+  <p class="sub">Механо-природные варианты не подошли — вместо них крепление теперь выглядит как обычный сказочный гриб (мухомор) в стиле Fablemech: красная шляпка с кремовыми пятнами, кремовая ножка, светящиеся бирюзовые пластинки снизу и капля Сияния на макушке, к которой крепятся лианы.</p>
 </header>
 <main>
-  <div class="hero"><img src="anchor_variants.png" alt="Три варианта крепления-гриба"></div>
-
-  <h2>Варианты</h2>
-  <div class="grid">
-    <div class="card" data-variant="A">
-      <img src="variant_a.png" alt="Вариант A — Латунный опёнок">
-      <h3>A · «Латунный опёнок» <span class="tag">мёд + латунь</span></h3>
-      <div class="desc">Медово-янтарная шляпка с кремовыми пятнышками и парой светящихся точек, под ней — латунное кольцо-шестерня на ножке, деревянный пенёк-основание с лапками-корнями и маленький латунный клапан со светящимся бутоном на макушке.</div>
-      <div class="palette">
-        <span class="swatch"><i style="background:#e8a857"></i>мёд</span>
-        <span class="swatch"><i style="background:#ffe8b8"></i>крем</span>
-        <span class="swatch"><i style="background:#e2b23f"></i>латунь</span>
-        <span class="swatch"><i style="background:#7ff2d0"></i>Сияние</span>
-      </div>
-      <div class="plus">+ Самый классический грибной силуэт, тёплый и уютный.</div>
-      <div class="minus">− Похож на «слоёный пирожок», если не нравится ступенчатая шляпка.</div>
-      <label class="choose"><input type="radio" name="variant" value="A"> Беру A</label>
+  <div class="card">
+    <img src="mushroom_anchor.png" alt="Крепление Светолианы — сказочный гриб">
+    <div class="palette">
+      <span class="swatch"><i style="background:#cf3d40"></i>красная шляпка</span>
+      <span class="swatch"><i style="background:#ffe7bd"></i>кремовые пятна</span>
+      <span class="swatch"><i style="background:#f4e4bf"></i>кремовая ножка</span>
+      <span class="swatch"><i style="background:#7ff2d0"></i>светящиеся пластинки</span>
+      <span class="swatch"><i style="background:#d9fff5"></i>капля Сияния</span>
     </div>
-
-    <div class="card" data-variant="B">
-      <img src="variant_b.png" alt="Вариант B — Зонтик-фонарь">
-      <h3>B · «Зонтик-фонарь» <span class="tag">лунный + фонарь</span></h3>
-      <div class="desc">Стройный бледно-лунный гриб с широкой шляпкой-зонтиком; снизу ярко светятся бирюзовые пластинки, по краю шляпки идёт латунный обод-клетка с рёбрами, на ножке — крошечная заводная ручка, наверху — светящийся фитилёк-бутон.</div>
-      <div class="palette">
-        <span class="swatch"><i style="background:#8bc4d4"></i>лунный</span>
-        <span class="swatch"><i style="background:#4f8fa8"></i>сумерки</span>
-        <span class="swatch"><i style="background:#e2b23f"></i>латунь</span>
-        <span class="swatch"><i style="background:#e6fffa"></i>Сияние</span>
-      </div>
-      <div class="plus">+ Самый магический и нарядный, похож на фонарь; хорошо читается светящийся низ.</div>
-      <div class="minus">− Чуть выше и «эльфийский», меньше похож на обычный гриб.</div>
-      <label class="choose"><input type="radio" name="variant" value="B"> Беру B</label>
-    </div>
-
-    <div class="card" data-variant="C">
-      <img src="variant_c.png" alt="Вариант C — Гриб-шестерёнка">
-      <h3>C · «Гриб-шестерёнка» <span class="tag">терракота + механика</span></h3>
-      <div class="desc">Приземистый гриб: терракотово-бронзовая шляпка с кремовыми пятнами буквально зажата в большой латунной шестерне с зубцами (шестерня между шляпкой и ножкой), снизу — светящееся кольцо, корневое основание и маленькая латунная трубочка-дымоход со светящимся паром.</div>
-      <div class="palette">
-        <span class="swatch"><i style="background:#c87444"></i>терракота</span>
-        <span class="swatch"><i style="background:#9a4f2c"></i>бронза</span>
-        <span class="swatch"><i style="background:#e2b23f"></i>латунь</span>
-        <span class="swatch"><i style="background:#7ff2d0"></i>Сияние</span>
-      </div>
-      <div class="plus">+ Самый «механо-природный»: шестерня — главная фишка, компактный и устойчивый.</div>
-      <div class="minus">− Более пёстрый и «плотный» силуэт; трубочка может спорить с лианами.</div>
-      <label class="choose"><input type="radio" name="variant" value="C"> Беру C</label>
-    </div>
-  </div>
-
-  <h2>Как это будет в лесу</h2>
-  <div class="scene"><img src="anchor_variants_scene.png" alt="Сцена: крепления A, B, C на столбах, соединённые лианами"></div>
-  <p class="sub">Слева направо A → B → C на столбах из звёздного дерева, соединены провисающими Светолианами (для наглядности все три варианта в одной сцене).</p>
-
-  <div class="summary-wrap">
-    <h2 style="margin-top:0;border:none;padding:0">Твой выбор</h2>
-    <p class="sub" style="margin-top:0">Отметь вариант и нажми «Скопировать» — вставь в чат (можно дописать комментарий).</p>
-    <textarea id="summary" readonly>Вариант: не выбран</textarea>
-    <div class="toolbar">
-      <button class="primary" id="copyBtn">Скопировать выбор</button>
-      <span id="copyStatus" class="sub"></span>
-    </div>
+    <ul>
+      <li>Текстуры 16×16: шляпка (верх/бок), пластинки и ножка перерисованы в нашем стиле.</li>
+      <li>Лианы крепятся к светящемуся бутону-капле на макушке гриба.</li>
+      <li>Фиолетовых элементов нет — только красный, кремовый, тёплый янтарь и бирюзовое свечение.</li>
+    </ul>
   </div>
 </main>
-<script>
-const cards = Array.from(document.querySelectorAll('.card'));
-const summary = document.getElementById('summary');
-function update() {
-  const sel = document.querySelector('input[name="variant"]:checked');
-  cards.forEach(c => c.classList.toggle('chosen', !!(sel && c.dataset.variant === sel.value)));
-  summary.value = sel ? 'Крепление Светолианы: беру вариант ' + sel.value + ' («' + (sel.value === 'A' ? 'Латунный опёнок' : sel.value === 'B' ? 'Зонтик-фонарь' : 'Гриб-шестерёнка') + '»)' : 'Вариант: не выбран';
-}
-document.querySelectorAll('input[name="variant"]').forEach(r => r.addEventListener('change', update));
-document.getElementById('copyBtn').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(summary.value); document.getElementById('copyStatus').textContent = 'Скопировано!'; }
-  catch (e) { summary.select(); document.getElementById('copyStatus').textContent = 'Выделено — нажми Ctrl+C'; }
-});
-update();
-</script>
 </body>
 </html>
