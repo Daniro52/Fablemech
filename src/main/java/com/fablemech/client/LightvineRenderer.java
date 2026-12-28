@@ -25,9 +25,10 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
     private static final ResourceLocation VINE_TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "textures/block/lightvine_vine.png");
     private static final int SEGMENTS = 28;
-    private static final double HALF_WIDTH = 0.13;
-    /** One 64x32 tile spans ~0.52 blocks so texels stay square (no stretching along the vine). */
-    private static final double U_SCALE = 1.9;
+    /** Half-width of one vine ribbon (total 0.18 blocks): slim so bundles do not merge into mush. */
+    private static final double HALF_WIDTH = 0.09;
+    /** One 64x32 tile spans 4 * HALF_WIDTH blocks so texels stay square (no stretching). */
+    private static final double U_SCALE = 1.0 / (4.0 * HALF_WIDTH);
 
     public LightvineRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -47,6 +48,12 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
         VertexConsumer vc = buffer.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(VINE_TEXTURE));
         PoseStack.Pose pose = poseStack.last();
         double time = (level.getGameTime() + partialTick) * 0.05;
+        // Camera position in the block-relative coordinate space of the pose stack (for camera-facing ribbons).
+        net.minecraft.world.phys.Vec3 cam = net.minecraft.client.Minecraft.getInstance()
+                .gameRenderer.getMainCamera().getPosition();
+        double camLX = cam.x - origin.getX();
+        double camLY = cam.y - origin.getY();
+        double camLZ = cam.z - origin.getZ();
 
         for (int i = 0; i < links.size(); i++) {
             BlockPos target = links.get(i);
@@ -87,24 +94,22 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
                 px = -dz / hlen;
                 pz = dx / hlen;
             }
-            double offset = (dupIndex - (dupTotal - 1) / 2.0) * 0.075;
-            double sag = 0.09 * dist + 0.20 + dupIndex * 0.06;
-            sag = Math.min(sag, 2.4);
-            double sx = 0.5 + px * offset;
-            double sz = 0.5 + pz * offset;
-            double sy = 0.52;
-            double ex = dx + 0.5 + px * offset;
-            double ez = dz + 0.5 + pz * offset;
-            double ey = dy + 0.52;
+            // Bundle fan-out: strands meet at the anchor bud and spread apart in the middle of the span.
+            double fanAmp = (dupIndex - (dupTotal - 1) / 2.0) * 0.26;
+            double sag = 0.09 * dist + 0.20 + dupIndex * 0.11;
+            sag = Math.min(sag, 2.6);
+            double sx = 0.5, sy = 0.52, sz = 0.5;
+            double ex = dx + 0.5, ey = dy + 0.52, ez = dz + 0.5;
 
             double[][] pts = new double[SEGMENTS + 1][3];
             for (int s = 0; s <= SEGMENTS; s++) {
                 double t = s / (double) SEGMENTS;
-                double x = sx + (ex - sx) * t;
-                double z = sz + (ez - sz) * t;
+                double spread = Math.sin(Math.PI * t); // 0 at both anchors, 1 in the middle
+                double x = sx + (ex - sx) * t + px * fanAmp * spread;
+                double z = sz + (ez - sz) * t + pz * fanAmp * spread;
                 double y = sy + (ey - sy) * t - 4.0 * sag * t * (1.0 - t);
                 // very gentle magical sway
-                double sway = Math.sin(time + t * 7.0 + (origin.asLong() & 255)) * 0.012 * Math.sin(Math.PI * t);
+                double sway = Math.sin(time + t * 7.0 + (origin.asLong() & 255)) * 0.010 * spread;
                 pts[s][0] = x + px * sway;
                 pts[s][1] = y;
                 pts[s][2] = z + pz * sway;
@@ -117,62 +122,52 @@ public class LightvineRenderer implements BlockEntityRenderer<LightvineBlockEnti
                 double ddz = pts[s][2] - pts[s - 1][2];
                 arc[s] = arc[s - 1] + Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
             }
-            // Two crossed ribbons (horizontal and vertical) around the curve
-            for (int plane = 0; plane < 2; plane++) {
-                double[] prevA = null, prevB = null;
-                double prevU = 0;
-                for (int s = 0; s <= SEGMENTS; s++) {
-                    // tangent
-                    int a = Math.max(0, s - 1);
-                    int b = Math.min(SEGMENTS, s + 1);
-                    double tx = pts[b][0] - pts[a][0];
-                    double ty = pts[b][1] - pts[a][1];
-                    double tz = pts[b][2] - pts[a][2];
-                    double tl = Math.sqrt(tx * tx + ty * ty + tz * tz);
-                    if (tl < 1e-6) {
-                        tl = 1.0;
-                    }
-                    tx /= tl; ty /= tl; tz /= tl;
-                    // side vector
-                    double ux, uy, uz;
-                    if (plane == 0) {
-                        // horizontal ribbon: side = tangent x up
-                        ux = ty * 0.0 - tz * 1.0;
-                        uy = 0.0;
-                        uz = tx * 1.0 - ty * 0.0;
-                    } else {
-                        // vertical ribbon: side = tangent x horizontal-perp
-                        double hx = -tz, hz = tx;
-                        double hl = Math.sqrt(hx * hx + hz * hz);
-                        if (hl < 1e-5) {
-                            hx = 1.0; hz = 0.0; hl = 1.0;
-                        }
-                        hx /= hl; hz /= hl;
-                        ux = ty * hz - tz * 0.0;
-                        uy = tz * hx - tx * hz;
-                        uz = tx * 0.0 - ty * hx;
-                    }
-                    double ul = Math.sqrt(ux * ux + uy * uy + uz * uz);
-                    if (ul < 1e-6) {
-                        ux = 1.0; uy = 0.0; uz = 0.0; ul = 1.0;
-                    }
-                    ux = ux / ul * HALF_WIDTH;
-                    uy = uy / ul * HALF_WIDTH;
-                    uz = uz / ul * HALF_WIDTH;
-                    double[] ptA = {pts[s][0] - ux, pts[s][1] - uy, pts[s][2] - uz};
-                    double[] ptB = {pts[s][0] + ux, pts[s][1] + uy, pts[s][2] + uz};
-                    double u = arc[s] * U_SCALE;
-                    if (s > 0 && prevA != null) {
-                        double nx = -pz, ny = 0.4, nz = px;
-                        vertex(vc, pose, prevA, prevU, 0.0, nx, ny, nz);
-                        vertex(vc, pose, prevB, prevU, 1.0, nx, ny, nz);
-                        vertex(vc, pose, ptB, u, 1.0, nx, ny, nz);
-                        vertex(vc, pose, ptA, u, 0.0, nx, ny, nz);
-                    }
-                    prevA = ptA;
-                    prevB = ptB;
-                    prevU = u;
+            // Single camera-facing ribbon per link (clean IE-wire look, no double-crossed mush).
+            double[] prevA = null, prevB = null;
+            double prevU = 0;
+            for (int s = 0; s <= SEGMENTS; s++) {
+                int a = Math.max(0, s - 1);
+                int b = Math.min(SEGMENTS, s + 1);
+                double tx = pts[b][0] - pts[a][0];
+                double ty = pts[b][1] - pts[a][1];
+                double tz = pts[b][2] - pts[a][2];
+                double tl = Math.sqrt(tx * tx + ty * ty + tz * tz);
+                if (tl < 1e-6) {
+                    tl = 1.0;
                 }
+                tx /= tl; ty /= tl; tz /= tl;
+                // view vector from the curve point towards the camera (block-relative space)
+                double vx = camLX - pts[s][0];
+                double vy = camLY - pts[s][1];
+                double vz = camLZ - pts[s][2];
+                double vl = Math.sqrt(vx * vx + vy * vy + vz * vz);
+                if (vl < 1e-5) {
+                    vx = 0.0; vy = 0.0; vz = 1.0; vl = 1.0;
+                }
+                vx /= vl; vy /= vl; vz /= vl;
+                // side = tangent x view
+                double ux = ty * vz - tz * vy;
+                double uy = tz * vx - tx * vz;
+                double uz = tx * vy - ty * vx;
+                double ul = Math.sqrt(ux * ux + uy * uy + uz * uz);
+                if (ul < 1e-5) {
+                    ux = -pz; uy = 0.0; uz = px; ul = 1.0;
+                }
+                ux = ux / ul * HALF_WIDTH;
+                uy = uy / ul * HALF_WIDTH;
+                uz = uz / ul * HALF_WIDTH;
+                double[] ptA = {pts[s][0] - ux, pts[s][1] - uy, pts[s][2] - uz};
+                double[] ptB = {pts[s][0] + ux, pts[s][1] + uy, pts[s][2] + uz};
+                double u = arc[s] * U_SCALE;
+                if (s > 0 && prevA != null) {
+                    vertex(vc, pose, prevA, prevU, 0.0, vx, vy, vz);
+                    vertex(vc, pose, prevB, prevU, 1.0, vx, vy, vz);
+                    vertex(vc, pose, ptB, u, 1.0, vx, vy, vz);
+                    vertex(vc, pose, ptA, u, 0.0, vx, vy, vz);
+                }
+                prevA = ptA;
+                prevB = ptB;
+                prevU = u;
             }
         }
     }

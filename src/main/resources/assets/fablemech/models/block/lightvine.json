@@ -7,7 +7,7 @@
     "planks": "fablemech:block/starwood_planks",
     "log": "fablemech:block/starwood_log",
     "bud": "fablemech:block/lightvine",
-    "leaves": "fablemech:block/starwood_leaves",
+    "leaves": "fablemech:block/lightvine_leaf",
     "brass": "fablemech:block/brass_block"
   },
   "elements": [
@@ -217,14 +217,14 @@
     },
     {
       "from": [
-        0.6,
-        3.4,
-        6.6
+        0.92,
+        3.54,
+        6.8
       ],
       "to": [
-        5.2,
-        5.4,
-        9.4
+        4.88,
+        5.26,
+        9.2
       ],
       "faces": {
         "down": {
@@ -285,14 +285,14 @@
     },
     {
       "from": [
-        10.8,
-        3.4,
-        6.6
+        11.12,
+        3.54,
+        6.8
       ],
       "to": [
-        15.4,
-        5.4,
-        9.4
+        15.08,
+        5.26,
+        9.2
       ],
       "faces": {
         "down": {
@@ -353,14 +353,14 @@
     },
     {
       "from": [
-        6.6,
-        3.2,
-        10.6
+        6.8,
+        3.34,
+        10.92
       ],
       "to": [
-        9.4,
-        5.2,
-        15.2
+        9.2,
+        5.06,
+        14.88
       ],
       "faces": {
         "down": {
