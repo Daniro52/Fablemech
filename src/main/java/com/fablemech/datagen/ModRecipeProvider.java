@@ -286,5 +286,49 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .define('C', Items.COPPER_INGOT)
                 .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Book of Wonders, motifs, tales & story recipes (M7)
+        // -----------------------------------------------------------------
+
+        // Book of Wonders: a plain book bound with a Glowbloom petal and an amethyst
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BOOK_OF_WONDERS.get())
+                .requires(Items.BOOK)
+                .requires(ModItems.GLOWBLOOM_PETALS.get())
+                .requires(Items.AMETHYST_SHARD)
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // Story Spinner: Starwood frame, brass gear and an Amethyst Lens
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.STORY_SPINNER_ITEM.get())
+                .pattern("P P")
+                .pattern("GLG")
+                .pattern("P P")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('L', ModItems.AMETHYST_LENS.get())
+                .unlockedBy("has_amethyst_lens", has(ModItems.AMETHYST_LENS.get()))
+                .save(output);
+
+        // [Tale of the First Sprout] Radiance Crystal: crystallised Radiance from petals and amethyst
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RADIANCE_CRYSTAL.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get(), 2)
+                .requires(Items.AMETHYST_SHARD)
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
+        // [Tale of the Gray Haze] Purifying Dust: Ash Lily seeds and Glowbloom petals
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.PURIFYING_DUST.get(), 2)
+                .requires(ModItems.ASH_LILY_SEEDS.get())
+                .requires(ModItems.GLOWBLOOM_PETALS.get(), 2)
+                .unlockedBy("has_ash_lily_seeds", has(ModItems.ASH_LILY_SEEDS.get()))
+                .save(output);
+
+        // [Tale of the Wind and the Tulip] Crystal Tulip: a living tulip fused with a Radiance Crystal
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.CRYSTAL_TULIP.get())
+                .requires(ModItems.TURBINE_TULIP.get())
+                .requires(ModItems.RADIANCE_CRYSTAL.get())
+                .unlockedBy("has_radiance_crystal", has(ModItems.RADIANCE_CRYSTAL.get()))
+                .save(output);
     }
 }

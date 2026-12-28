@@ -38,14 +38,17 @@ public final class ModCapabilities {
         event.registerBlockEntity(HUM, ModBlockEntities.RESONATOR.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.GARDEN_AUTOMATON.get(), (be, side) -> be.getHumStorage());
+        event.registerBlockEntity(HUM, ModBlockEntities.STORY_SPINNER.get(), (be, side) -> be.getHumStorage());
 
-        // Item handlers: Tulip Mill's living slot and the Garden Automaton's 9-slot harvest buffer
+        // Item handlers: Tulip Mill's living slot, Garden Automaton's 9-slot harvest buffer, Story Spinner's 4 slots
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getTulipHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.GARDEN_AUTOMATON.get(), (be, side) -> be.getInventory());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STORY_SPINNER.get(), (be, side) -> be.getInventory());
 
         // Radiance: storages, conduits and consumers (producers push Radiance themselves and do not expose it)
         event.registerBlockEntity(RADIANCE, ModBlockEntities.GLIMMER_POD.get(), (be, side) -> be.getRadianceStorage());
         event.registerBlockEntity(RADIANCE, ModBlockEntities.LIGHTVINE.get(), (be, side) -> be.getRadianceStorage());
         event.registerBlockEntity(RADIANCE, ModBlockEntities.FIREFLY_LANTERN.get(), (be, side) -> be.getRadianceStorage());
+        event.registerBlockEntity(RADIANCE, ModBlockEntities.STORY_SPINNER.get(), (be, side) -> be.getRadianceStorage());
     }
 }

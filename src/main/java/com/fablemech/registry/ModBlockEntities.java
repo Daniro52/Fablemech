@@ -12,6 +12,7 @@ import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
 import com.fablemech.blockentity.RootPipeBlockEntity;
+import com.fablemech.blockentity.StorySpinnerBlockEntity;
 import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -70,6 +71,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GardenAutomatonBlockEntity>> GARDEN_AUTOMATON =
             BLOCK_ENTITIES.register("garden_automaton", () ->
                     BlockEntityType.Builder.of(GardenAutomatonBlockEntity::new, ModBlocks.GARDEN_AUTOMATON.get()).build(null));
+
+    // ---- Story Spinner (M7) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorySpinnerBlockEntity>> STORY_SPINNER =
+            BLOCK_ENTITIES.register("story_spinner", () ->
+                    BlockEntityType.Builder.of(StorySpinnerBlockEntity::new, ModBlocks.STORY_SPINNER.get()).build(null));
 
     // ---- Magic flowers (M3) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlowbloomBlockEntity>> GLOWBLOOM =

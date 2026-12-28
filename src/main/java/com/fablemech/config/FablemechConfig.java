@@ -270,6 +270,30 @@ public final class FablemechConfig {
             .comment("Ticks between scans of the garden (20 ticks = once per second).")
             .defineInRange("gardenAutomatonScanIntervalTicks", 20, 1, 1200);
 
+    // ---------------------------------------------------------------------
+    // Story Spinner (M7)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue STORY_SPINNER_HUM_BUFFER = BUILDER
+            .comment("Input Hum buffer of the Story Spinner.")
+            .defineInRange("storySpinnerHumBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue STORY_SPINNER_RADIANCE_BUFFER = BUILDER
+            .comment("Input Radiance buffer of the Story Spinner.")
+            .defineInRange("storySpinnerRadianceBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue STORY_SPINNER_HUM_COST = BUILDER
+            .comment("Hum spent per woven tale.")
+            .defineInRange("storySpinnerHumCost", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue STORY_SPINNER_RADIANCE_COST = BUILDER
+            .comment("Radiance spent per woven tale.")
+            .defineInRange("storySpinnerRadianceCost", 100, 1, 100000);
+
+    public static final ModConfigSpec.IntValue STORY_SPINNER_WEAVE_TICKS = BUILDER
+            .comment("Ticks needed to weave one tale (200 ticks = 10 seconds).")
+            .defineInRange("storySpinnerWeaveTicks", 200, 1, 12000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

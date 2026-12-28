@@ -1,6 +1,8 @@
 package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
+import com.fablemech.item.BookOfWondersItem;
+import com.fablemech.item.PurifyingDustItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -148,6 +150,58 @@ public final class ModItems {
     // Garden Automaton (M6)
     public static final DeferredHolder<Item, Item> GARDEN_AUTOMATON_ITEM = ITEMS.register("garden_automaton",
             () -> new BlockItem(ModBlocks.GARDEN_AUTOMATON.get(), new Item.Properties()));
+
+    // ---------------------------------------------------------------------
+    // Book of Wonders, motifs, tales & story recipes (M7)
+    // ---------------------------------------------------------------------
+
+    /** Book of Wonders — quest book, motif journal and codex in one. */
+    public static final DeferredHolder<Item, Item> BOOK_OF_WONDERS = ITEMS.register("book_of_wonders",
+            () -> new BookOfWondersItem(new Item.Properties().stacksTo(1)));
+
+    /** Motif of the Sprout — first Glowbloom harvested / planted. */
+    public static final DeferredHolder<Item, Item> MOTIF_SPROUT = ITEMS.register("motif_sprout",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Motif of the Hum — first Hum obtained (Hand Crank or generator). */
+    public static final DeferredHolder<Item, Item> MOTIF_HUM = ITEMS.register("motif_hum",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Motif of the Gray — first Ash Lily / Chimebell obtained. */
+    public static final DeferredHolder<Item, Item> MOTIF_GRAY = ITEMS.register("motif_gray",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Motif of the Wind — first Tulip Mill built or fresh Turbine Tulip harvested. */
+    public static final DeferredHolder<Item, Item> MOTIF_WIND = ITEMS.register("motif_wind",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Tale of the First Sprout [sprout + hum] — reveals the Radiance Crystal recipe. */
+    public static final DeferredHolder<Item, Item> TALE_FIRST_SPROUT = ITEMS.register("tale_first_sprout",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Tale of the Gray Haze [gray + sprout] — reveals the Purifying Dust recipe. */
+    public static final DeferredHolder<Item, Item> TALE_GRAY_HAZE = ITEMS.register("tale_gray_haze",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Tale of the Wind and the Tulip [wind + hum] — reveals the Crystal Tulip recipe. */
+    public static final DeferredHolder<Item, Item> TALE_WIND_TULIP = ITEMS.register("tale_wind_tulip",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Radiance Crystal — crystallised Radiance (Glowbloom petals + amethyst). */
+    public static final DeferredHolder<Item, Item> RADIANCE_CRYSTAL = ITEMS.register("radiance_crystal",
+            () -> new Item(new Item.Properties()));
+
+    /** Purifying Dust — right-click to clean up to 5 Gray and restore 3 Bloom in the current chunk. */
+    public static final DeferredHolder<Item, Item> PURIFYING_DUST = ITEMS.register("purifying_dust",
+            () -> new PurifyingDustItem(new Item.Properties()));
+
+    /** Crystal Tulip — a crystal-and-living-tulip charm (crafting component for future upgrades). */
+    public static final DeferredHolder<Item, Item> CRYSTAL_TULIP = ITEMS.register("crystal_tulip",
+            () -> new Item(new Item.Properties()));
+
+    // Story Spinner block item
+    public static final DeferredHolder<Item, Item> STORY_SPINNER_ITEM = ITEMS.register("story_spinner",
+            () -> new BlockItem(ModBlocks.STORY_SPINNER.get(), new Item.Properties()));
 
     private ModItems() {
     }

@@ -94,6 +94,9 @@ public final class ModLootTableProvider extends LootTableProvider {
             // Garden Automaton (M6)
             dropSelf(ModBlocks.GARDEN_AUTOMATON.get());
 
+            // Story Spinner (M7)
+            dropSelf(ModBlocks.STORY_SPINNER.get());
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();

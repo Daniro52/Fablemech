@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_glowbloom_petals": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fablemech:glowbloom_petals"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fablemech:radiance_crystal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_glowbloom_petals"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fablemech:radiance_crystal"
+    ]
+  }
+}

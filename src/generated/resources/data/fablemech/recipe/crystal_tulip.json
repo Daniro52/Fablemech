@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fablemech:turbine_tulip"
+    },
+    {
+      "item": "fablemech:radiance_crystal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:crystal_tulip"
+  }
+}

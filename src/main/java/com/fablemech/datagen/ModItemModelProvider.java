@@ -40,5 +40,18 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TURBINE_BULB.get());
         basicItem(ModItems.TURBINE_TULIP.get());
         basicItem(ModItems.WILTED_TULIP.get());
+
+        // Book, motifs, tales & story recipes (M7)
+        basicItem(ModItems.BOOK_OF_WONDERS.get());
+        basicItem(ModItems.MOTIF_SPROUT.get());
+        basicItem(ModItems.MOTIF_HUM.get());
+        basicItem(ModItems.MOTIF_GRAY.get());
+        basicItem(ModItems.MOTIF_WIND.get());
+        basicItem(ModItems.TALE_FIRST_SPROUT.get());
+        basicItem(ModItems.TALE_GRAY_HAZE.get());
+        basicItem(ModItems.TALE_WIND_TULIP.get());
+        basicItem(ModItems.RADIANCE_CRYSTAL.get());
+        basicItem(ModItems.PURIFYING_DUST.get());
+        basicItem(ModItems.CRYSTAL_TULIP.get());
     }
 }

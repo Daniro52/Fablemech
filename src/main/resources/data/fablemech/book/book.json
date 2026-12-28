@@ -1,0 +1,160 @@
+{
+  "steps": [
+    {
+      "id": "welcome",
+      "titleKey": "book.fablemech.step.welcome.title",
+      "hintKey": "book.fablemech.step.welcome.hint",
+      "requiresAny": ["motif:sprout", "motif:hum", "motif:gray", "motif:wind", "flag:garden"]
+    },
+    {
+      "id": "first_flower",
+      "titleKey": "book.fablemech.step.first_flower.title",
+      "hintKey": "book.fablemech.step.first_flower.hint",
+      "requires": ["motif:sprout"]
+    },
+    {
+      "id": "first_hum",
+      "titleKey": "book.fablemech.step.first_hum.title",
+      "hintKey": "book.fablemech.step.first_hum.hint",
+      "requires": ["motif:hum"]
+    },
+    {
+      "id": "price_of_gray",
+      "titleKey": "book.fablemech.step.price_of_gray.title",
+      "hintKey": "book.fablemech.step.price_of_gray.hint",
+      "requires": ["motif:gray"]
+    },
+    {
+      "id": "tulip_mill",
+      "titleKey": "book.fablemech.step.tulip_mill.title",
+      "hintKey": "book.fablemech.step.tulip_mill.hint",
+      "requires": ["motif:wind"]
+    },
+    {
+      "id": "garden",
+      "titleKey": "book.fablemech.step.garden.title",
+      "hintKey": "book.fablemech.step.garden.hint",
+      "requires": ["flag:garden"]
+    },
+    {
+      "id": "weave_tale",
+      "titleKey": "book.fablemech.step.weave_tale.title",
+      "hintKey": "book.fablemech.step.weave_tale.hint",
+      "requiresAny": ["tale:first_sprout", "tale:gray_haze", "tale:wind_tulip"]
+    }
+  ],
+  "motifs": [
+    {
+      "id": "sprout",
+      "item": "fablemech:motif_sprout",
+      "titleKey": "book.fablemech.motif.sprout.title",
+      "textKey": "book.fablemech.motif.sprout.text",
+      "hintKey": "book.fablemech.motif.sprout.hint"
+    },
+    {
+      "id": "hum",
+      "item": "fablemech:motif_hum",
+      "titleKey": "book.fablemech.motif.hum.title",
+      "textKey": "book.fablemech.motif.hum.text",
+      "hintKey": "book.fablemech.motif.hum.hint"
+    },
+    {
+      "id": "gray",
+      "item": "fablemech:motif_gray",
+      "titleKey": "book.fablemech.motif.gray.title",
+      "textKey": "book.fablemech.motif.gray.text",
+      "hintKey": "book.fablemech.motif.gray.hint"
+    },
+    {
+      "id": "wind",
+      "item": "fablemech:motif_wind",
+      "titleKey": "book.fablemech.motif.wind.title",
+      "textKey": "book.fablemech.motif.wind.text",
+      "hintKey": "book.fablemech.motif.wind.hint"
+    }
+  ],
+  "tales": [
+    {
+      "id": "first_sprout",
+      "item": "fablemech:tale_first_sprout",
+      "titleKey": "book.fablemech.tale.first_sprout.title",
+      "textKey": "book.fablemech.tale.first_sprout.text",
+      "hintKey": "book.fablemech.tale.first_sprout.hint",
+      "motifs": ["sprout", "hum"]
+    },
+    {
+      "id": "gray_haze",
+      "item": "fablemech:tale_gray_haze",
+      "titleKey": "book.fablemech.tale.gray_haze.title",
+      "textKey": "book.fablemech.tale.gray_haze.text",
+      "hintKey": "book.fablemech.tale.gray_haze.hint",
+      "motifs": ["gray", "sprout"]
+    },
+    {
+      "id": "wind_tulip",
+      "item": "fablemech:tale_wind_tulip",
+      "titleKey": "book.fablemech.tale.wind_tulip.title",
+      "textKey": "book.fablemech.tale.wind_tulip.text",
+      "hintKey": "book.fablemech.tale.wind_tulip.hint",
+      "motifs": ["wind", "hum"]
+    }
+  ],
+  "codex": [
+    {
+      "id": "glowbloom",
+      "titleKey": "book.fablemech.codex.glowbloom.title",
+      "textKey": "book.fablemech.codex.glowbloom.text",
+      "hintKey": "book.fablemech.codex.glowbloom.hint",
+      "requiresAny": ["motif:sprout"]
+    },
+    {
+      "id": "hand_crank",
+      "titleKey": "book.fablemech.codex.hand_crank.title",
+      "textKey": "book.fablemech.codex.hand_crank.text",
+      "hintKey": "book.fablemech.codex.hand_crank.hint",
+      "requires": ["motif:hum"]
+    },
+    {
+      "id": "resonator",
+      "titleKey": "book.fablemech.codex.resonator.title",
+      "textKey": "book.fablemech.codex.resonator.text",
+      "hintKey": "book.fablemech.codex.resonator.hint",
+      "requires": ["motif:gray"]
+    },
+    {
+      "id": "chimebell",
+      "titleKey": "book.fablemech.codex.chimebell.title",
+      "textKey": "book.fablemech.codex.chimebell.text",
+      "hintKey": "book.fablemech.codex.chimebell.hint",
+      "requires": ["motif:gray"]
+    },
+    {
+      "id": "tulip_mill",
+      "titleKey": "book.fablemech.codex.tulip_mill.title",
+      "textKey": "book.fablemech.codex.tulip_mill.text",
+      "hintKey": "book.fablemech.codex.tulip_mill.hint",
+      "requires": ["motif:wind"]
+    },
+    {
+      "id": "root_pipe",
+      "titleKey": "book.fablemech.codex.root_pipe.title",
+      "textKey": "book.fablemech.codex.root_pipe.text",
+      "hintKey": "book.fablemech.codex.root_pipe.hint",
+      "requires": ["motif:hum"]
+    },
+    {
+      "id": "garden_automaton",
+      "titleKey": "book.fablemech.codex.garden_automaton.title",
+      "textKey": "book.fablemech.codex.garden_automaton.text",
+      "hintKey": "book.fablemech.codex.garden_automaton.hint",
+      "requires": ["flag:garden"]
+    },
+    {
+      "id": "story_spinner",
+      "titleKey": "book.fablemech.codex.story_spinner.title",
+      "textKey": "book.fablemech.codex.story_spinner.text",
+      "hintKey": "book.fablemech.codex.story_spinner.hint",
+      "requiresAny": ["tale:first_sprout", "tale:gray_haze", "tale:wind_tulip"]
+    }
+  ]
+}

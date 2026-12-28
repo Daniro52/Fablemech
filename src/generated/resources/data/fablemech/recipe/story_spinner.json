@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "L": {
+      "item": "fablemech:amethyst_lens"
+    },
+    "P": {
+      "item": "fablemech:starwood_planks"
+    }
+  },
+  "pattern": [
+    "P P",
+    "GLG",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:story_spinner"
+  }
+}

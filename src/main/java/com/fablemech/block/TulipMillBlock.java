@@ -2,14 +2,17 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.progress.FableProgressData;
 import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -98,6 +101,14 @@ public class TulipMillBlock extends Block implements EntityBlock {
                 be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
                 yesNo(water), bloom, FablemechConfig.TULIP_MILL_MIN_BLOOM.get(), flower, gray), true);
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && placer instanceof ServerPlayer serverPlayer) {
+            FableProgressData.grantMotif(serverPlayer, "wind");
+        }
     }
 
     private static Component yesNo(boolean value) {

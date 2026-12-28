@@ -3,9 +3,11 @@ package com.fablemech.block;
 import com.fablemech.config.FablemechConfig;
 import com.fablemech.energy.HumEnergy;
 import com.fablemech.energy.IHumStorage;
+import com.fablemech.progress.FableProgressData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -50,6 +52,9 @@ public class HandCrankBlock extends Block {
         }
         player.displayClientMessage(Component.translatable("message.fablemech.hand_crank.transferred",
                 accepted, target.getHumStored(), target.getHumCapacity()), true);
+        if (player instanceof ServerPlayer serverPlayer) {
+            FableProgressData.grantMotif(serverPlayer, "hum");
+        }
         level.playSound(null, pos, SoundEvents.WOODEN_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6F, 1.1F);
         player.swing(InteractionHand.MAIN_HAND, true);
         return InteractionResult.CONSUME;

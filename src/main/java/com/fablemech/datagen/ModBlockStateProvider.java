@@ -135,5 +135,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile gardenAutomatonModel = models().cubeBottomTop("garden_automaton",
                 modLoc("block/garden_automaton_side"), modLoc("block/starwood_planks"), modLoc("block/garden_automaton_top"));
         simpleBlockWithItem(ModBlocks.GARDEN_AUTOMATON.get(), gardenAutomatonModel);
+
+        // ---- Story Spinner (M7) ----
+        ModelFile storySpinnerModel = models().cubeBottomTop("story_spinner",
+                modLoc("block/story_spinner_side"), modLoc("block/starwood_planks"), modLoc("block/story_spinner_top"));
+        simpleBlockWithItem(ModBlocks.STORY_SPINNER.get(), storySpinnerModel);
     }
 }

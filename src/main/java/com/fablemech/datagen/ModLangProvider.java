@@ -88,6 +88,27 @@ public final class ModLangProvider extends LanguageProvider {
             // Garden Automaton (M6)
             addBlock(ModBlocks.GARDEN_AUTOMATON, "Садовый автомат");
             add("message.fablemech.garden_automaton_status", "Садовый автомат: Гул %s/%s | Цветение: %s | Серость: %s");
+            // Book, motifs, tales & story recipes (M7)
+            addBlock(ModBlocks.STORY_SPINNER, "Прялка сказок");
+            addItem(ModItems.BOOK_OF_WONDERS, "Книга чудес");
+            addItem(ModItems.MOTIF_SPROUT, "Мотив Ростка");
+            addItem(ModItems.MOTIF_HUM, "Мотив Гудения");
+            addItem(ModItems.MOTIF_GRAY, "Мотив Серости");
+            addItem(ModItems.MOTIF_WIND, "Мотив Ветра");
+            addItem(ModItems.TALE_FIRST_SPROUT, "Сказка о Первом Ростке");
+            addItem(ModItems.TALE_GRAY_HAZE, "Сказка о Сером Тумане");
+            addItem(ModItems.TALE_WIND_TULIP, "Сказка о Ветре и Тюльпане");
+            addItem(ModItems.RADIANCE_CRYSTAL, "Кристалл Сияния");
+            addItem(ModItems.PURIFYING_DUST, "Очищающий порошок");
+            addItem(ModItems.CRYSTAL_TULIP, "Хрустальный тюльпан");
+            add("message.fablemech.motif_found", "Найден мотив: %s");
+            add("message.fablemech.tale_woven", "Сплетена сказка: %s");
+            add("message.fablemech.purifying_dust.used", "Серость очищена! Цветение: %s | Серость: %s");
+            add("message.fablemech.purifying_dust.no_gray", "Здесь нечего очищать: Серости нет");
+            add("message.fablemech.story_spinner_status", "Прялка сказок: Гул %s/%s | Сияние %s/%s | плетение: %s%%");
+            add("message.fablemech.story_spinner.busy", "Прялка занята плетением — подожди");
+            add("message.fablemech.story_spinner.motifs_returned", "Мотивы возвращены");
+            addBookTranslations(true);
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -163,12 +184,187 @@ public final class ModLangProvider extends LanguageProvider {
             // Garden Automaton (M6)
             addBlock(ModBlocks.GARDEN_AUTOMATON, "Garden Automaton");
             add("message.fablemech.garden_automaton_status", "Garden Automaton: Hum %s/%s | Bloom: %s | Gray: %s");
+            // Book, motifs, tales & story recipes (M7)
+            addBlock(ModBlocks.STORY_SPINNER, "Story Spinner");
+            addItem(ModItems.BOOK_OF_WONDERS, "Book of Wonders");
+            addItem(ModItems.MOTIF_SPROUT, "Motif of the Sprout");
+            addItem(ModItems.MOTIF_HUM, "Motif of the Hum");
+            addItem(ModItems.MOTIF_GRAY, "Motif of the Gray");
+            addItem(ModItems.MOTIF_WIND, "Motif of the Wind");
+            addItem(ModItems.TALE_FIRST_SPROUT, "Tale of the First Sprout");
+            addItem(ModItems.TALE_GRAY_HAZE, "Tale of the Gray Haze");
+            addItem(ModItems.TALE_WIND_TULIP, "Tale of the Wind and the Tulip");
+            addItem(ModItems.RADIANCE_CRYSTAL, "Radiance Crystal");
+            addItem(ModItems.PURIFYING_DUST, "Purifying Dust");
+            addItem(ModItems.CRYSTAL_TULIP, "Crystal Tulip");
+            add("message.fablemech.motif_found", "Motif discovered: %s");
+            add("message.fablemech.tale_woven", "Tale woven: %s");
+            add("message.fablemech.purifying_dust.used", "Gray purified! Bloom: %s | Gray: %s");
+            add("message.fablemech.purifying_dust.no_gray", "Nothing to purify here: no Gray");
+            add("message.fablemech.story_spinner_status", "Story Spinner: Hum %s/%s | Radiance %s/%s | weaving: %s%%");
+            add("message.fablemech.story_spinner.busy", "The Story Spinner is busy weaving — wait");
+            add("message.fablemech.story_spinner.motifs_returned", "Motifs returned");
+            addBookTranslations(false);
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config
             add("itemGroup.fablemech", "Fablemech");
             add("fablemech.configuration.bloomBaselineNormal", "Baseline Bloom (normal chunks)");
             add("fablemech.configuration.bloomBaselineSingingForest", "Baseline Bloom (Singing Forest)");
+        }
+    }
+
+    private void addBookTranslations(boolean russian) {
+        if (russian) {
+            // UI
+            add("book.fablemech.title", "Книга чудес");
+            add("book.fablemech.tab.path", "Путь садовника");
+            add("book.fablemech.tab.motifs", "Мотивы и сказки");
+            add("book.fablemech.tab.codex", "Сад и машины");
+            add("book.fablemech.close_hint", "Esc — закрыть");
+            add("book.fablemech.scroll_hint", "Колесо мыши — лист %s/%s");
+            add("book.fablemech.empty", "Пока пусто…");
+            add("book.fablemech.motifs.header", "— Мотивы —");
+            add("book.fablemech.tales.header", "— Сказки —");
+            add("book.fablemech.tales.help", "Сплети два мотива в Прялке сказок (200 Гула + 100 Сияния, 10 с) — и родится сказка.");
+            // Steps
+            add("book.fablemech.step.welcome.title", "Добро пожаловать в Поющий лес");
+            add("book.fablemech.step.welcome.hint", "Отыщи Поющий лес и его светящиеся цветы — Светоцвет подскажет, что чудо рядом. Найди или сплети первую ниточку сказания.");
+            add("book.fablemech.step.first_flower.title", "Первое чудо");
+            add("book.fablemech.step.first_flower.hint", "Посади Светоцвет на землю у воды (в трёх шагах от него) — и он одарит тебя Сиянием. Днём, под светом, он поёт громче.");
+            add("book.fablemech.step.first_hum.title", "Первый гул");
+            add("book.fablemech.step.first_hum.hint", "Возьми Ручной привод да покрути — Гул побежит по медным жилам в Маховик. А Ветряк под открытым небом загудит сам.");
+            add("book.fablemech.step.price_of_gray.title", "Цена серости");
+            add("book.fablemech.step.price_of_gray.hint", "Приглядись к земле: Резонатор родит Серость, и трава сереет. Посади Пепельную лилию — она съест Серость и вернёт краски.");
+            add("book.fablemech.step.tulip_mill.title", "Мельница-тюльпан");
+            add("book.fablemech.step.tulip_mill.hint", "Вставь Турбинный тюльпан в Мельницу у воды, подведи Гул — и цветок закрутит турбину. Коли воды нет или Цветение пало ниже 30 — завянет тюльпан.");
+            add("book.fablemech.step.garden.title", "Садовый конвейер");
+            add("book.fablemech.step.garden.hint", "Построй Садовый автомат да подведи к нему Гул — он сам соберёт и пересадит цветы, а Ростовая труба унесёт урожай в сундук.");
+            add("book.fablemech.step.weave_tale.title", "Сплети сказку");
+            add("book.fablemech.step.weave_tale.hint", "Поставь Прялку сказок, положи в неё два мотива, подведи 200 Гула и 100 Сияния — и через десять секунд родится сказка.");
+            // Motifs
+            add("book.fablemech.motif.sprout.title", "Мотив Ростка");
+            add("book.fablemech.motif.sprout.text", "В нём звенит первое чудо: цветок, что раскрылся навстречу свету.");
+            add("book.fablemech.motif.sprout.hint", "Говорят, его дарует первый собранный Светоцвет…");
+            add("book.fablemech.motif.hum.title", "Мотив Гудения");
+            add("book.fablemech.motif.hum.text", "Шестерни поют в нём мерную песню труда.");
+            add("book.fablemech.motif.hum.hint", "Коснись Ручного привода или заведи ветряк…");
+            add("book.fablemech.motif.gray.title", "Мотив Серости");
+            add("book.fablemech.motif.gray.text", "Тихая нота уныния — и всё же в ней есть зерно будущего цветения.");
+            add("book.fablemech.motif.gray.hint", "Взрасти семена Пепельной лилии, что едят Серость…");
+            add("book.fablemech.motif.wind.title", "Мотив Ветра");
+            add("book.fablemech.motif.wind.text", "Ветер, что крутит лепестки-лопасти и не знает Серости.");
+            add("book.fablemech.motif.wind.hint", "Заведи Мельницу-тюльпан или сорви свежий Турбинный тюльпан…");
+            // Tales
+            add("book.fablemech.tale.first_sprout.title", "Сказка о Первом Ростке");
+            add("book.fablemech.tale.first_sprout.text", "О том, как росток и гудение сплелись впервые. Открывает рецепт Кристалла Сияния.");
+            add("book.fablemech.tale.first_sprout.hint", "Сплети мотивы Ростка и Гудения в Прялке сказок.");
+            add("book.fablemech.tale.gray_haze.title", "Сказка о Сером Тумане");
+            add("book.fablemech.tale.gray_haze.text", "О тумане, что крадёт краски, и о лилии, что его переваривает. Открывает рецепт Очищающего порошка.");
+            add("book.fablemech.tale.gray_haze.hint", "Сплети мотивы Серости и Ростка в Прялке сказок.");
+            add("book.fablemech.tale.wind_tulip.title", "Сказка о Ветре и Тюльпане");
+            add("book.fablemech.tale.wind_tulip.text", "О цветке, что крутит турбину, и о ветре, что не знает Серости. Открывает рецепт Хрустального тюльпана.");
+            add("book.fablemech.tale.wind_tulip.hint", "Сплети мотивы Ветра и Гудения в Прялке сказок.");
+            // Codex
+            add("book.fablemech.codex.glowbloom.title", "Светоцвет");
+            add("book.fablemech.codex.glowbloom.text", "Растёт на земле при свете 9+ и воде в радиусе 3. Зрелый цветок днём даёт 1 Сияние/с и светится. Собирай: 2–3 лепестка и 1–3 семени. ПКМ — статус.");
+            add("book.fablemech.codex.glowbloom.hint", "Собери первый Светоцвет — и страница откроется.");
+            add("book.fablemech.codex.hand_crank.title", "Ручной привод и Гул");
+            add("book.fablemech.codex.hand_crank.text", "ПКМ по приводу добавляет +20 Гула в соседний Маховик или Медную жилу. Ветряк даёт 2 Гула/с под открытым небом (×2 выше Y=120), Маховик хранит 4000, Медная жила переносит до 32/тик.");
+            add("book.fablemech.codex.hand_crank.hint", "Получи первый Гул — и страница откроется.");
+            add("book.fablemech.codex.resonator.title", "Резонатор и равновесие");
+            add("book.fablemech.codex.resonator.text", "4 Гула → 1 Сияние (до 1/с), но +1 Серость в чанк за каждые 2 Сияния. Серость съедает Цветение: при Bloom < 40 машины медленнее, < 20 — клинят и растения не растут. Пепельная лилия ест Серость (+2 Цветения за укус), Светляковый фонарь даёт +1 Цветение/мин.");
+            add("book.fablemech.codex.resonator.hint", "Узнай Серость — и страница откроется.");
+            add("book.fablemech.codex.chimebell.title", "Колокольчик-резонатор");
+            add("book.fablemech.codex.chimebell.text", "Растёт при свете 9+ и машине/генераторе в радиусе 5. Зрелый тянет 4 Гула из соседнего Маховика/жилы → 1 Сияние за 2 с (0,5/с), без Серости. ПКМ — статус.");
+            add("book.fablemech.codex.chimebell.hint", "Узнай Серость — и страница откроется.");
+            add("book.fablemech.codex.tulip_mill.title", "Мельница-тюльпан");
+            add("book.fablemech.codex.tulip_mill.text", "2 Гула/с + вода в радиусе 2 + свежий Турбинный тюльпан + Цветение 30+ → 2 Сияния/с, без Серости. Без воды или при Bloom < 30 тюльпан вянет. ПКМ с тюльпаном — вставить, Shift+ПКМ — забрать.");
+            add("book.fablemech.codex.tulip_mill.hint", "Заведи Мельницу-тюльпан — и страница откроется.");
+            add("book.fablemech.codex.root_pipe.title", "Ростовая труба");
+            add("book.fablemech.codex.root_pipe.text", "ПКМ с предметом — гномий фильтр (не тратится): труба тянет только его из соседних инвентарей. Без фильтра — проводник. 1 предмет/тик, буфер 8. ПКМ пустой рукой — статус, Shift+ПКМ — снять фильтр.");
+            add("book.fablemech.codex.root_pipe.hint", "Получи первый Гул — и страница откроется.");
+            add("book.fablemech.codex.garden_automaton.title", "Садовый автомат");
+            add("book.fablemech.codex.garden_automaton.text", "Раз в секунду собирает зрелые цветы и культуры в области 11×7×11 за 10 Гула, складывает дроп в 9 слотов и пересаживает. Инвентарь доступен трубам и воронкам.");
+            add("book.fablemech.codex.garden_automaton.hint", "Построй Садовый автомат — и страница откроется.");
+            add("book.fablemech.codex.story_spinner.title", "Прялка сказок");
+            add("book.fablemech.codex.story_spinner.text", "2 мотива + 200 Гула + 100 Сияния → сказка за 10 с. Сказка открывает рецепт и запись в Книге. ПКМ мотивом — вложить, ПКМ пустой рукой — забрать сказку, Shift+ПКМ — вернуть мотивы.");
+            add("book.fablemech.codex.story_spinner.hint", "Сплети первую сказку — и страница откроется.");
+        } else {
+            // UI
+            add("book.fablemech.title", "Book of Wonders");
+            add("book.fablemech.tab.path", "Path of the Gardener");
+            add("book.fablemech.tab.motifs", "Motifs and Tales");
+            add("book.fablemech.tab.codex", "Garden and Machines");
+            add("book.fablemech.close_hint", "Esc — close");
+            add("book.fablemech.scroll_hint", "Scroll: page %s/%s");
+            add("book.fablemech.empty", "Empty for now…");
+            add("book.fablemech.motifs.header", "— Motifs —");
+            add("book.fablemech.tales.header", "— Tales —");
+            add("book.fablemech.tales.help", "Weave two motifs at a Story Spinner (200 Hum + 100 Radiance, 10 s) to bring forth a tale.");
+            // Steps
+            add("book.fablemech.step.welcome.title", "Welcome to the Singing Forest");
+            add("book.fablemech.step.welcome.hint", "Find the Singing Forest and its glowing flowers — Glowbloom will show that wonder is near. Find or weave your first thread of a tale.");
+            add("book.fablemech.step.first_flower.title", "The First Wonder");
+            add("book.fablemech.step.first_flower.hint", "Plant Glowbloom on soil near water (within three blocks) — it will gift you Radiance. By day, in the light, it sings louder.");
+            add("book.fablemech.step.first_hum.title", "The First Hum");
+            add("book.fablemech.step.first_hum.hint", "Take a Hand Crank and turn it — Hum will run through Copper Veins into a Flywheel. And a Windmill under open sky will hum on its own.");
+            add("book.fablemech.step.price_of_gray.title", "The Price of Gray");
+            add("book.fablemech.step.price_of_gray.hint", "Look closely at the ground: a Resonator breeds Gray, and the grass turns gray. Plant an Ash Lily — it eats the Gray and brings the colours back.");
+            add("book.fablemech.step.tulip_mill.title", "The Tulip Mill");
+            add("book.fablemech.step.tulip_mill.hint", "Put a Turbine Tulip into a Tulip Mill by water and feed it Hum — the flower will spin the turbine. Without water, or if Bloom falls below 30, the tulip wilts.");
+            add("book.fablemech.step.garden.title", "The Garden Line");
+            add("book.fablemech.step.garden.hint", "Build a Garden Automaton and feed it Hum — it will harvest and replant flowers by itself, and a Root Pipe will carry the harvest into a chest.");
+            add("book.fablemech.step.weave_tale.title", "Weave a Tale");
+            add("book.fablemech.step.weave_tale.hint", "Place a Story Spinner, put two motifs into it, feed it 200 Hum and 100 Radiance — and in ten seconds a tale will be born.");
+            // Motifs
+            add("book.fablemech.motif.sprout.title", "Motif of the Sprout");
+            add("book.fablemech.motif.sprout.text", "It rings with the first wonder: a flower opening to the light.");
+            add("book.fablemech.motif.sprout.hint", "They say the first harvested Glowbloom grants it…");
+            add("book.fablemech.motif.hum.title", "Motif of the Hum");
+            add("book.fablemech.motif.hum.text", "Gears sing their steady song of labour in it.");
+            add("book.fablemech.motif.hum.hint", "Turn a Hand Crank or raise a Windmill…");
+            add("book.fablemech.motif.gray.title", "Motif of the Gray");
+            add("book.fablemech.motif.gray.text", "A quiet note of dullness — yet a seed of future bloom sleeps inside.");
+            add("book.fablemech.motif.gray.hint", "Grow Ash Lily seeds that eat the Gray…");
+            add("book.fablemech.motif.wind.title", "Motif of the Wind");
+            add("book.fablemech.motif.wind.hint", "Start a Tulip Mill or harvest a fresh Turbine Tulip…");
+            add("book.fablemech.motif.wind.text", "The wind that spins petal-blades and knows no Gray.");
+            // Tales
+            add("book.fablemech.tale.first_sprout.title", "Tale of the First Sprout");
+            add("book.fablemech.tale.first_sprout.text", "Of how a sprout and a hum first wove together. Reveals the Radiance Crystal recipe.");
+            add("book.fablemech.tale.first_sprout.hint", "Weave the Motifs of the Sprout and the Hum at a Story Spinner.");
+            add("book.fablemech.tale.gray_haze.title", "Tale of the Gray Haze");
+            add("book.fablemech.tale.gray_haze.text", "Of the haze that steals colours, and the lily that digests it. Reveals the Purifying Dust recipe.");
+            add("book.fablemech.tale.gray_haze.hint", "Weave the Motifs of the Gray and the Sprout at a Story Spinner.");
+            add("book.fablemech.tale.wind_tulip.title", "Tale of the Wind and the Tulip");
+            add("book.fablemech.tale.wind_tulip.text", "Of the flower that spins the turbine, and the wind that knows no Gray. Reveals the Crystal Tulip recipe.");
+            add("book.fablemech.tale.wind_tulip.hint", "Weave the Motifs of the Wind and the Hum at a Story Spinner.");
+            // Codex
+            add("book.fablemech.codex.glowbloom.title", "Glowbloom");
+            add("book.fablemech.codex.glowbloom.text", "Grows on soil with light 9+ and water within 3 blocks. A mature flower gives 1 Radiance/s by day and glows. Harvest: 2–3 petals and 1–3 seeds. Right-click — status.");
+            add("book.fablemech.codex.glowbloom.hint", "Harvest your first Glowbloom and this page will open.");
+            add("book.fablemech.codex.hand_crank.title", "Hand Crank and Hum");
+            add("book.fablemech.codex.hand_crank.text", "Right-click the crank to add +20 Hum to an adjacent Flywheel or Copper Vein. A Windmill makes 2 Hum/s under open sky (×2 above Y=120), a Flywheel stores 4000, a Copper Vein moves up to 32/tick.");
+            add("book.fablemech.codex.hand_crank.hint", "Obtain your first Hum and this page will open.");
+            add("book.fablemech.codex.resonator.title", "Resonator and Balance");
+            add("book.fablemech.codex.resonator.text", "4 Hum → 1 Radiance (up to 1/s), but +1 Gray in the chunk per 2 Radiance. Gray eats Bloom: below 40 machines slow down, below 20 they jam and plants stop growing. Ash Lily eats Gray (+2 Bloom per bite), Firefly Lantern restores +1 Bloom/min.");
+            add("book.fablemech.codex.resonator.hint", "Discover the Gray and this page will open.");
+            add("book.fablemech.codex.chimebell.title", "Chimebell");
+            add("book.fablemech.codex.chimebell.text", "Grows with light 9+ and a machine/generator within 5 blocks. A mature Chimebell pulls 4 Hum from an adjacent Flywheel/Vein → 1 Radiance per 2 s (0.5/s), with no Gray. Right-click — status.");
+            add("book.fablemech.codex.chimebell.hint", "Discover the Gray and this page will open.");
+            add("book.fablemech.codex.tulip_mill.title", "Tulip Mill");
+            add("book.fablemech.codex.tulip_mill.text", "2 Hum/s + water within 2 blocks + a fresh Turbine Tulip + Bloom 30+ → 2 Radiance/s, with no Gray. Without water or below Bloom 30 the tulip wilts. Right-click with a tulip to insert, Shift+right-click to take it out.");
+            add("book.fablemech.codex.tulip_mill.hint", "Start a Tulip Mill and this page will open.");
+            add("book.fablemech.codex.root_pipe.title", "Root Pipe");
+            add("book.fablemech.codex.root_pipe.text", "Right-click with an item to set a ghost filter (not consumed): the pipe pulls only that item from adjacent inventories. Without a filter it is a passive relay. 1 item/tick, buffer 8. Right-click empty-handed — status, Shift+right-click — clear filter.");
+            add("book.fablemech.codex.root_pipe.hint", "Obtain your first Hum and this page will open.");
+            add("book.fablemech.codex.garden_automaton.title", "Garden Automaton");
+            add("book.fablemech.codex.garden_automaton.text", "Once per second it harvests mature flowers and crops in an 11×7×11 area for 10 Hum each, stores the drops in 9 slots and replants them. Its inventory is available to pipes and hoppers.");
+            add("book.fablemech.codex.garden_automaton.hint", "Build a Garden Automaton and this page will open.");
+            add("book.fablemech.codex.story_spinner.title", "Story Spinner");
+            add("book.fablemech.codex.story_spinner.text", "2 motifs + 200 Hum + 100 Radiance → a tale in 10 s. A tale reveals a recipe and a Book entry. Right-click with a motif to insert it, right-click empty-handed to take the tale, Shift+right-click to return the motifs.");
+            add("book.fablemech.codex.story_spinner.hint", "Weave your first tale and this page will open.");
         }
     }
 }

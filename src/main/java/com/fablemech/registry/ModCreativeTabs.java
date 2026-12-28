@@ -61,6 +61,19 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ROOT_PIPE_ITEM.get());
                         // Garden Automaton (M6)
                         output.accept(ModItems.GARDEN_AUTOMATON_ITEM.get());
+                        // Book, motifs, tales & story recipes (M7)
+                        output.accept(ModItems.BOOK_OF_WONDERS.get());
+                        output.accept(ModItems.MOTIF_SPROUT.get());
+                        output.accept(ModItems.MOTIF_HUM.get());
+                        output.accept(ModItems.MOTIF_GRAY.get());
+                        output.accept(ModItems.MOTIF_WIND.get());
+                        output.accept(ModItems.TALE_FIRST_SPROUT.get());
+                        output.accept(ModItems.TALE_GRAY_HAZE.get());
+                        output.accept(ModItems.TALE_WIND_TULIP.get());
+                        output.accept(ModItems.STORY_SPINNER_ITEM.get());
+                        output.accept(ModItems.RADIANCE_CRYSTAL.get());
+                        output.accept(ModItems.PURIFYING_DUST.get());
+                        output.accept(ModItems.CRYSTAL_TULIP.get());
                     })
                     .build());
 

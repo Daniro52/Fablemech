@@ -13,6 +13,7 @@ import com.fablemech.block.HandCrankBlock;
 import com.fablemech.block.LightvineBlock;
 import com.fablemech.block.ResonatorBlock;
 import com.fablemech.block.RootPipeBlock;
+import com.fablemech.block.StorySpinnerBlock;
 import com.fablemech.block.TulipMillBlock;
 import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.block.WindmillBlock;
@@ -258,6 +259,17 @@ public final class ModBlocks {
     /** Garden Automaton — harvests and replants flowers/crops in an 11x7x11 area for Hum. */
     public static final DeferredHolder<Block, Block> GARDEN_AUTOMATON = BLOCKS.register("garden_automaton",
             () -> new GardenAutomatonBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.WOOD)));
+
+    // ---------------------------------------------------------------------
+    // Story Spinner (M7)
+    // ---------------------------------------------------------------------
+
+    /** Story Spinner — weaves 2 motifs + 200 Hum + 100 Radiance into a tale in 10 seconds. */
+    public static final DeferredHolder<Block, Block> STORY_SPINNER = BLOCKS.register("story_spinner",
+            () -> new StorySpinnerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.WOOD)));
