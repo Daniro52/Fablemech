@@ -42,13 +42,14 @@ public class BookOfWondersScreen extends Screen {
     private static final int PARCH = 0xFFEADAB8;
     private static final int PARCH_D = 0xFFD9C193;
     private static final int PARCH_EDGE = 0xFF9C7F52;
-    private static final int INK = 0xFF2C2014;
-    private static final int INK_SOFT = 0xFF4E3A26;
-    private static final int INK_MUTED = 0xFF8B775C;
-    private static final int TEAL_INK = 0xFF1E5A55;
+    private static final int INK = 0xFF241A10;
+    private static final int INK_SOFT = 0xFF3E2D1D;
+    private static final int INK_MUTED = 0xFF6D5A42;
+    private static final int TITLE_INK = 0xFF113B36;
+    private static final int TEAL_INK = 0xFF113B36;
     private static final int TEAL = 0xFF2F947A;
     private static final int TEAL_BRIGHT = 0xFF7FF2D0;
-    private static final int GOLD_INK = 0xFF8A5F1E;
+    private static final int GOLD_INK = 0xFF6A4212;
     private static final int BRASS = 0xFFC38F2F;
     private static final int BRASS_L = 0xFFFFE38A;
     private static final int BRASS_D = 0xFF6B4A15;
@@ -416,9 +417,9 @@ public class BookOfWondersScreen extends Screen {
     private void renderLeftPage(GuiGraphics g, Font font, int mouseX, int mouseY) {
         leftRows.clear();
         List<Entry> entries = tabEntries.get(tab);
-        // header: active section title with ornament divider
+        // header: active section title with ornament divider (dark ink, no blurry shadow on parchment)
         String title = Component.translatable(TAB_KEYS[tab]).getString();
-        g.drawCenteredString(font, title, lpX + LEFT_W / 2, lpY + 7, TEAL_INK);
+        drawCentered(font, g, title, lpX + LEFT_W / 2, lpY + 7, TITLE_INK, false);
         int divY = lpY + 20;
         rect(g, lpX + 16, divY, lpX + LEFT_W / 2 - 7, divY + 1, 0xFFC39A4F);
         rect(g, lpX + LEFT_W / 2 + 7, divY, lpX + LEFT_W - 16, divY + 1, 0xFFC39A4F);
@@ -433,9 +434,8 @@ public class BookOfWondersScreen extends Screen {
         if (tab == 1) {
             // Motifs header + rows, then Tales header + rows
             int y = listTop;
-            g.drawString(font, "— " + Component.translatable("book.fablemech.ui.motifs").getString() + " —",
-                    lpX + LEFT_W / 2 - font.width("— " + Component.translatable("book.fablemech.ui.motifs").getString() + " —") / 2,
-                    y + 1, GOLD_INK);
+            String motifsH = "— " + Component.translatable("book.fablemech.ui.motifs").getString() + " —";
+            drawCentered(font, g, motifsH, lpX + LEFT_W / 2, y + 1, GOLD_INK, false);
             y += HEADER_H;
             for (int i = 0; i < 5 && i < entries.size(); i++) {
                 drawLeftRow(g, font, entries.get(i), bx, y, bw, i, mouseX, mouseY);
@@ -443,7 +443,7 @@ public class BookOfWondersScreen extends Screen {
             }
             y += 3;
             String talesH = "— " + Component.translatable("book.fablemech.ui.tales").getString() + " —";
-            g.drawString(font, talesH, lpX + LEFT_W / 2 - font.width(talesH) / 2, y + 1, GOLD_INK);
+            drawCentered(font, g, talesH, lpX + LEFT_W / 2, y + 1, GOLD_INK, false);
             y += HEADER_H;
             for (int i = 5; i < 8 && i < entries.size(); i++) {
                 drawLeftRow(g, font, entries.get(i), bx, y, bw, i, mouseX, mouseY);
@@ -458,7 +458,7 @@ public class BookOfWondersScreen extends Screen {
                 if (entries.get(i).unlocked) talesOpen++;
             }
             String stat = Component.translatable("book.fablemech.ui.tab1_stat", motifsOpen, talesOpen).getString();
-            g.drawCenteredString(font, stat, lpX + LEFT_W / 2, lpY + PAGE_H - 16, INK_MUTED);
+            drawCentered(font, g, stat, lpX + LEFT_W / 2, lpY + PAGE_H - 16, INK_SOFT, false);
             leftMaxScroll = 0;
         } else {
             int totalRows = entries.size();
@@ -489,7 +489,7 @@ public class BookOfWondersScreen extends Screen {
                     if (e.done) done++;
                 }
                 String prog = Component.translatable("book.fablemech.ui.progress", done, entries.size()).getString();
-                g.drawCenteredString(font, prog, lpX + LEFT_W / 2, lpY + PAGE_H - 34, INK_SOFT);
+                drawCentered(font, g, prog, lpX + LEFT_W / 2, lpY + PAGE_H - 34, INK_SOFT, false);
                 int barX = lpX + 16;
                 int barY = lpY + PAGE_H - 20;
                 int barW = LEFT_W - 32;
@@ -510,7 +510,7 @@ public class BookOfWondersScreen extends Screen {
                     if (e.unlocked) open++;
                 }
                 String stat = Component.translatable("book.fablemech.ui.tab2_stat", open, entries.size()).getString();
-                g.drawCenteredString(font, stat, lpX + LEFT_W / 2, lpY + PAGE_H - 16, INK_MUTED);
+                drawCentered(font, g, stat, lpX + LEFT_W / 2, lpY + PAGE_H - 16, INK_SOFT, false);
             }
         }
     }
@@ -524,30 +524,31 @@ public class BookOfWondersScreen extends Screen {
         } else if (hovered) {
             rect(g, x, y, x + w, y + ROW_H - 1, 0x22C38F2F);
         }
-        int iconX = x + 5;
-        int iconY = y + 1;
+        int iconX = x + 4;
+        int iconY = y;
         if (e.kind == 1 || e.kind == 2) {
             if (e.unlocked && !e.icon.isEmpty()) {
                 g.renderItem(e.icon, iconX, iconY);
             } else {
-                drawLock(g, iconX + 5, iconY + 3, INK_MUTED);
+                drawLock(g, iconX + 6, iconY + 5, INK_MUTED);
             }
         } else if (e.kind == 0) {
             if (e.done) {
-                drawStar(g, iconX + 5, iconY + 4, TEAL);
+                drawStar(g, iconX + 6, iconY + 8, TEAL);
             } else {
-                drawDiamondRing(g, iconX + 5, iconY + 4, 0xFFB08A4F);
+                drawDiamondRing(g, iconX + 6, iconY + 8, 0xFFA88245);
             }
         } else {
             if (e.unlocked) {
-                drawStar(g, iconX + 5, iconY + 4, TEAL);
+                drawStar(g, iconX + 6, iconY + 8, TEAL);
             } else {
-                drawLock(g, iconX + 5, iconY + 4, INK_MUTED);
+                drawLock(g, iconX + 6, iconY + 6, INK_MUTED);
             }
         }
-        String title = fit(font, e.title, w - 28);
+        // 16px item icon ends at x+20; keep a clear 4px gap before the title
+        String title = fit(font, e.title, w - 29);
         int color = e.unlocked ? (e.kind == 0 && !e.done ? INK_SOFT : INK) : INK_MUTED;
-        g.drawString(font, title, x + 20, y + 4, color, false);
+        g.drawString(font, title, x + 25, y + 4, color, false);
         leftRows.add(new int[]{x, y, x + w, y + ROW_H, idx});
     }
 
@@ -717,6 +718,10 @@ public class BookOfWondersScreen extends Screen {
         rect(g, cx - 1, cy - 4, cx + 2, cy - 3, color);
         rect(g, cx - 2, cy - 3, cx - 1, cy, color);
         rect(g, cx + 2, cy - 3, cx + 3, cy, color);
+    }
+
+    private static void drawCentered(Font font, GuiGraphics g, String text, int cx, int y, int color, boolean shadow) {
+        g.drawString(font, text, cx - font.width(text) / 2, y, color, shadow);
     }
 
     private static String fit(Font font, String text, int maxWidth) {

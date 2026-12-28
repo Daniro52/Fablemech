@@ -13,11 +13,11 @@ import net.minecraft.world.item.Items;
  * Themed Root Pipe control panel: 6 clickable end cards (EXTRACT / INSERT), filter counts and buffer.
  */
 public class RootPipeScreen extends AbstractContainerScreen<RootPipeMenu> {
-    private static final int CARD_W = 76;
+    private static final int CARD_W = 86;
     private static final int CARD_H = 42;
-    private static final int CARD_X0 = 12;
+    private static final int CARD_X0 = 8;
     private static final int CARD_Y0 = 32;
-    private static final int CARD_DX = 80;
+    private static final int CARD_DX = 88;
     private static final int CARD_DY = 48;
     private static final String[] DIR_KEYS = {
             "gui.fablemech.dir.down", "gui.fablemech.dir.up", "gui.fablemech.dir.north",
@@ -26,7 +26,7 @@ public class RootPipeScreen extends AbstractContainerScreen<RootPipeMenu> {
 
     public RootPipeScreen(RootPipeMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        this.imageWidth = 260;
+        this.imageWidth = 282;
         this.imageHeight = 190;
     }
 
@@ -63,11 +63,11 @@ public class RootPipeScreen extends AbstractContainerScreen<RootPipeMenu> {
         }
         // buffer row
         int by = topPos + 132;
-        g.fill(leftPos + 12, by, leftPos + 248, by + 18, GuiTheme.PANEL_DARK);
-        g.fill(leftPos + 12, by, leftPos + 248, by + 1, GuiTheme.LINE);
-        g.fill(leftPos + 12, by + 17, leftPos + 248, by + 18, GuiTheme.LINE);
+        g.fill(leftPos + 8, by, leftPos + 274, by + 18, GuiTheme.PANEL_DARK);
+        g.fill(leftPos + 8, by, leftPos + 274, by + 1, GuiTheme.LINE);
+        g.fill(leftPos + 8, by + 17, leftPos + 274, by + 18, GuiTheme.LINE);
         if (menu.getData(1) >= 0) {
-            g.renderItem(new ItemStack(BuiltInRegistries.ITEM.byId(menu.getData(1))), leftPos + 16, by + 1);
+            g.renderItem(new ItemStack(BuiltInRegistries.ITEM.byId(menu.getData(1))), leftPos + 12, by + 1);
         }
     }
 
@@ -98,12 +98,12 @@ public class RootPipeScreen extends AbstractContainerScreen<RootPipeMenu> {
             ItemStack bufferStack = new ItemStack(BuiltInRegistries.ITEM.byId(menu.getData(1)));
             g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.buffer_value",
                             menu.getData(0), bufferStack.getHoverName().getString()),
-                    x + 38, by + 5, 0xFFEFE3C2, false);
+                    x + 34, by + 5, 0xFFEFE3C2, false);
         } else {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.buffer_empty"), x + 16, by + 5, GuiTheme.MUTED, false);
+            g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.buffer_empty"), x + 12, by + 5, GuiTheme.MUTED, false);
         }
-        g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.hint1"), x + 14, y + 155, 0xFF9FB3B5, false);
-        g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.hint2"), x + 14, y + 166, 0xFF9FB3B5, false);
+        g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.hint1"), x + 12, y + 155, 0xFF9FB3B5, false);
+        g.drawString(font, GuiTheme.tr("gui.fablemech.root_pipe.hint2"), x + 12, y + 166, 0xFF9FB3B5, false);
     }
 
     @Override

@@ -87,18 +87,29 @@ public class MachineInfoScreen extends AbstractContainerScreen<MachineInfoMenu> 
         }
     }
 
+    private int drawWrapped(GuiGraphics g, String text, int x, int y, int color, int maxLines) {
+        return drawWrapped(g, text, x, y, imageWidth - 30, color, maxLines);
+    }
+
+    private int drawWrapped(GuiGraphics g, String text, int x, int y, int maxWidth, int color, int maxLines) {
+        java.util.List<net.minecraft.util.FormattedCharSequence> lines =
+                font.split(Component.literal(text), maxWidth);
+        int n = Math.min(maxLines, lines.size());
+        for (int i = 0; i < n; i++) {
+            g.drawString(font, lines.get(i), x, y + i * 10, color, false);
+        }
+        return y + n * 10;
+    }
+
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         // renderLabels is already translated by (leftPos, topPos): coordinates are panel-relative.
         int x = 0;
         int y = 0;
         g.drawString(font, title, 12, 7, GuiTheme.GOLD, true);
-        boolean twoBars = hasHumBar() && hasRadBar();
         if (hasHumBar()) {
-            String text = isHeartFlower()
-                    ? GuiTheme.tr("gui.fablemech.hum_value", menu.getData(0), menu.getData(1))
-                    : GuiTheme.tr("gui.fablemech.hum_value", menu.getData(0), menu.getData(1));
-            g.drawString(font, text, x + BAR_X + 4, y + 36, 0xFFFFFFFF, true);
+            g.drawString(font, GuiTheme.tr("gui.fablemech.hum_value", menu.getData(0), menu.getData(1)),
+                    x + BAR_X + 4, y + 36, 0xFFFFFFFF, true);
         }
         if (hasRadBar()) {
             int yRad = hasHumBar() ? 34 + 22 : 34;
@@ -110,50 +121,46 @@ public class MachineInfoScreen extends AbstractContainerScreen<MachineInfoMenu> 
                     x + BAR_X + 4, y + 78, 0xFFFFFFFF, true);
         }
         int lineY = hasProgress() ? 92 : (hasHumBar() && hasRadBar() ? 76 : (hasHumBar() || hasRadBar() ? 56 : 38));
+        int tx = x + 16;
+        int yy = y + lineY;
         Block b = block();
         if (b instanceof com.fablemech.block.WindmillBlock) {
             String sky = menu.getData(5) == 1 ? "да" : "нет";
-            g.drawString(font, GuiTheme.tr("gui.fablemech.windmill.sky", sky), x + 18, y + lineY, 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.windmill.rate", menu.getData(7)), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.windmill.sky", sky), tx, yy, 0xFFEFE3C2, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.windmill.rate", menu.getData(7)), tx, yy, 0xFFB7C7C9, 1);
         } else if (b instanceof com.fablemech.block.FlywheelBlock) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.flywheel.max", menu.getData(7)), x + 18, y + lineY, 0xFFEFE3C2, false);
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.flywheel.max", menu.getData(7)), tx, yy, 0xFFEFE3C2, 2);
         } else if (b instanceof CopperVeinBlock) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.vein.connections", menu.getData(7)), x + 18, y + lineY, 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.vein.rate", menu.getData(8)), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.vein.connections", menu.getData(7)), tx, yy, 0xFFEFE3C2, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.vein.rate", menu.getData(8)), tx, yy, 0xFFB7C7C9, 1);
         } else if (isResonatorLike()) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.resonator.status", menu.getData(7), menu.getData(8)),
-                    x + 18, y + lineY, 0xFFEFE3C2, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.resonator.status", menu.getData(7), menu.getData(8)),
+                    tx, yy, 0xFFEFE3C2, 1) + 1;
             if (menu.getData(9) == 1) {
-                g.drawString(font, GuiTheme.tr("gui.fablemech.resonator.withered"), x + 18, y + lineY + 11, 0xFFE9A0A0, false);
+                drawWrapped(g, GuiTheme.tr("gui.fablemech.resonator.withered"), tx, yy, 0xFFE9A0A0, 2);
             } else {
-                g.drawString(font, GuiTheme.tr("gui.fablemech.resonator.recipe"), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+                drawWrapped(g, GuiTheme.tr("gui.fablemech.resonator.recipe"), tx, yy, 0xFFB7C7C9, 2);
             }
         } else if (b instanceof com.fablemech.block.GlimmerPodBlock) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.glimmer.capacity", menu.getData(3)), x + 18, y + lineY, 0xFFEFE3C2, false);
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.glimmer.capacity", menu.getData(3)), tx, yy, 0xFFEFE3C2, 2);
         } else if (b instanceof FireflyLanternBlock) {
             String lit = menu.getData(5) == 1 ? "да" : "нет";
-            g.drawString(font, GuiTheme.tr("gui.fablemech.lantern.lit", lit), x + 18, y + lineY, 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.lantern.hint"), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.lantern.lit", lit), tx, yy, 0xFFEFE3C2, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.lantern.hint"), tx, yy, 0xFFB7C7C9, 2);
         } else if (isHeartFlower()) {
             String lit = menu.getData(5) == 1 ? "да" : "нет";
-            g.drawString(font, GuiTheme.tr("gui.fablemech.heart.status", lit), x + 18, y + lineY, 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.heart.hint", menu.getData(7), menu.getData(8)),
-                    x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.heart.status", lit), tx, yy, 0xFFEFE3C2, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.heart.hint", menu.getData(7), menu.getData(8)), tx, yy, 0xFFB7C7C9, 2);
         } else if (b instanceof com.fablemech.block.LightvineBlock) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.lightvine.links", menu.getData(7), menu.getData(8)),
-                    x + 18, y + lineY, 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.lightvine.hint1"), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.lightvine.hint2"), x + 18, y + lineY + 22, 0xFFB7C7C9, false);
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.lightvine.links", menu.getData(7), menu.getData(8)),
+                    tx, yy, 0xFFEFE3C2, 1) + 1;
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.lightvine.hint1"), tx, yy, 0xFFB7C7C9, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.lightvine.hint2"), tx, yy, 0xFFB7C7C9, 1);
         } else if (b instanceof com.fablemech.block.WorkshopCoreBlock) {
-            g.drawString(font, GuiTheme.tr("gui.fablemech.workshop.status",
+            yy = drawWrapped(g, GuiTheme.tr("gui.fablemech.workshop.status",
                     menu.getData(5) == 1 ? GuiTheme.tr("gui.fablemech.workshop.active") : GuiTheme.tr("gui.fablemech.workshop.inactive")),
-                    x + 18, y + lineY, menu.getData(5) == 1 ? GuiTheme.GOLD : 0xFFEFE3C2, false);
-            g.drawString(font, GuiTheme.tr("gui.fablemech.workshop.hint"), x + 18, y + lineY + 11, 0xFFB7C7C9, false);
+                    tx, yy, menu.getData(5) == 1 ? GuiTheme.GOLD : 0xFFEFE3C2, 1) + 1;
+            drawWrapped(g, GuiTheme.tr("gui.fablemech.workshop.hint"), tx, yy, 0xFFB7C7C9, 2);
         }
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
     }
 }

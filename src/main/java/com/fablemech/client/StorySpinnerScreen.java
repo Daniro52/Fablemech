@@ -40,15 +40,17 @@ public class StorySpinnerScreen extends ThemedContainerScreen<StorySpinnerMenu> 
                 x + 44, y + 121, 0xFFFFFFFF, true);
         int state = menu.getData(5);
         String line;
+        String line2;
         int color;
         switch (state) {
-            case 1 -> { line = GuiTheme.tr("message.fablemech.spinner.no_match"); color = 0xFFE9A0A0; }
-            case 2 -> { line = GuiTheme.tr("gui.fablemech.spinner.need", menu.getData(7), menu.getData(8)); color = GuiTheme.GOLD; }
-            case 3 -> { line = GuiTheme.tr("gui.fablemech.spinner.weaving"); color = GuiTheme.TEAL; }
-            case 4 -> { line = GuiTheme.tr("gui.fablemech.spinner.ready"); color = GuiTheme.TEAL; }
-            default -> { line = GuiTheme.tr("message.fablemech.spinner.no_motifs"); color = 0xFFB7C7C9; }
+            case 1 -> { line = GuiTheme.tr("message.fablemech.spinner.no_match"); color = 0xFFE9A0A0; line2 = GuiTheme.tr("gui.fablemech.spinner.hint"); }
+            case 2 -> { line = GuiTheme.tr("gui.fablemech.spinner.state_ready"); color = GuiTheme.GOLD;
+                line2 = GuiTheme.tr("gui.fablemech.spinner.need_line", menu.getData(7), menu.getData(8)); }
+            case 3 -> { line = GuiTheme.tr("gui.fablemech.spinner.weaving"); color = GuiTheme.TEAL; line2 = GuiTheme.tr("gui.fablemech.spinner.hint_wait"); }
+            case 4 -> { line = GuiTheme.tr("gui.fablemech.spinner.ready"); color = GuiTheme.TEAL; line2 = GuiTheme.tr("gui.fablemech.spinner.hint_take"); }
+            default -> { line = GuiTheme.tr("gui.fablemech.spinner.state_empty"); color = 0xFFB7C7C9; line2 = GuiTheme.tr("gui.fablemech.spinner.hint"); }
         }
-        g.drawString(font, line, x + 20, y + 136, color, false);
-        g.drawString(font, GuiTheme.tr("gui.fablemech.spinner.hint"), x + 20, y + 146, GuiTheme.MUTED, false);
+        g.drawString(font, line, x + 16, y + 136, color, false);
+        g.drawString(font, line2, x + 16, y + 146, GuiTheme.MUTED, false);
     }
 }
