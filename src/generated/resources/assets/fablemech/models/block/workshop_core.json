@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fablemech:block/workshop_core_bottom",
+    "side": "fablemech:block/workshop_core_side",
+    "top": "fablemech:block/workshop_core_top"
+  }
+}

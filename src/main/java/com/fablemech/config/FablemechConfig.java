@@ -338,6 +338,86 @@ public final class FablemechConfig {
             .comment("Mining speed multiplier granted by the Haste module.")
             .defineInRange("livingToolHasteSpeedMultiplier", 1.5, 1.0, 10.0);
 
+    // ---------------------------------------------------------------------
+    // Forgotten Workshop arena & Gray King (M9)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue GRAY_KING_MAX_HEALTH = BUILDER
+            .comment("Maximum health of the Gray King.")
+            .defineInRange("grayKingMaxHealth", 200, 20, 10000);
+
+    public static final ModConfigSpec.DoubleValue GRAY_KING_ATTACK_DAMAGE = BUILDER
+            .comment("Melee attack damage of the Gray King.")
+            .defineInRange("grayKingAttackDamage", 8.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue GRAY_KING_MOVEMENT_SPEED = BUILDER
+            .comment("Movement speed of the Gray King.")
+            .defineInRange("grayKingMovementSpeed", 0.27, 0.05, 1.0);
+
+    public static final ModConfigSpec.DoubleValue GRAY_KING_ARMOR_DAMAGE_MULTIPLIER = BUILDER
+            .comment("Damage multiplier while the Gray King's gray armor is intact (0.15 = takes 15% damage).")
+            .defineInRange("grayKingArmorDamageMultiplier", 0.15, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_ARMOR_BREAK_TICKS = BUILDER
+            .comment("Ticks the Gray King's armor stays broken after all Heart Flowers are lit (160 = 8 seconds).")
+            .defineInRange("grayKingArmorBreakTicks", 160, 20, 6000);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_SILENCE_INTERVAL_TICKS = BUILDER
+            .comment("Phase 1: ticks between the Gray King's gloom pulses that silence lit Heart Flowers.")
+            .defineInRange("grayKingSilenceIntervalTicks", 160, 10, 12000);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_PHASE2_SILENCE_INTERVAL_TICKS = BUILDER
+            .comment("Phase 2: ticks between the Gray King's gloom pulses that silence lit Heart Flowers.")
+            .defineInRange("grayKingPhase2SilenceIntervalTicks", 100, 10, 12000);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_SILENCE_COUNT = BUILDER
+            .comment("Phase 1: how many lit Heart Flowers the King silences per gloom pulse / armor restore.")
+            .defineInRange("grayKingSilenceCount", 1, 0, 16);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_PHASE2_SILENCE_COUNT = BUILDER
+            .comment("Phase 2: how many lit Heart Flowers the King silences per gloom pulse / armor restore.")
+            .defineInRange("grayKingPhase2SilenceCount", 2, 0, 16);
+
+    public static final ModConfigSpec.DoubleValue GRAY_KING_PHASE2_THRESHOLD = BUILDER
+            .comment("Health fraction at which the Gray King enters phase 2 and summons Wilted husks.")
+            .defineInRange("grayKingPhase2Threshold", 0.5, 0.05, 0.95);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_PHASE2_WILTED_COUNT = BUILDER
+            .comment("How many Wilted husks the Gray King summons when entering phase 2.")
+            .defineInRange("grayKingPhase2WiltedCount", 3, 0, 8);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_HEART_FLOWERS_REQUIRED = BUILDER
+            .comment("How many Heart Flowers must burn together to break the Gray King's armor (capped by the arena's flower count).")
+            .defineInRange("grayKingHeartFlowersRequired", 4, 1, 16);
+
+    public static final ModConfigSpec.IntValue GRAY_KING_ARENA_RADIUS = BUILDER
+            .comment("Horizontal radius (blocks) around the Workshop Core scanned for Heart Flowers and Wilted husks.")
+            .defineInRange("grayKingArenaRadius", 12, 4, 32);
+
+    public static final ModConfigSpec.IntValue WILTED_MAX_HEALTH = BUILDER
+            .comment("Maximum health of a Wilted husk.")
+            .defineInRange("wiltedMaxHealth", 20, 1, 1000);
+
+    public static final ModConfigSpec.DoubleValue WILTED_ATTACK_DAMAGE = BUILDER
+            .comment("Melee attack damage of a Wilted husk.")
+            .defineInRange("wiltedAttackDamage", 4.0, 0.0, 1000.0);
+
+    public static final ModConfigSpec.DoubleValue WILTED_MOVEMENT_SPEED = BUILDER
+            .comment("Movement speed of a Wilted husk.")
+            .defineInRange("wiltedMovementSpeed", 0.24, 0.05, 1.0);
+
+    public static final ModConfigSpec.IntValue HEART_FLOWER_CAPACITY = BUILDER
+            .comment("Internal Hum/Radiance buffer of a Heart Flower.")
+            .defineInRange("heartFlowerCapacity", 100, 1, 100000);
+
+    public static final ModConfigSpec.IntValue HEART_FLOWER_HUM_COST = BUILDER
+            .comment("Hum needed to light a Heart Flower.")
+            .defineInRange("heartFlowerHumCost", 20, 1, 100000);
+
+    public static final ModConfigSpec.IntValue HEART_FLOWER_RADIANCE_COST = BUILDER
+            .comment("Radiance needed to light a Heart Flower (also the staff transfer per full feeding).")
+            .defineInRange("heartFlowerRadianceCost", 10, 1, 100000);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

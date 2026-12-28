@@ -9,12 +9,14 @@ import com.fablemech.blockentity.FlywheelBlockEntity;
 import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
+import com.fablemech.blockentity.HeartFlowerBlockEntity;
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
 import com.fablemech.blockentity.RootPipeBlockEntity;
 import com.fablemech.blockentity.StorySpinnerBlockEntity;
 import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
+import com.fablemech.blockentity.WorkshopCoreBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -89,6 +91,15 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AshLilyBlockEntity>> ASH_LILY =
             BLOCK_ENTITIES.register("ash_lily", () ->
                     BlockEntityType.Builder.of(AshLilyBlockEntity::new, ModBlocks.ASH_LILY.get()).build(null));
+
+    // ---- Forgotten Workshop arena (M9) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WorkshopCoreBlockEntity>> WORKSHOP_CORE =
+            BLOCK_ENTITIES.register("workshop_core", () ->
+                    BlockEntityType.Builder.of(WorkshopCoreBlockEntity::new, ModBlocks.WORKSHOP_CORE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeartFlowerBlockEntity>> HEART_FLOWER =
+            BLOCK_ENTITIES.register("heart_flower", () ->
+                    BlockEntityType.Builder.of(HeartFlowerBlockEntity::new, ModBlocks.HEART_FLOWER.get()).build(null));
 
     private ModBlockEntities() {
     }

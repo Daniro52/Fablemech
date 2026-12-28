@@ -39,6 +39,7 @@ public final class ModCapabilities {
         event.registerBlockEntity(HUM, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.GARDEN_AUTOMATON.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.STORY_SPINNER.get(), (be, side) -> be.getHumStorage());
+        event.registerBlockEntity(HUM, ModBlockEntities.HEART_FLOWER.get(), (be, side) -> be.getHumStorage());
 
         // Item handlers: Tulip Mill's living slot, Garden Automaton's 9-slot harvest buffer, Story Spinner's 4 slots
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getTulipHandler());
@@ -50,5 +51,6 @@ public final class ModCapabilities {
         event.registerBlockEntity(RADIANCE, ModBlockEntities.LIGHTVINE.get(), (be, side) -> be.getRadianceStorage());
         event.registerBlockEntity(RADIANCE, ModBlockEntities.FIREFLY_LANTERN.get(), (be, side) -> be.getRadianceStorage());
         event.registerBlockEntity(RADIANCE, ModBlockEntities.STORY_SPINNER.get(), (be, side) -> be.getRadianceStorage());
+        event.registerBlockEntity(RADIANCE, ModBlockEntities.HEART_FLOWER.get(), (be, side) -> be.getRadianceStorage());
     }
 }

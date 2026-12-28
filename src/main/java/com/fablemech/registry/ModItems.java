@@ -4,6 +4,7 @@ import com.fablemech.Fablemech;
 import com.fablemech.item.BookOfWondersItem;
 import com.fablemech.item.GraftItem;
 import com.fablemech.item.LivingToolItem;
+import com.fablemech.item.LoreItem;
 import com.fablemech.item.PurifyingDustItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -220,6 +221,26 @@ public final class ModItems {
     /** Module of Haste — tech module for the Living Tool (+50% mining speed). */
     public static final DeferredHolder<Item, Item> MODULE_HASTE = ITEMS.register("module_haste",
             () -> new GraftItem(new Item.Properties(), "tooltip.fablemech.module.haste"));
+
+    // ---------------------------------------------------------------------
+    // Forgotten Workshop arena & Gray King (M9)
+    // ---------------------------------------------------------------------
+
+    /** Workshop Core block item — awakens the Gray King when fed a Radiance Crystal. */
+    public static final DeferredHolder<Item, Item> WORKSHOP_CORE_ITEM = ITEMS.register("workshop_core",
+            () -> new BlockItem(ModBlocks.WORKSHOP_CORE.get(), new Item.Properties()));
+
+    /** Heart Flower block item. */
+    public static final DeferredHolder<Item, Item> HEART_FLOWER_ITEM = ITEMS.register("heart_flower",
+            () -> new BlockItem(ModBlocks.HEART_FLOWER.get(), new Item.Properties()));
+
+    /** Motif of the Crown — dropped by the Gray King. */
+    public static final DeferredHolder<Item, Item> MOTIF_CROWN = ITEMS.register("motif_crown",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    /** Crown Seed — a dormant seed from the Gray King's crown, a hook for future chapters. */
+    public static final DeferredHolder<Item, Item> CROWN_SEED = ITEMS.register("crown_seed",
+            () -> new LoreItem(new Item.Properties(), "tooltip.fablemech.crown_seed"));
 
     private ModItems() {
     }

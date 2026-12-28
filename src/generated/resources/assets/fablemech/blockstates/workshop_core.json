@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "fablemech:block/workshop_core"
+    },
+    "active=true": {
+      "model": "fablemech:block/workshop_core_active"
+    }
+  }
+}

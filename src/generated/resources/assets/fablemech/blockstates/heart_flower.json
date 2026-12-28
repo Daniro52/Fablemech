@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "fablemech:block/heart_flower_dormant"
+    },
+    "lit=true": {
+      "model": "fablemech:block/heart_flower_lit"
+    }
+  }
+}

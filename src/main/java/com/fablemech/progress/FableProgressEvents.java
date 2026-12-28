@@ -42,6 +42,7 @@ public final class FableProgressEvents {
         boolean wind = false;
         boolean garden = false;
         boolean livingTool = false;
+        boolean workshop = false;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.isEmpty()) {
@@ -67,6 +68,9 @@ public final class FableProgressEvents {
             if (item == ModItems.LIVING_TOOL.get()) {
                 livingTool = true;
             }
+            if (item == ModItems.WORKSHOP_CORE_ITEM.get() || item == ModItems.HEART_FLOWER_ITEM.get()) {
+                workshop = true;
+            }
         }
         if (sprout) {
             FableProgressData.grantMotif(player, "sprout");
@@ -85,6 +89,9 @@ public final class FableProgressEvents {
         }
         if (livingTool) {
             FableProgressData.grantFlag(player, "living_tool");
+        }
+        if (workshop) {
+            FableProgressData.grantFlag(player, "workshop");
         }
     }
 

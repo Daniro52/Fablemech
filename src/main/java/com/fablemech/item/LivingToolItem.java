@@ -3,9 +3,11 @@ package com.fablemech.item;
 import com.fablemech.Fablemech;
 import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
+import com.fablemech.block.HeartFlowerBlock;
 import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
+import com.fablemech.blockentity.HeartFlowerBlockEntity;
 import com.fablemech.config.FablemechConfig;
 import com.fablemech.energy.HumEnergy;
 import com.fablemech.energy.IHumStorage;
@@ -246,6 +248,12 @@ public class LivingToolItem extends DiggerItem {
         Block block = state.getBlock();
 
         if (isStaffMode(stack)) {
+            if (block instanceof HeartFlowerBlock) {
+                if (level instanceof ServerLevel serverLevel) {
+                    feedHeartFlower(stack, serverLevel, pos, state, player);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             if (block instanceof GlowbloomBlock || block instanceof GlimmerPodBlock) {
                 if (level instanceof ServerLevel serverLevel) {
                     chargeFromBlock(stack, serverLevel, pos, player);
@@ -351,6 +359,48 @@ public class LivingToolItem extends DiggerItem {
         level.sendParticles(ParticleTypes.END_ROD,
                 pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.02);
         player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.25F);
+    }
+
+    /**
+     * Staff-mode right-click on a Heart Flower (M9): pours Radiance from the tool's charge into the
+     * flower, lighting it as soon as its threshold is reached.
+     */
+    private static void feedHeartFlower(ItemStack stack, ServerLevel level, BlockPos pos, BlockState state, Player player) {
+        if (state.getValue(HeartFlowerBlock.LIT)) {
+            player.displayClientMessage(Component.translatable("message.fablemech.heart_flower.already_lit"), true);
+            return;
+        }
+        if (!(level.getBlockEntity(pos) instanceof HeartFlowerBlockEntity flower)) {
+            return;
+        }
+        int cost = FablemechConfig.HEART_FLOWER_RADIANCE_COST.get();
+        int stored = flower.getRadianceStorage().getRadianceStored();
+        int need = cost - stored;
+        if (need <= 0) {
+            flower.tryLight(level, pos, level.getBlockState(pos));
+            return;
+        }
+        int charge = getCharge(stack);
+        if (charge <= 0) {
+            player.displayClientMessage(Component.translatable("message.fablemech.heart_flower.need_charge",
+                    cost, stored), true);
+            return;
+        }
+        int moved = flower.getRadianceStorage().receiveRadiance(Math.min(charge, need), false);
+        if (moved <= 0) {
+            return;
+        }
+        setCharge(stack, charge - moved);
+        flower.setChanged();
+        level.sendParticles(ParticleTypes.END_ROD,
+                pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 8, 0.25, 0.25, 0.25, 0.02);
+        player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5F, 1.2F);
+        int after = flower.getRadianceStorage().getRadianceStored();
+        if (after >= cost) {
+            flower.tryLight(level, pos, level.getBlockState(pos));
+        } else {
+            player.displayClientMessage(Component.translatable("message.fablemech.heart_flower.fed", after, cost), true);
+        }
     }
 
     // ---------------------------------------------------------------------

@@ -97,6 +97,10 @@ public final class ModLootTableProvider extends LootTableProvider {
             // Story Spinner (M7)
             dropSelf(ModBlocks.STORY_SPINNER.get());
 
+            // Forgotten Workshop arena & Gray King (M9)
+            dropSelf(ModBlocks.WORKSHOP_CORE.get());
+            dropSelf(ModBlocks.HEART_FLOWER.get());
+
             // Glowbloom: immature drops a seed; mature drops petals (2-3) and seeds (1-3 with fortune).
             LootItemCondition.Builder grownForCrop = grownCondition();
             LootItemCondition.Builder grownForExtra = grownCondition();

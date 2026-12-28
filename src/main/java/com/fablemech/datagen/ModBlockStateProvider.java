@@ -6,7 +6,9 @@ import com.fablemech.block.ChimebellBlock;
 import com.fablemech.block.FableFlowerBlock;
 import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.GlowbloomBlock;
+import com.fablemech.block.HeartFlowerBlock;
 import com.fablemech.block.TurbineTulipBlock;
+import com.fablemech.block.WorkshopCoreBlock;
 import com.fablemech.registry.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -140,5 +142,22 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         ModelFile storySpinnerModel = models().cubeBottomTop("story_spinner",
                 modLoc("block/story_spinner_side"), modLoc("block/starwood_planks"), modLoc("block/story_spinner_top"));
         simpleBlockWithItem(ModBlocks.STORY_SPINNER.get(), storySpinnerModel);
+
+        // ---- Forgotten Workshop arena & Gray King (M9) ----
+        ModelFile coreInactive = models().cubeBottomTop("workshop_core",
+                modLoc("block/workshop_core_side"), modLoc("block/workshop_core_bottom"), modLoc("block/workshop_core_top"));
+        ModelFile coreActive = models().cubeBottomTop("workshop_core_active",
+                modLoc("block/workshop_core_active_side"), modLoc("block/workshop_core_bottom"), modLoc("block/workshop_core_active_top"));
+        getVariantBuilder(ModBlocks.WORKSHOP_CORE.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(WorkshopCoreBlock.ACTIVE) ? coreActive : coreInactive).build());
+        simpleBlockItem(ModBlocks.WORKSHOP_CORE.get(), coreInactive);
+
+        ModelFile heartDormant = models().cross("heart_flower_dormant",
+                modLoc("block/heart_flower_dormant")).renderType("minecraft:cutout");
+        ModelFile heartLit = models().cross("heart_flower_lit",
+                modLoc("block/heart_flower_lit")).renderType("minecraft:cutout");
+        getVariantBuilder(ModBlocks.HEART_FLOWER.get()).forAllStates(state ->
+                ConfiguredModel.builder().modelFile(state.getValue(HeartFlowerBlock.LIT) ? heartLit : heartDormant).build());
+        simpleBlockItem(ModBlocks.HEART_FLOWER.get(), heartDormant);
     }
 }

@@ -47,6 +47,12 @@
       "titleKey": "book.fablemech.step.living_tool.title",
       "hintKey": "book.fablemech.step.living_tool.hint",
       "requires": ["flag:living_tool"]
+    },
+    {
+      "id": "gray_king",
+      "titleKey": "book.fablemech.step.gray_king.title",
+      "hintKey": "book.fablemech.step.gray_king.hint",
+      "requires": ["flag:gray_king"]
     }
   ],
   "motifs": [
@@ -77,6 +83,13 @@
       "titleKey": "book.fablemech.motif.wind.title",
       "textKey": "book.fablemech.motif.wind.text",
       "hintKey": "book.fablemech.motif.wind.hint"
+    },
+    {
+      "id": "crown",
+      "item": "fablemech:motif_crown",
+      "titleKey": "book.fablemech.motif.crown.title",
+      "textKey": "book.fablemech.motif.crown.text",
+      "hintKey": "book.fablemech.motif.crown.hint"
     }
   ],
   "tales": [
@@ -182,6 +195,27 @@
       "textKey": "book.fablemech.codex.module_haste.text",
       "hintKey": "book.fablemech.codex.module_haste.hint",
       "requiresAny": ["tale:wind_tulip"]
+    },
+    {
+      "id": "workshop",
+      "titleKey": "book.fablemech.codex.workshop.title",
+      "textKey": "book.fablemech.codex.workshop.text",
+      "hintKey": "book.fablemech.codex.workshop.hint",
+      "requires": ["flag:workshop"]
+    },
+    {
+      "id": "heart_flower",
+      "titleKey": "book.fablemech.codex.heart_flower.title",
+      "textKey": "book.fablemech.codex.heart_flower.text",
+      "hintKey": "book.fablemech.codex.heart_flower.hint",
+      "requires": ["flag:workshop"]
+    },
+    {
+      "id": "gray_king",
+      "titleKey": "book.fablemech.codex.gray_king.title",
+      "textKey": "book.fablemech.codex.gray_king.text",
+      "hintKey": "book.fablemech.codex.gray_king.hint",
+      "requiresAny": ["flag:gray_king", "motif:crown"]
     }
   ]
 }

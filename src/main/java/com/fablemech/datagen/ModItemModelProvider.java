@@ -58,5 +58,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.LIVING_TOOL.get());
         basicItem(ModItems.GRAFT_LIGHT.get());
         basicItem(ModItems.MODULE_HASTE.get());
+
+        // Forgotten Workshop arena & Gray King (M9)
+        basicItem(ModItems.MOTIF_CROWN.get());
+        basicItem(ModItems.CROWN_SEED.get());
     }
 }

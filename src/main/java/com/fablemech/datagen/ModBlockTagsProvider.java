@@ -61,12 +61,14 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.GLOWBLOOM.get())
                 .add(ModBlocks.CHIMEBELL.get())
                 .add(ModBlocks.ASH_LILY.get())
-                .add(ModBlocks.TURBINE_TULIP.get());
+                .add(ModBlocks.TURBINE_TULIP.get())
+                .add(ModBlocks.HEART_FLOWER.get());
         tag(BlockTags.FLOWERS)
                 .add(ModBlocks.GLOWBLOOM.get())
                 .add(ModBlocks.CHIMEBELL.get())
                 .add(ModBlocks.ASH_LILY.get())
-                .add(ModBlocks.TURBINE_TULIP.get());
+                .add(ModBlocks.TURBINE_TULIP.get())
+                .add(ModBlocks.HEART_FLOWER.get());
 
         // Hum machines (M2): wooden machines are mined with an axe, metal ones with a pickaxe
         tag(BlockTags.MINEABLE_WITH_AXE)
@@ -82,7 +84,10 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FIREFLY_LANTERN.get())
                 .add(ModBlocks.TULIP_MILL.get())
                 .add(ModBlocks.GARDEN_AUTOMATON.get())
-                .add(ModBlocks.STORY_SPINNER.get());
+                .add(ModBlocks.STORY_SPINNER.get())
+                .add(ModBlocks.WORKSHOP_CORE.get());
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.WORKSHOP_CORE.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.GLIMMER_POD.get())
                 .add(ModBlocks.ROOT_PIPE.get());

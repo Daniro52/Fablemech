@@ -140,6 +140,31 @@ public final class ModLangProvider extends LanguageProvider {
             add("tooltip.fablemech.graft.light", "Прививка Света: импульс шире и сильнее, враги дольше светятся");
             add("tooltip.fablemech.module.haste", "Модуль Спешки: +50% к скорости добычи");
             add("tooltip.fablemech.graft.apply", "Соедини с Живым инструментом на верстаке");
+            // Forgotten Workshop arena & Gray King (M9)
+            addBlock(ModBlocks.WORKSHOP_CORE, "Сердце мастерской");
+            addBlock(ModBlocks.HEART_FLOWER, "Сердечный цветок");
+            addItem(ModItems.MOTIF_CROWN, "Мотив Короны");
+            addItem(ModItems.CROWN_SEED, "Семя Короны");
+            add("entity.fablemech.gray_king", "Серый Король");
+            add("entity.fablemech.wilted", "Увядший");
+            add("boss.fablemech.gray_king", "Серый Король");
+            add("boss.fablemech.gray_king.broken", "Серый Король — броня осыпалась!");
+            add("boss.fablemech.gray_king.rage", "Серый Король — ярость");
+            add("message.fablemech.workshop_core.asleep", "Сердце мастерской спит. Вложи Кристалл Сияния (ПКМ), чтобы призвать Серого Короля.");
+            add("message.fablemech.workshop_core.active", "Сердце мастерской пылает: Серый Король уже пробуждён!");
+            add("message.fablemech.workshop_core.no_room", "Над Сердцем мастерской нет места, чтобы пробудить Короля");
+            add("message.fablemech.workshop_core.awakened", "Сердце мастерской вспыхивает — Серый Король пробудился!");
+            add("message.fablemech.heart_flower.status", "Сердечный цветок: горит — %s | Гул %s/%s | Сияние %s/%s");
+            add("message.fablemech.heart_flower.lit", "Сердечный цветок зажжён!");
+            add("message.fablemech.heart_flower.already_lit", "Сердечный цветок уже горит");
+            add("message.fablemech.heart_flower.fed", "Сердечный цветок напитан Сиянием: %s/%s");
+            add("message.fablemech.heart_flower.need_charge", "Нужно Сияние: заряди Посох у Светоцвета или Гриба-накопителя (нужно %s, в цветке %s)");
+            add("message.fablemech.gray_king.armored_hint", "Серая броня держит удар! Зажги сердечные цветки на арене.");
+            add("message.fablemech.gray_king.armor_broken", "Броня Серого Короля осыпалась! Бей, пока она не вернулась!");
+            add("message.fablemech.gray_king.armor_restored", "Серая броня Серого Короля снова сомкнулась!");
+            add("message.fablemech.gray_king.phase2", "Серый Король в ярости! Увядшие поднимаются из земли!");
+            add("message.fablemech.gray_king.defeated", "Серый Король побеждён! Мотив Короны — твой.");
+            add("tooltip.fablemech.crown_seed", "Семя нового цветка из короны Серого Короля. Пока дремлет — задел на будущие главы.");
             addBookTranslations(true);
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
@@ -268,6 +293,31 @@ public final class ModLangProvider extends LanguageProvider {
             add("tooltip.fablemech.graft.light", "Graft of Light: wider, stronger impulse; enemies glow longer");
             add("tooltip.fablemech.module.haste", "Module of Haste: +50% mining speed");
             add("tooltip.fablemech.graft.apply", "Combine with the Living Tool at a crafting table");
+            // Forgotten Workshop arena & Gray King (M9)
+            addBlock(ModBlocks.WORKSHOP_CORE, "Workshop Core");
+            addBlock(ModBlocks.HEART_FLOWER, "Heart Flower");
+            addItem(ModItems.MOTIF_CROWN, "Motif of the Crown");
+            addItem(ModItems.CROWN_SEED, "Crown Seed");
+            add("entity.fablemech.gray_king", "Gray King");
+            add("entity.fablemech.wilted", "Wilted");
+            add("boss.fablemech.gray_king", "Gray King");
+            add("boss.fablemech.gray_king.broken", "Gray King — armor shattered!");
+            add("boss.fablemech.gray_king.rage", "Gray King — enraged");
+            add("message.fablemech.workshop_core.asleep", "The Workshop Core sleeps. Insert a Radiance Crystal (right-click) to summon the Gray King.");
+            add("message.fablemech.workshop_core.active", "The Workshop Core blazes: the Gray King is already awakened!");
+            add("message.fablemech.workshop_core.no_room", "There is no room above the Workshop Core to awaken the King");
+            add("message.fablemech.workshop_core.awakened", "The Workshop Core flares — the Gray King has awakened!");
+            add("message.fablemech.heart_flower.status", "Heart Flower: lit — %s | Hum %s/%s | Radiance %s/%s");
+            add("message.fablemech.heart_flower.lit", "Heart Flower lit!");
+            add("message.fablemech.heart_flower.already_lit", "The Heart Flower is already lit");
+            add("message.fablemech.heart_flower.fed", "Heart Flower fed with Radiance: %s/%s");
+            add("message.fablemech.heart_flower.need_charge", "Radiance needed: charge the Staff at a Glowbloom or Glimmer Pod (need %s, flower has %s)");
+            add("message.fablemech.gray_king.armored_hint", "The gray armor holds! Light the Heart Flowers in the arena.");
+            add("message.fablemech.gray_king.armor_broken", "The Gray King's armor has shattered! Strike while it is gone!");
+            add("message.fablemech.gray_king.armor_restored", "The Gray King's gray armor has closed again!");
+            add("message.fablemech.gray_king.phase2", "The Gray King is enraged! Wilted rise from the ground!");
+            add("message.fablemech.gray_king.defeated", "The Gray King is defeated! The Motif of the Crown is yours.");
+            add("tooltip.fablemech.crown_seed", "A seed of a new flower from the Gray King's crown. Dormant for now — a hook for future chapters.");
             addBookTranslations(false);
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
@@ -308,6 +358,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.weave_tale.hint", "Поставь Прялку сказок, положи в неё два мотива, подведи 200 Гула и 100 Сияния — и через десять секунд родится сказка.");
             add("book.fablemech.step.living_tool.title", "Живой инструмент");
             add("book.fablemech.step.living_tool.hint", "Смастери Живой инструмент из Кристалла Сияния, двух латунных шестерён, Аметистовой линзы и доски Звёздного древа. ПКМ в воздухе переключает Ключ (настраивает и разбирает машины) и Посох (заряжается Сиянием у Светоцвета или Гриба-накопителя и бьёт магическим импульсом).");
+            add("book.fablemech.step.gray_king.title", "Серый Король");
+            add("book.fablemech.step.gray_king.hint", "Отыщи в Поющем лесу Забытую мастерскую — серую каменную арену среди зелени. Вложи Кристалл Сияния в Сердце мастерской (ПКМ) — и пробудится Серый Король. Пока его серая броня цела, он почти не чувствует стали: зажги все четыре сердечных цветка на арене (ПКМ Очищающим порошком, Посохом с зарядом Сияния или подведи к ним Гул/Сияние) — и броня осыплется. Во второй фазе он призывает Увядших. Победи его — и получишь Мотив Короны.");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Мотив Ростка");
             add("book.fablemech.motif.sprout.text", "В нём звенит первое чудо: цветок, что раскрылся навстречу свету.");
@@ -321,6 +373,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.title", "Мотив Ветра");
             add("book.fablemech.motif.wind.text", "Ветер, что крутит лепестки-лопасти и не знает Серости.");
             add("book.fablemech.motif.wind.hint", "Заведи Мельницу-тюльпан или сорви свежий Турбинный тюльпан…");
+            add("book.fablemech.motif.crown.title", "Мотив Короны");
+            add("book.fablemech.motif.crown.text", "Корона из серой пыли, в которой всё же теплится искра прежнего сада.");
+            add("book.fablemech.motif.crown.hint", "Победи Серого Короля в Забытой мастерской.");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Сказка о Первом Ростке");
             add("book.fablemech.tale.first_sprout.text", "О том, как росток и гудение сплелись впервые. Открывает рецепты Кристалла Сияния и Прививки Света.");
@@ -365,6 +420,15 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.module_haste.title", "Модуль Спешки");
             add("book.fablemech.codex.module_haste.text", "Техно-модуль для Живого инструмента: +50% к скорости добычи блоков. Крафт: Хрустальный тюльпан + 2 латунные шестерни. Вставляется в инструмент на верстаке; в инструменте помещаются и прививка, и модуль.");
             add("book.fablemech.codex.module_haste.hint", "Открывается «Сказкой о Ветре и Тюльпане».");
+            add("book.fablemech.codex.workshop.title", "Забытая мастерская");
+            add("book.fablemech.codex.workshop.text", "Арена в Поющем лесу: Сердце мастерской в центре и 4 сердечных цветка вокруг. В сундуке мастерской можно найти Книгу чудес, семена и луковицы. ПКМ по Сердцу мастерской с Кристаллом Сияния пробуждает Серого Короля и сбрасывает цветки; после победы Сердце снова спит, и бой можно повторить с новым Кристаллом.");
+            add("book.fablemech.codex.workshop.hint", "Найди Забытую мастерскую в Поющем лесу — её выдаёт серая каменная арена среди зелени.");
+            add("book.fablemech.codex.heart_flower.title", "Сердечные цветки");
+            add("book.fablemech.codex.heart_flower.text", "Зажигаются, когда накопят 20 Гула или 10 Сияния: подведи Медную жилу с Гулом или Светолиану/Светоцвет с Сиянием, либо напитай Посохом (ПКМ в режиме Посоха, до 10 Сияния за клик), либо просто очисти Очищающим порошком (ПКМ). ПКМ пустой рукой — запас. Когда горят все 4 — броня Серого Короля осыпается на 8 секунд.");
+            add("book.fablemech.codex.heart_flower.hint", "Найди или получи Сердечный цветок — и страница откроется.");
+            add("book.fablemech.codex.gray_king.title", "Серый Король");
+            add("book.fablemech.codex.gray_king.text", "Пока серая броня цела, Король получает лишь 15% урона. Зажги все сердечные цветки — броня осыплется на 8 секунд, и он начнёт получать полный урон. Затем броня возвращается, а Король глушит часть цветков (в ярости — два). На половине здоровья впадает в ярость: призывает 3 Увядших и глушит цветки чаще. Награда: Мотив Короны, Семя Короны и сундук с лутом.");
+            add("book.fablemech.codex.gray_king.hint", "Победи Серого Короля — и страница откроется.");
         } else {
             // UI
             add("book.fablemech.title", "Book of Wonders");
@@ -394,6 +458,8 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.step.weave_tale.hint", "Place a Story Spinner, put two motifs into it, feed it 200 Hum and 100 Radiance — and in ten seconds a tale will be born.");
             add("book.fablemech.step.living_tool.title", "The Living Tool");
             add("book.fablemech.step.living_tool.hint", "Craft a Living Tool from a Radiance Crystal, two Brass Gears, an Amethyst Lens and a Starwood Plank. Right-click in the air switches between Key (tunes and dismantles machines) and Staff (charges from Glowbloom or Glimmer Pod, strikes with a magic impulse).");
+            add("book.fablemech.step.gray_king.title", "The Gray King");
+            add("book.fablemech.step.gray_king.hint", "Find the Forgotten Workshop in the Singing Forest — a gray stone arena among the green. Insert a Radiance Crystal into the Workshop Core (right-click) to awaken the Gray King. While his gray armor is whole, steel barely scratches him: light all four Heart Flowers in the arena (right-click with Purifying Dust, with a charged Staff, or feed them Hum/Radiance) — and the armor will shatter. In phase two he summons Wilted. Defeat him to claim the Motif of the Crown.");
             // Motifs
             add("book.fablemech.motif.sprout.title", "Motif of the Sprout");
             add("book.fablemech.motif.sprout.text", "It rings with the first wonder: a flower opening to the light.");
@@ -407,6 +473,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.motif.wind.title", "Motif of the Wind");
             add("book.fablemech.motif.wind.hint", "Start a Tulip Mill or harvest a fresh Turbine Tulip…");
             add("book.fablemech.motif.wind.text", "The wind that spins petal-blades and knows no Gray.");
+            add("book.fablemech.motif.crown.title", "Motif of the Crown");
+            add("book.fablemech.motif.crown.text", "A crown of gray dust with a spark of the old garden still smouldering inside.");
+            add("book.fablemech.motif.crown.hint", "Defeat the Gray King in the Forgotten Workshop.");
             // Tales
             add("book.fablemech.tale.first_sprout.title", "Tale of the First Sprout");
             add("book.fablemech.tale.first_sprout.text", "Of how a sprout and a hum first wove together. Reveals the Radiance Crystal and Graft of Light recipes.");
@@ -451,6 +520,15 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.module_haste.title", "Module of Haste");
             add("book.fablemech.codex.module_haste.text", "A tech module for the Living Tool: +50% mining speed. Craft: Crystal Tulip + 2 Brass Gears. Install it into the tool at a crafting table; the tool can hold both a graft and a module.");
             add("book.fablemech.codex.module_haste.hint", "Revealed by the Tale of the Wind and the Tulip.");
+            add("book.fablemech.codex.workshop.title", "Forgotten Workshop");
+            add("book.fablemech.codex.workshop.text", "An arena in the Singing Forest: the Workshop Core in the centre and 4 Heart Flowers around it. The workshop chest holds the Book of Wonders, seeds and bulbs. Right-click the Workshop Core with a Radiance Crystal to awaken the Gray King and reset the flowers; after victory the Core sleeps again and the fight can be repeated with a new Crystal.");
+            add("book.fablemech.codex.workshop.hint", "Find the Forgotten Workshop in the Singing Forest — look for a gray stone arena among the green.");
+            add("book.fablemech.codex.heart_flower.title", "Heart Flowers");
+            add("book.fablemech.codex.heart_flower.text", "They light up once they hold 20 Hum or 10 Radiance: run a Copper Vein with Hum or a Lightvine/Glowbloom with Radiance to them, feed them with the Staff (right-click in Staff mode, up to 10 Radiance per click), or simply cleanse them with Purifying Dust (right-click). Right-click empty-handed — charge. When all 4 burn, the Gray King's armor shatters for 8 seconds.");
+            add("book.fablemech.codex.heart_flower.hint", "Find or obtain a Heart Flower and this page will open.");
+            add("book.fablemech.codex.gray_king.title", "Gray King");
+            add("book.fablemech.codex.gray_king.text", "While his gray armor is whole, the King takes only 15% damage. Light all Heart Flowers — the armor shatters for 8 seconds and he takes full damage. Then the armor closes again and the King silences some flowers (two when enraged). At half health he enters a rage: he summons 3 Wilted and silences flowers more often. Rewards: Motif of the Crown, Crown Seed and a loot chest.");
+            add("book.fablemech.codex.gray_king.hint", "Defeat the Gray King and this page will open.");
         }
     }
 }

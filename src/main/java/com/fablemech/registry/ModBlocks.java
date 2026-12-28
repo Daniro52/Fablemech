@@ -10,6 +10,7 @@ import com.fablemech.block.GardenAutomatonBlock;
 import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
+import com.fablemech.block.HeartFlowerBlock;
 import com.fablemech.block.LightvineBlock;
 import com.fablemech.block.ResonatorBlock;
 import com.fablemech.block.RootPipeBlock;
@@ -17,6 +18,7 @@ import com.fablemech.block.StorySpinnerBlock;
 import com.fablemech.block.TulipMillBlock;
 import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.block.WindmillBlock;
+import com.fablemech.block.WorkshopCoreBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
@@ -273,6 +275,32 @@ public final class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.WOOD)));
+
+    // ---------------------------------------------------------------------
+    // Forgotten Workshop arena & Gray King (M9)
+    // ---------------------------------------------------------------------
+
+    /** Workshop Core — insert a Radiance Crystal to awaken the Gray King. */
+    public static final DeferredHolder<Block, Block> WORKSHOP_CORE = BLOCKS.register("workshop_core",
+            () -> new WorkshopCoreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(4.0F, 8.0F)
+                    .sound(SoundType.AMETHYST)
+                    .lightLevel(state -> state.getValue(WorkshopCoreBlock.ACTIVE) ? 12 : 4)));
+
+    /** Heart Flower — arena flower that lights up when fed Hum/Radiance or cleansed with Purifying Dust. */
+    public static final DeferredHolder<Block, Block> HEART_FLOWER = BLOCKS.register("heart_flower",
+            () -> new HeartFlowerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .strength(0.8F)
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+                    .lightLevel(state -> state.getValue(HeartFlowerBlock.LIT) ? 13 : 2)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

@@ -78,6 +78,11 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.LIVING_TOOL.get());
                         output.accept(ModItems.GRAFT_LIGHT.get());
                         output.accept(ModItems.MODULE_HASTE.get());
+                        // Forgotten Workshop arena & Gray King (M9)
+                        output.accept(ModItems.WORKSHOP_CORE_ITEM.get());
+                        output.accept(ModItems.HEART_FLOWER_ITEM.get());
+                        output.accept(ModItems.MOTIF_CROWN.get());
+                        output.accept(ModItems.CROWN_SEED.get());
                     })
                     .build());
 
