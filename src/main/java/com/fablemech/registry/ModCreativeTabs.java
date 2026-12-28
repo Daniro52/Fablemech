@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.fablemech"))
                     .icon(() -> new ItemStack(ModItems.BRASS_GEAR.get()))
                     .displayItems((parameters, output) -> {
+                        // Metals & ores
                         output.accept(ModBlocks.BRASS_BLOCK.get().asItem());
                         output.accept(ModItems.BRASS_INGOT.get());
                         output.accept(ModItems.BRASS_GEAR.get());
@@ -29,6 +30,15 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ZINC_INGOT.get());
                         output.accept(ModBlocks.ZINC_BLOCK.get().asItem());
                         output.accept(ModBlocks.RAW_ZINC_BLOCK.get().asItem());
+                        // Starwood
+                        output.accept(ModBlocks.STARWOOD_LOG.get().asItem());
+                        output.accept(ModBlocks.STARWOOD_WOOD.get().asItem());
+                        output.accept(ModBlocks.STARWOOD_PLANKS.get().asItem());
+                        output.accept(ModBlocks.STARWOOD_LEAVES.get().asItem());
+                        output.accept(ModBlocks.STARWOOD_SAPLING.get().asItem());
+                        // Glowbloom
+                        output.accept(ModItems.GLOWBLOOM_SEEDS.get());
+                        output.accept(ModItems.GLOWBLOOM_PETALS.get());
                     })
                     .build());
 

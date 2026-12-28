@@ -25,3 +25,10 @@ Fablemech is a fairytale techno-magic mod: build humming garden-factories in the
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="terrablender"
+    type="required"
+    versionRange="[4.1.0.8,)"
+    ordering="NONE"
+    side="BOTH"

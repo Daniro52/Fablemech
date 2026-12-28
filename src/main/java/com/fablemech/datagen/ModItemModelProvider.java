@@ -1,13 +1,14 @@
 package com.fablemech.datagen;
 
 import com.fablemech.Fablemech;
+import com.fablemech.registry.ModBlocks;
 import com.fablemech.registry.ModItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
- * Item model generation for non-block items.
+ * Item model generation for non-block items and plants.
  */
 public final class ModItemModelProvider extends ItemModelProvider {
     public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
@@ -16,9 +17,18 @@ public final class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        // Metals & ores
         basicItem(ModItems.BRASS_INGOT.get());
         basicItem(ModItems.BRASS_GEAR.get());
         basicItem(ModItems.RAW_ZINC.get());
         basicItem(ModItems.ZINC_INGOT.get());
+
+        // Sapling: flat sprite from the block texture (like vanilla saplings)
+        withExistingParent("starwood_sapling", mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/starwood_sapling"));
+
+        // Glowbloom
+        basicItem(ModItems.GLOWBLOOM_SEEDS.get());
+        basicItem(ModItems.GLOWBLOOM_PETALS.get());
     }
 }

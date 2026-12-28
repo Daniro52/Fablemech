@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Block tag generation (mining tool requirements, etc.).
+ * Block tag generation (mining tool requirements, wood/flower tags, etc.).
  */
 public final class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
@@ -20,6 +20,7 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        // Metals & ores need a pickaxe (stone tier or better)
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.BRASS_BLOCK.get())
                 .add(ModBlocks.ZINC_ORE.get())
@@ -33,5 +34,32 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DEEPSLATE_ZINC_ORE.get())
                 .add(ModBlocks.ZINC_BLOCK.get())
                 .add(ModBlocks.RAW_ZINC_BLOCK.get());
+
+        // Starwood behaves like a normal overworld wood family
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.STARWOOD_LOG.get())
+                .add(ModBlocks.STARWOOD_WOOD.get())
+                .add(ModBlocks.STARWOOD_PLANKS.get());
+        tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.STARWOOD_LEAVES.get());
+
+        tag(BlockTags.LOGS_THAT_BURN)
+                .add(ModBlocks.STARWOOD_LOG.get())
+                .add(ModBlocks.STARWOOD_WOOD.get());
+        tag(BlockTags.LOGS)
+                .add(ModBlocks.STARWOOD_LOG.get())
+                .add(ModBlocks.STARWOOD_WOOD.get());
+        tag(BlockTags.PLANKS)
+                .add(ModBlocks.STARWOOD_PLANKS.get());
+        tag(BlockTags.LEAVES)
+                .add(ModBlocks.STARWOOD_LEAVES.get());
+        tag(BlockTags.SAPLINGS)
+                .add(ModBlocks.STARWOOD_SAPLING.get());
+
+        // Glowbloom is a flower (bees like it, flower pots / mods can detect it)
+        tag(BlockTags.SMALL_FLOWERS)
+                .add(ModBlocks.GLOWBLOOM.get());
+        tag(BlockTags.FLOWERS)
+                .add(ModBlocks.GLOWBLOOM.get());
     }
 }

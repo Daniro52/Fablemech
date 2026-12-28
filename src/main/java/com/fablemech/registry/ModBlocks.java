@@ -1,13 +1,19 @@
 package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
+import com.fablemech.block.GlowbloomBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -17,6 +23,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(Registries.BLOCK, Fablemech.MOD_ID);
+
+    // ---------------------------------------------------------------------
+    // Metals & ores
+    // ---------------------------------------------------------------------
 
     /** Brass block — storage block for brass ingots. */
     public static final DeferredHolder<Block, Block> BRASS_BLOCK = BLOCKS.register("brass_block",
@@ -57,6 +67,76 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(5.0F, 6.0F)
                     .sound(SoundType.METAL)));
+
+    // ---------------------------------------------------------------------
+    // Starwood — the giant silver tree of the Singing Forest
+    // ---------------------------------------------------------------------
+
+    /** Starwood log — silver bark with softly glowing teal sap cracks. */
+    public static final DeferredHolder<Block, Block> STARWOOD_LOG = BLOCKS.register("starwood_log",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
+    /** Starwood wood — six-sided bark block, crafted from four logs. */
+    public static final DeferredHolder<Block, Block> STARWOOD_WOOD = BLOCKS.register("starwood_wood",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
+    /** Starwood planks — building material and crafting base. */
+    public static final DeferredHolder<Block, Block> STARWOOD_PLANKS = BLOCKS.register("starwood_planks",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 3.0F)
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()));
+
+    /** Starwood leaves — deep teal canopy dotted with glowing motes. Drops Starwood saplings. */
+    public static final DeferredHolder<Block, Block> STARWOOD_LEAVES = BLOCKS.register("starwood_leaves",
+            () -> new LeavesBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2F)
+                    .randomTicks()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, entityType) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isRedstoneConductor((state, level, pos) -> false)));
+
+    /** Starwood sapling — grows into a normal Starwood tree (or a giant one when planted 2x2). */
+    public static final DeferredHolder<Block, Block> STARWOOD_SAPLING = BLOCKS.register("starwood_sapling",
+            () -> new SaplingBlock(ModTreeGrowers.STARWOOD, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    // ---------------------------------------------------------------------
+    // Glowbloom — the first magical flower
+    // ---------------------------------------------------------------------
+
+    /** Glowbloom — crop-like flower with four growth stages. */
+    public static final DeferredHolder<Block, Block> GLOWBLOOM = BLOCKS.register("glowbloom",
+            () -> new GlowbloomBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
 
     private ModBlocks() {
     }

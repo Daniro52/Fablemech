@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "fablemech:block/glowbloom_stage0"
+    },
+    "age=1": {
+      "model": "fablemech:block/glowbloom_stage1"
+    },
+    "age=2": {
+      "model": "fablemech:block/glowbloom_stage2"
+    },
+    "age=3": {
+      "model": "fablemech:block/glowbloom_stage3"
+    }
+  }
+}

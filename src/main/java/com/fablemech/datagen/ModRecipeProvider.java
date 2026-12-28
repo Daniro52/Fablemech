@@ -31,6 +31,10 @@ public final class ModRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes(RecipeOutput output) {
+        // -----------------------------------------------------------------
+        // Brass & zinc
+        // -----------------------------------------------------------------
+
         // Brass: 2 copper ingots + 1 zinc ingot -> 3 brass ingots (real brass is about 2:1 copper/zinc)
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BRASS_INGOT.get(), 3)
                 .requires(Items.COPPER_INGOT, 2)
@@ -100,5 +104,29 @@ public final class ModRecipeProvider extends RecipeProvider {
                         ModItems.ZINC_INGOT.get(), 0.7F, 100)
                 .unlockedBy("has_raw_zinc", has(ModItems.RAW_ZINC.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "zinc_ingot_from_blasting_raw_zinc"));
+
+        // -----------------------------------------------------------------
+        // Starwood wood family
+        // -----------------------------------------------------------------
+
+        // Starwood planks from a starwood log
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_PLANKS.get(), 4)
+                .requires(ModBlocks.STARWOOD_LOG.get())
+                .unlockedBy("has_starwood_log", has(ModBlocks.STARWOOD_LOG.get()))
+                .save(output);
+
+        // Starwood wood: 2x2 logs -> 3 wood
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_WOOD.get(), 3)
+                .pattern("LL")
+                .pattern("LL")
+                .define('L', ModBlocks.STARWOOD_LOG.get())
+                .unlockedBy("has_starwood_log", has(ModBlocks.STARWOOD_LOG.get()))
+                .save(output);
+
+        // Starwood planks from starwood wood
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.STARWOOD_PLANKS.get(), 4)
+                .requires(ModBlocks.STARWOOD_WOOD.get())
+                .unlockedBy("has_starwood_wood", has(ModBlocks.STARWOOD_WOOD.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "starwood_planks_from_starwood_wood"));
     }
 }

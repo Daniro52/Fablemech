@@ -20,6 +20,7 @@ public final class ModLangProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         if (russian) {
+            // Metals & ores
             addBlock(ModBlocks.BRASS_BLOCK, "Латунный блок");
             addItem(ModItems.BRASS_INGOT, "Латунный слиток");
             addItem(ModItems.BRASS_GEAR, "Латунная шестерня");
@@ -29,10 +30,24 @@ public final class ModLangProvider extends LanguageProvider {
             addItem(ModItems.ZINC_INGOT, "Цинковый слиток");
             addBlock(ModBlocks.ZINC_BLOCK, "Цинковый блок");
             addBlock(ModBlocks.RAW_ZINC_BLOCK, "Блок сырого цинка");
+            // Starwood
+            addBlock(ModBlocks.STARWOOD_LOG, "Звёздное бревно");
+            addBlock(ModBlocks.STARWOOD_WOOD, "Звёздная древесина");
+            addBlock(ModBlocks.STARWOOD_PLANKS, "Звёздные доски");
+            addBlock(ModBlocks.STARWOOD_LEAVES, "Звёздная листва");
+            addBlock(ModBlocks.STARWOOD_SAPLING, "Саженец звёздного древа");
+            // Glowbloom
+            addBlock(ModBlocks.GLOWBLOOM, "Светоцвет");
+            addItem(ModItems.GLOWBLOOM_SEEDS, "Семена Светоцвета");
+            addItem(ModItems.GLOWBLOOM_PETALS, "Лепестки Светоцвета");
+            // World
+            add("biome.fablemech.singing_forest", "Поющий лес");
+            // UI / config
             add("itemGroup.fablemech", "Фейблмек");
             add("fablemech.configuration.bloomBaselineNormal", "Базовое Цветение (обычные чанки)");
             add("fablemech.configuration.bloomBaselineSingingForest", "Базовое Цветение (Поющий лес)");
         } else {
+            // Metals & ores
             addBlock(ModBlocks.BRASS_BLOCK, "Brass Block");
             addItem(ModItems.BRASS_INGOT, "Brass Ingot");
             addItem(ModItems.BRASS_GEAR, "Brass Gear");
@@ -42,6 +57,19 @@ public final class ModLangProvider extends LanguageProvider {
             addItem(ModItems.ZINC_INGOT, "Zinc Ingot");
             addBlock(ModBlocks.ZINC_BLOCK, "Block of Zinc");
             addBlock(ModBlocks.RAW_ZINC_BLOCK, "Block of Raw Zinc");
+            // Starwood
+            addBlock(ModBlocks.STARWOOD_LOG, "Starwood Log");
+            addBlock(ModBlocks.STARWOOD_WOOD, "Starwood Wood");
+            addBlock(ModBlocks.STARWOOD_PLANKS, "Starwood Planks");
+            addBlock(ModBlocks.STARWOOD_LEAVES, "Starwood Leaves");
+            addBlock(ModBlocks.STARWOOD_SAPLING, "Starwood Sapling");
+            // Glowbloom
+            addBlock(ModBlocks.GLOWBLOOM, "Glowbloom");
+            addItem(ModItems.GLOWBLOOM_SEEDS, "Glowbloom Seeds");
+            addItem(ModItems.GLOWBLOOM_PETALS, "Glowbloom Petals");
+            // World
+            add("biome.fablemech.singing_forest", "Singing Forest");
+            // UI / config
             add("itemGroup.fablemech", "Fablemech");
             add("fablemech.configuration.bloomBaselineNormal", "Baseline Bloom (normal chunks)");
             add("fablemech.configuration.bloomBaselineSingingForest", "Baseline Bloom (Singing Forest)");

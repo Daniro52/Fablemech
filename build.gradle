@@ -26,6 +26,10 @@ sourceSets.main.resources {
 
 repositories {
     // Additional repositories go here if ever needed.
+    maven {
+        name = 'Forge'
+        url = 'https://maven.minecraftforge.net'
+    }
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods target Java 21.
@@ -84,7 +88,9 @@ configurations {
 }
 
 dependencies {
-    // No third-party mod dependencies in M0.
+    // TerraBlender — region-based biome placement for the Singing Forest in the overworld.
+    // It is a full mod jar, so ModDevGradle loads it automatically in client/server/data runs.
+    implementation 'com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8'
 }
 
 // Expands ${...} placeholders in src/main/templates/META-INF/neoforge.mods.toml.

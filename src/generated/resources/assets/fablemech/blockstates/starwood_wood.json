@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "fablemech:block/starwood_wood_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "fablemech:block/starwood_wood"
+    },
+    "axis=z": {
+      "model": "fablemech:block/starwood_wood_horizontal",
+      "x": 90
+    }
+  }
+}

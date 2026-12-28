@@ -5,21 +5,21 @@
     "size": 9,
     "targets": [
       {
+        "state": {
+          "Name": "fablemech:zinc_ore"
+        },
         "target": {
           "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:stone_ore_replaceables"
-        },
-        "state": {
-          "Name": "fablemech:zinc_ore"
         }
       },
       {
+        "state": {
+          "Name": "fablemech:deepslate_zinc_ore"
+        },
         "target": {
           "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:deepslate_ore_replaceables"
-        },
-        "state": {
-          "Name": "fablemech:deepslate_zinc_ore"
         }
       }
     ]

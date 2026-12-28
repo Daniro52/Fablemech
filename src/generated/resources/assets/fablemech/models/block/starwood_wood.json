@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "fablemech:block/starwood_log",
+    "side": "fablemech:block/starwood_log"
+  }
+}

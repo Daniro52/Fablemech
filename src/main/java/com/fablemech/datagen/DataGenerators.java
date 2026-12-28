@@ -1,14 +1,21 @@
 package com.fablemech.datagen;
 
 import com.fablemech.Fablemech;
+import com.fablemech.worldgen.ModBiomes;
+import com.fablemech.worldgen.ModConfiguredFeatures;
+import com.fablemech.worldgen.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -38,5 +45,13 @@ public final class DataGenerators {
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModLootTableProvider(output, lookup));
         generator.addProvider(event.includeServer(), new ModBlockTagsProvider(output, lookup, existing));
+
+        // Worldgen: configured features, placed features, biomes
+        RegistrySetBuilder datapackEntries = new RegistrySetBuilder()
+                .add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap)
+                .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
+                .add(Registries.BIOME, ModBiomes::bootstrap);
+        generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(
+                output, lookup, datapackEntries, Set.of(Fablemech.MOD_ID)));
     }
 }

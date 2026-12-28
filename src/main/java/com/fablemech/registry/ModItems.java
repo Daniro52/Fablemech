@@ -4,6 +4,7 @@ import com.fablemech.Fablemech;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -14,7 +15,11 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(Registries.ITEM, Fablemech.MOD_ID);
 
-    /** Brass ingot — real-world alloy: copper + zinc (2:1), smelted in a crafting table as 3 ingots. */
+    // ---------------------------------------------------------------------
+    // Metals & ores
+    // ---------------------------------------------------------------------
+
+    /** Brass ingot — real-world alloy: copper + zinc (2:1), crafted as 3 ingots. */
     public static final DeferredHolder<Item, Item> BRASS_INGOT = ITEMS.register("brass_ingot",
             () -> new Item(new Item.Properties()));
 
@@ -30,7 +35,30 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> ZINC_INGOT = ITEMS.register("zinc_ingot",
             () -> new Item(new Item.Properties()));
 
+    // ---------------------------------------------------------------------
+    // Starwood
+    // ---------------------------------------------------------------------
+
+    /** Starwood sapling item — places the sapling block. */
+    public static final DeferredHolder<Item, Item> STARWOOD_SAPLING_ITEM = ITEMS.register("starwood_sapling",
+            () -> new BlockItem(ModBlocks.STARWOOD_SAPLING.get(), new Item.Properties()));
+
+    // ---------------------------------------------------------------------
+    // Glowbloom
+    // ---------------------------------------------------------------------
+
+    /** Glowbloom seeds — place the flower on dirt/grass/farmland. */
+    public static final DeferredHolder<Item, Item> GLOWBLOOM_SEEDS = ITEMS.register("glowbloom_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.GLOWBLOOM.get(), new Item.Properties()));
+
+    /** Glowbloom petals — harvested from a mature flower; used in future magical recipes. */
+    public static final DeferredHolder<Item, Item> GLOWBLOOM_PETALS = ITEMS.register("glowbloom_petals",
+            () -> new Item(new Item.Properties()));
+
+    // ---------------------------------------------------------------------
     // Block items
+    // ---------------------------------------------------------------------
+
     public static final DeferredHolder<Item, Item> BRASS_BLOCK_ITEM = ITEMS.register("brass_block",
             () -> new BlockItem(ModBlocks.BRASS_BLOCK.get(), new Item.Properties()));
 
@@ -45,6 +73,18 @@ public final class ModItems {
 
     public static final DeferredHolder<Item, Item> RAW_ZINC_BLOCK_ITEM = ITEMS.register("raw_zinc_block",
             () -> new BlockItem(ModBlocks.RAW_ZINC_BLOCK.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_LOG_ITEM = ITEMS.register("starwood_log",
+            () -> new BlockItem(ModBlocks.STARWOOD_LOG.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_WOOD_ITEM = ITEMS.register("starwood_wood",
+            () -> new BlockItem(ModBlocks.STARWOOD_WOOD.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_PLANKS_ITEM = ITEMS.register("starwood_planks",
+            () -> new BlockItem(ModBlocks.STARWOOD_PLANKS.get(), new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> STARWOOD_LEAVES_ITEM = ITEMS.register("starwood_leaves",
+            () -> new BlockItem(ModBlocks.STARWOOD_LEAVES.get(), new Item.Properties()));
 
     private ModItems() {
     }

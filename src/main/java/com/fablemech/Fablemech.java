@@ -4,17 +4,20 @@ import com.fablemech.config.FablemechConfig;
 import com.fablemech.registry.ModBlocks;
 import com.fablemech.registry.ModCreativeTabs;
 import com.fablemech.registry.ModItems;
+import com.fablemech.worldgen.SingingForestRegion;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
+import terrablender.api.Regions;
 
 /**
  * Fablemech — a fairytale techno-magic mod.
  * <p>
- * M0 skeleton: mod entry point, registries, config and data generation.
+ * M1: Singing Forest biome, Starwood trees and Glowbloom flowers.
  */
 @Mod(Fablemech.MOD_ID)
 public final class Fablemech {
@@ -28,6 +31,13 @@ public final class Fablemech {
 
         modContainer.registerConfig(ModConfig.Type.COMMON, FablemechConfig.SPEC, "fablemech-common.toml");
 
+        modEventBus.addListener(this::commonSetup);
+
         LOGGER.info("Fablemech: winding up the gears and waking the petals...");
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        // Register the TerraBlender region after all mod constructors have run (TerraBlender config lives there).
+        event.enqueueWork(() -> Regions.register(new SingingForestRegion()));
     }
 }
