@@ -58,7 +58,7 @@ Copy-Item docs\art_review\rollback\batch1\block\*.png src\main\resources\assets\
 
 - `block/amethyst_shingles.png` — фиолетово-пурпурная черепица (используется блоками `amethyst_shingles`, ступенями и плитой);
 - `block/tower_bricks.png` — сине-серые башенные кирпичи (`tower_bricks`, ступени, плита);
-- `block/moon_lily.png` — иконка предмета «Лунная кувшинка» (2D-вид сверху); для объёмной 3D-модели цветка добавлены `block/moon_lily_petal.png`, `block/moon_lily_center.png` и `block/moon_lily_pad.png` (модель — `assets/fablemech/models/block/moon_lily.json`, 23 элемента: подушка, два яруса лепестков и золотая серединка);
+- `block/moon_lily.png` — иконка предмета «Лунная кувшинка» (2D-вид сверху); для объёмной 3D-модели цветка добавлены резные текстуры с прозрачностью `block/moon_lily_petal.png` (розовые плоские лепестки), `block/moon_lily_petal_inner.png` (лиловые внутренние лепестки), `block/moon_lily_center.png` (золотые тычинки) и `block/moon_lily_pad.png` (зелёная подушка). Модель — `assets/fablemech/models/block/moon_lily.json`, 40 элементов: подушка-крестовина, два яруса тонких плоских лепестков-пластин (8 + 8) и 8 приподнятых внутренних лепестков вокруг золотых тычинок;
 - ступени и плита из звёздных досок используют обновлённую `block/starwood_planks.png`.
 
 Превью новых блоков и изометрические рендеры структур «Башня Звёздного шпиля» и «Хижина травницы» — [`m11_buildings_preview.png`](m11_buildings_preview.png).
