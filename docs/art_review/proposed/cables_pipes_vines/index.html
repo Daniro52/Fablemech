@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablemech — примеры до внедрения: Медная жила, Ростовая труба, Светолиана</title>
+<style>
+  :root {
+    --bg: #12181b; --panel: #1b2428; --panel2: #202b30; --line: #2f3f45;
+    --text: #e6efea; --muted: #9fb3b5; --gold: #ffe38a; --teal: #7ff2d0; --brass: #c38f2f;
+    --copper: #e09a5a; --rose: #f2a0c8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 70px;
+    background: radial-gradient(1200px 600px at 20% -10%, #1c3336 0%, var(--bg) 55%);
+    color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  header { padding: 26px 28px 8px; max-width: 1280px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 25px; color: var(--gold); font-weight: 700; letter-spacing: .2px; }
+  h2 { margin: 34px 0 8px; font-size: 21px; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { margin: 18px 0 6px; font-size: 16px; color: var(--gold); font-weight: 600; }
+  p { margin: 7px 0; }
+  .sub { color: var(--muted); max-width: 980px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+  .notice { margin: 14px 0 10px; padding: 12px 14px; border-left: 3px solid var(--brass); background: rgba(195,143,47,.10); border-radius: 6px; max-width: 1020px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; margin: 12px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .card img { width: 100%; display: block; border-radius: 7px; border: 1px solid #26343a; }
+  .card .cap { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+  .wide img { width: 100%; }
+  .cols { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  ul { margin: 6px 0 6px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--panel2); color: #cfe0df; }
+  .tag.teal { border-color: #3e8c7c; color: var(--teal); }
+  .tag.gold { border-color: #8d773c; color: var(--gold); }
+  .tag.rose { border-color: #9a5a78; color: var(--rose); }
+  .muted { color: var(--muted); }
+  code { background: #141d20; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font: 12.5px Consolas, monospace; color: #cfe9de; }
+  .pipe-demo { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .pipe-row { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .inv { width: 118px; height: 112px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         border: 2px solid #5a4630; background: linear-gradient(180deg, #4a3623, #2c2218); box-shadow: inset 0 0 0 2px #1e1711; }
+  .inv.machine { border-color: #5c6c70; background: linear-gradient(180deg, #3d4d52, #232f33); }
+  .inv .ico { font-size: 30px; line-height: 1; }
+  .inv .name { font-size: 12.5px; color: #f1e7d2; margin-top: 5px; }
+  .pipe { display: flex; align-items: center; }
+  .pipe-seg { width: 34px; height: 12px; background: repeating-linear-gradient(90deg, #c98a45 0 6px, #a36a31 6px 9px, #7c4c20 9px 12px);
+              border-top: 2px solid #f0b673; border-bottom: 2px solid #6f431d; }
+  .pipe-node { width: 30px; height: 30px; border-radius: 6px; border: 2px solid #8f6b25;
+               background: radial-gradient(circle at 40% 35%, #ffe7a3, #d7a336 55%, #8c621f); box-shadow: 0 0 0 2px #2a2214; }
+  .end { cursor: pointer; user-select: none; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 9px; transition: background .15s; }
+  .end:hover { background: rgba(127,242,208,.07); }
+  .end .mode { min-width: 118px; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; padding: 5px 8px; border-radius: 999px; border: 1px solid; }
+  .end .mode.extract { color: #bff8e8; border-color: #48a18e; background: rgba(72,161,142,.18); }
+  .end .mode.insert { color: #ffe9a8; border-color: #b1903c; background: rgba(177,144,60,.18); }
+  .end .hint { font-size: 11px; color: var(--muted); }
+  .flowline { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .arrow { color: var(--teal); font-weight: 700; letter-spacing: 2px; }
+  .filter-box { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  .filter-item { display: flex; gap: 4px; padding: 5px; border-radius: 7px; border: 2px solid #705a2a; background: #3a2f1e; }
+  .slot { width: 30px; height: 30px; border-radius: 4px; background: #161d20; border: 1px solid #3a4a50; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .proto-tag { display: inline-block; background: #263a3f; border: 1px solid #3e6a6f; color: #b8f0e6; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+  .ok { color: var(--teal); font-weight: 700; }
+  .ask { margin: 14px 0; padding: 12px 14px; border-left: 3px solid var(--teal); background: rgba(127,242,208,.07); border-radius: 6px; max-width: 1020px; }
+  .palette { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+  .swatch { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+  .swatch i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,.15); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fablemech · Примеры до внедрения: Медная жила, Ростовая труба, Светолиана</h1>
+  <p class="sub">Это <b>черновик-пример</b> — в игру пока ничего не внесено. Здесь показано, как будут выглядеть новые модели-«кабели» (по принципу IC2), провисающие магические лианы (по принципу проводов Immersive Engineering) и как предлагается переделать механику Ростовой трубы.</p>
+  <div class="notice">
+    Посмотри примеры и скажи, что оставляем / что поправить. После твоего «ок» внесу в игру: новые модели с авто-подключением к соседям, лианы-провода и новую механику трубы.
+  </div>
+</header>
+<main>
+
+  <h2>1. Медная жила — принцип IC2-кабеля <span class="proto-tag">модель + текстура</span></h2>
+  <div class="cols">
+    <div class="card wide">
+      <img src="before_after.png" alt="Было / стало: Медная жила и Ростовая труба">
+      <div class="cap">Слева — текущий «крест» из 6 плеч (8×8 центр + 4×4 плечи). Справа — новая слим-модель: центральная муфта <b>5×5×5 px</b> и плечи <b>3×3 px</b>, которые появляются <b>только к подключённым соседям</b>.</div>
+    </div>
+    <div>
+      <h3>Как это работает</h3>
+      <ul>
+        <li>У блока 6 булевых состояний: <code>north/east/south/west/up/down</code>. Плечо рисуется только с той стороны, где стоит соседняя Медная жила или блок с поддержкой Гула (Маховик, Резонатор, машины и т.п.).</li>
+        <li><b>Одиночная жила</b> — просто аккуратная муфта в центре блока, без «паучьих лап». Две жилы подряд — ровная линия, поворот — Г-образно, и т.д.</li>
+        <li>Модель — <code>multipart</code>-blockstate (6 условий <code>when</code>), хитбокс тоже собирается только из активных плеч. Логика передачи Гула не меняется.</li>
+        <li>Новые текстуры: витая медная коса с бирюзовыми подпалинами патины + латунная муфта с заклёпками.</li>
+      </ul>
+      <div class="palette">
+        <span class="swatch"><i style="background:#d27f3f"></i>медь</span>
+        <span class="swatch"><i style="background:#f0a65d"></i>блик</span>
+        <span class="swatch"><i style="background:#4f9f8a"></i>патина</span>
+        <span class="swatch"><i style="background:#e2b23f"></i>латунь</span>
+        <span class="swatch"><i style="background:#5b2c12"></i>тёмная обводка</span>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card wide">
+      <img src="copper_shapes.png" alt="Формы соединений Медной жилы">
+      <div class="cap">Все основные формы: одиночная, прямая, угол, Т-разветвление, крест, вертикаль + отвод.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <img src="copper_scene.png" alt="Сцена: Маховик — жилы — Резонатор">
+    <div class="cap">Пример в сцене: Маховик → 3 Медные жилы → Резонатор. Плечи сами подключаются к корпусам машин.</div>
+  </div>
+
+  <h2>2. Ростовая труба — модель по тому же принципу <span class="proto-tag">модель + текстура</span></h2>
+  <p class="sub">Тот же слим-принцип, но в живом сказочном стиле: древесный узел 5×5×5 px со светящимся сапфировым соком и корневые плечи 3×3 px. Плечи появляются только к соседним трубам и к любым блокам-инвентарям/машинам (сундук, печь, бочка, воронка, машины Fablemech).</p>
+  <div class="grid">
+    <div class="card wide">
+      <img src="root_shapes.png" alt="Формы соединений Ростовой трубы">
+      <div class="cap">Одиночная, прямая, угол, Т, крест, вертикаль + отвод.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <img src="root_scene.png" alt="Сцена: Сундук — трубы — приёмник">
+    <div class="cap">Пример в сцене: сундук → 3 Ростовые трубы → приёмник.</div>
+  </div>
+
+  <h2>3. Светолиана как провода Immersive Engineering <span class="proto-tag">возможно? да</span></h2>
+  <div class="cols">
+    <div>
+      <p><b>Да, так можно сделать.</b> В Minecraft 1.21.1 (NeoForge) провисающую лиану между двумя блоками рисует <code>BlockEntityRenderer</code> у блока-крепления: он строит по кривой (парабола/Безье) ленту-трубку с полной яркостью (emissive), без создания сущностей на каждый провод. IE-провода работают по той же идее.</p>
+      <h3>Как предлагаю устроить</h3>
+      <ul>
+        <li><b>Крепление Светолианы</b> — небольшой сказочный узел из звёздного дерева и латуни со светящимся бутоном. Ставится на верх/торец любого твёрдого блока или столба.</li>
+        <li><b>Лиана-связь:</b> между двумя креплениями (например, Живым инструментом в режиме Ключа: ПКМ по первому креплению → ПКМ по второму). У каждого крепления до 4 связей, максимальная длина — например, 16 блоков.</li>
+        <li><b>Провисание:</b> чем длиннее пролёт, тем глубже провисает лиана; можно вешать несколько лиан между одной парой креплений (пучок) и соединять крепления в сеть.</li>
+        <li><b>Вид:</b> несколько полупрозрачных изумрудно-бирюзовых лиан с мягким свечением, светящимися бутонами и маленькими листочками.</li>
+        <li><b>Энергия:</b> Сияние течёт по связям, как раньше по трубам: крепления обмениваются Сиянием по лианам (буфер и скорость — из конфига), генераторы (Светоцвет и др.) так же вливают Сияние в крепление. Удалил крепление — его лианы исчезают.</li>
+      </ul>
+      <div class="ask"><b>Вопросы по лианам:</b> (1) крепить связи Живым инструментом (Ключом) или отдельным предметом-катушкой? (2) Сколько лиан на одно крепление — 2, 4 или больше? (3) Максимальная длина пролёта? (4) Нужны ли «пучки» из 2–3 лиан между одной парой или достаточно одной лианы на связь (а несколько лиан — это несколько связей)?</div>
+    </div>
+    <div>
+      <div class="card">
+        <img src="lightvine_wires_scene.png" alt="Сеть из трёх креплений и пяти провисающих лиан">
+        <div class="cap">Сеть из 3 креплений: 2 + 2 лианы между соседними и 1 длинная через весь пролёт (всего 5 провисающих лиан).</div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <img src="lightvine_wires_closeup.png" alt="Крупный план: крепление и 3 провисающие лианы">
+        <div class="cap">Крупный план: крепление-бутон и пучок из 3 лиан с разным провисанием, светящимися бутонами и листочками.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Новая механика Ростовой трубы — пример <span class="proto-tag">интерактивный макет</span></h2>
+  <p class="sub">Внедрять в игру пока не стал — вот как это предлагаю устроить. Нажми на плашку режима у конца трубы, чтобы посмотреть переключение.</p>
+  <div class="pipe-demo">
+    <div class="pipe-row">
+      <div class="inv"><div class="ico">🧰</div><div class="name">Сундук</div></div>
+      <div class="end" data-side="left" onclick="toggleEnd(this)">
+        <span class="mode extract">ВЫТЯГИВАНИЕ</span>
+        <span class="hint">конец трубы · клик</span>
+      </div>
+      <div class="pipe"><div class="pipe-seg"></div><div class="pipe-node"></div><div class="pipe-seg"></div><div class="pipe-node"></div><div class="pipe-seg"></div></div>
+      <div class="end" data-side="right" onclick="toggleEnd(this)">
+        <span class="mode insert">ОТДАЧА</span>
+        <span class="hint">конец трубы · клик</span>
+      </div>
+      <div class="inv machine"><div class="ico">🔥</div><div class="name">Печь / машина</div></div>
+    </div>
+    <div class="flowline"><span>Поток предметов:</span> <span id="flowText" class="arrow">Сундук → труба → Печь</span> <span class="muted">· 1 предмет/тик, буфер 8</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Как работает без фильтров</h3>
+      <ul>
+        <li>Без фильтра труба работает со <b>всеми блоками и всеми предметами</b>: тянет из инвентарей на концах в режиме <b>«ВЫТЯГИВАНИЕ»</b> и вставляет в инвентари на концах в режиме <b>«ОТДАЧА»</b>. Промежуточные трубы просто передают предметы дальше по сети (как сейчас), не возвращая предмет назад.</li>
+        <li><b>Режим конца трубы</b> переключается нашим <b>Живым инструментом (режим Ключа)</b>: ПКМ по конкретному концу трубы (грани, где труба стыкуется с инвентарём/блоком) — <span class="tag teal">ВЫТЯГИВАНИЕ</span> ⇄ <span class="tag gold">ОТДАЧА</span>. В чате — подсказка, на конце трубы — цветной индикатор (бирюзовый = вытягивание, золотой = отдача).</li>
+        <li>По умолчанию новый конец трубы, скорее всего, должен быть <b>«ОТДАЧА»</b> (труба сама ничего не высасывает, пока Ключом не пометишь источник как «ВЫТЯГИВАНИЕ»). Так труба не будет неожиданно тащить предметы из печи/сундука назначения.</li>
+        <li>Ключом можно кликать по любому концу: если конец упирается в трубу/блок без инвентаря — показываем подсказку «здесь нет инвентаря».</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Фильтр — отдельно и на несколько предметов</h3>
+      <div class="filter-box">
+        <div class="filter-item" title="Гномий фильтр (пример)">
+          <div class="slot">⛓</div><div class="slot">🥇</div><div class="slot">💎</div><div class="slot">🌾</div><div class="slot">🪨</div><div class="slot"></div>
+        </div>
+        <div class="muted" style="max-width:300px">Пример: отдельный предмет <b>«Гномий фильтр»</b> с 6–9 слотами-призраками. Настраивается отдельно (предметы не тратятся), в один фильтр можно положить сразу несколько видов предметов.</div>
+      </div>
+      <ul>
+        <li>Один настроенный фильтр можно применить <b>на несколько концов/труб</b> (ПКМ фильтром по концу трубы) — везде будет один и тот же список предметов; снять фильтр — Shift+ПКМ Ключом или пустой рукой.</li>
+        <li>Без фильтра — труба тащит/принимает всё. С фильтром на конце-«ВЫТЯГИВАНИИ» — вытягивает только выбранные предметы; на конце-«ОТДАЧЕ» — принимает только их (остальное идёт дальше по сети к другим концам).</li>
+        <li>Старый способ «ПКМ предметом по трубе = фильтр» убираем — предметы больше не будут случайно ставиться фильтром.</li>
+      </ul>
+      <div class="ask"><b>Уточни по фильтру:</b> тебе нормально, что фильтр — это отдельный предмет с несколькими слотами (например, 6 или 9), который настраиваешь и применяешь на несколько труб? Или ты имел в виду отдельный фильтр <i>для каждого конца трубы</i>, чтобы у разных концов были свои списки предметов? Могу сделать и комбинированно: отдельный предмет-фильтр + возможность ставить разные фильтры на разные концы.</div>
+    </div>
+  </div>
+
+  <h2>5. Что нужно решить перед внедрением</h2>
+  <ul>
+    <li><b>Медная жила:</b> ок ли слим-модель (муфта 5×5, плечи 3×3) и новая текстура «витая медь + патина + латунная муфта»? Подключать плечи к машинам/любым блокам с Гулом — как на примере?</li>
+    <li><b>Ростовая труба:</b> ок ли такая же слим-модель в древесно-корневом стиле со светящимся соком? Плечи — к соседним трубам и любым инвентарям/машинам?</li>
+    <li><b>Светолиана-лианы:</b> делаем по принципу IE (крепление + провисающие лианы через BlockEntityRenderer)? Ответь на 4 вопроса из раздела 3.</li>
+    <li><b>Механика трубы:</b> без фильтра на все блоки; режимы концов «ВЫТЯГИВАНИЕ»/«ОТДАЧА» через Живой инструмент (Ключ); фильтр отдельным предметом с несколькими слотами на несколько труб (или уточни свой вариант).</li>
+  </ul>
+</main>
+<script>
+function toggleEnd(el) {
+  const m = el.querySelector('.mode');
+  const left = el.dataset.side === 'left';
+  const isExtract = m.classList.contains('extract');
+  m.classList.toggle('extract', !isExtract);
+  m.classList.toggle('insert', isExtract);
+  m.textContent = isExtract ? 'ОТДАЧА' : 'ВЫТЯГИВАНИЕ';
+  updateFlow();
+}
+function currentMode(side) {
+  const el = document.querySelector('.end[data-side="' + side + '"] .mode');
+  return el.classList.contains('extract') ? 'extract' : 'insert';
+}
+function updateFlow() {
+  const l = currentMode('left'), r = currentMode('right');
+  const t = document.getElementById('flowText');
+  if (l === 'extract' && r === 'insert') t.textContent = 'Сундук → труба → Печь';
+  else if (l === 'insert' && r === 'extract') t.textContent = 'Печь → труба → Сундук';
+  else if (l === 'extract' && r === 'extract') t.textContent = 'Оба конца вытягивают — предметам некуда идти (будут копиться в буфере)';
+  else t.textContent = 'Оба конца отдают — труба ничего не вытягивает (пассивный приём)';
+}
+updateFlow();
+</script>
+</body>
+</html>
