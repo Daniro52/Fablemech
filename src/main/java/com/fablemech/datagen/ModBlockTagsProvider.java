@@ -82,7 +82,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FIREFLY_LANTERN.get())
                 .add(ModBlocks.TULIP_MILL.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(ModBlocks.GLIMMER_POD.get());
+                .add(ModBlocks.GLIMMER_POD.get())
+                .add(ModBlocks.ROOT_PIPE.get());
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(ModBlocks.LIGHTVINE.get());
     }

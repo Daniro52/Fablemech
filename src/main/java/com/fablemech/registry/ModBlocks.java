@@ -11,6 +11,7 @@ import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
 import com.fablemech.block.LightvineBlock;
 import com.fablemech.block.ResonatorBlock;
+import com.fablemech.block.RootPipeBlock;
 import com.fablemech.block.TulipMillBlock;
 import com.fablemech.block.TurbineTulipBlock;
 import com.fablemech.block.WindmillBlock;
@@ -233,6 +234,21 @@ public final class ModBlocks {
                     .mapColor(MapColor.METAL)
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.WOOD)));
+
+    // ---------------------------------------------------------------------
+    // Logistics (M5)
+    // ---------------------------------------------------------------------
+
+    /** Root Pipe — living wooden item pipe with a ghost filter (see RootPipeBlockEntity). */
+    public static final DeferredHolder<Block, Block> ROOT_PIPE = BLOCKS.register("root_pipe",
+            () -> new RootPipeBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(0.6F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+                    .pushReaction(PushReaction.DESTROY)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

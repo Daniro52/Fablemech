@@ -126,5 +126,9 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.TURBINE_TULIP.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(turbineTulipStages[state.getValue(TurbineTulipBlock.AGE)]).build());
+
+        // ---- Logistics (M5) ----
+        // Root Pipe uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/root_pipe.json)
+        simpleBlockWithItem(ModBlocks.ROOT_PIPE.get(), models().getExistingFile(modLoc("block/root_pipe")));
     }
 }

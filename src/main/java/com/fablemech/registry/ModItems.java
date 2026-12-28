@@ -141,6 +141,10 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> TULIP_MILL_ITEM = ITEMS.register("tulip_mill",
             () -> new BlockItem(ModBlocks.TULIP_MILL.get(), new Item.Properties()));
 
+    // Logistics (M5)
+    public static final DeferredHolder<Item, Item> ROOT_PIPE_ITEM = ITEMS.register("root_pipe",
+            () -> new BlockItem(ModBlocks.ROOT_PIPE.get(), new Item.Properties()));
+
     private ModItems() {
     }
 }

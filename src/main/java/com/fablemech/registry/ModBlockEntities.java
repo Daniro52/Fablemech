@@ -10,6 +10,7 @@ import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
+import com.fablemech.blockentity.RootPipeBlockEntity;
 import com.fablemech.blockentity.TulipMillBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -58,6 +59,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TulipMillBlockEntity>> TULIP_MILL =
             BLOCK_ENTITIES.register("tulip_mill", () ->
                     BlockEntityType.Builder.of(TulipMillBlockEntity::new, ModBlocks.TULIP_MILL.get()).build(null));
+
+    // ---- Logistics (M5) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RootPipeBlockEntity>> ROOT_PIPE =
+            BLOCK_ENTITIES.register("root_pipe", () ->
+                    BlockEntityType.Builder.of(RootPipeBlockEntity::new, ModBlocks.ROOT_PIPE.get()).build(null));
 
     // ---- Magic flowers (M3) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlowbloomBlockEntity>> GLOWBLOOM =

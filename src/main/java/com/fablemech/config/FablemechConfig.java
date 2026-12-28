@@ -238,6 +238,14 @@ public final class FablemechConfig {
             .comment("Maximum Radiance the Tulip Mill pushes into each adjacent receiver per tick.")
             .defineInRange("tulipMillPushPerTick", 20, 1, 100000);
 
+    // ---------------------------------------------------------------------
+    // Root Pipe (M5)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue ROOT_PIPE_BUFFER_SIZE = BUILDER
+            .comment("How many items a Root Pipe can hold in its internal buffer.")
+            .defineInRange("rootPipeBufferSize", 8, 1, 64);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {

@@ -258,5 +258,16 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(ModItems.GLOWBLOOM_PETALS.get())
                 .unlockedBy("has_wilted_tulip", has(ModItems.WILTED_TULIP.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(Fablemech.MOD_ID, "turbine_tulip_from_wilted_tulip"));
+
+        // -----------------------------------------------------------------
+        // Logistics (M5)
+        // -----------------------------------------------------------------
+
+        // Root Pipes: Starwood planks wrapped around a copper core -> 3 pipes
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ROOT_PIPE_ITEM.get(), 3)
+                .requires(ModBlocks.STARWOOD_PLANKS.get())
+                .requires(Items.COPPER_INGOT)
+                .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                .save(output);
     }
 }

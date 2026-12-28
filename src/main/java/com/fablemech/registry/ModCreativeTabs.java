@@ -57,6 +57,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.TURBINE_BULB.get());
                         output.accept(ModItems.TURBINE_TULIP.get());
                         output.accept(ModItems.WILTED_TULIP.get());
+                        // Logistics (M5)
+                        output.accept(ModItems.ROOT_PIPE_ITEM.get());
                     })
                     .build());
 

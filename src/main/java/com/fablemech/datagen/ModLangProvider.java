@@ -77,6 +77,14 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.tulip.wilted", "увядший");
             add("message.fablemech.tulip.empty", "пусто");
             add("message.fablemech.tulip_mill_status", "Мельница-тюльпан: Сияние %s/%s | Гул %s/%s | вода: %s | Цветение: %s (нужно %s+) | тюльпан: %s | Серость: %s");
+            // Logistics (M5)
+            addBlock(ModBlocks.ROOT_PIPE, "Ростовая труба");
+            add("message.fablemech.root_pipe_status", "Ростовая труба: фильтр: %s | буфер: %s");
+            add("message.fablemech.root_pipe.filter_set", "Фильтр трубы: %s");
+            add("message.fablemech.root_pipe.filter_cleared", "Фильтр трубы снят");
+            add("message.fablemech.filter.none", "нет");
+            add("message.fablemech.buffer.empty", "пусто");
+            add("message.fablemech.buffer.count", "%s × %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -141,6 +149,14 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.tulip.wilted", "wilted");
             add("message.fablemech.tulip.empty", "empty");
             add("message.fablemech.tulip_mill_status", "Tulip Mill: Radiance %s/%s | Hum %s/%s | water: %s | Bloom: %s (needs %s+) | tulip: %s | Gray: %s");
+            // Logistics (M5)
+            addBlock(ModBlocks.ROOT_PIPE, "Root Pipe");
+            add("message.fablemech.root_pipe_status", "Root Pipe: filter: %s | buffer: %s");
+            add("message.fablemech.root_pipe.filter_set", "Pipe filter: %s");
+            add("message.fablemech.root_pipe.filter_cleared", "Pipe filter cleared");
+            add("message.fablemech.filter.none", "none");
+            add("message.fablemech.buffer.empty", "empty");
+            add("message.fablemech.buffer.count", "%s × %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config
