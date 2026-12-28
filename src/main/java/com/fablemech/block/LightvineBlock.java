@@ -95,9 +95,8 @@ public class LightvineBlock extends Block implements EntityBlock {
             player.displayClientMessage(Component.translatable("message.fablemech.lightvine.links_cleared"), true);
             return InteractionResult.CONSUME;
         }
-        if (player instanceof ServerPlayer serverPlayer) {
-            FableMenus.openInfo(serverPlayer, pos);
-        }
+        // Empty hand shows only a short status; the info panel opens with the Living Tool (Key).
+        RadicalStatus.show(player, be);
         return InteractionResult.CONSUME;
     }
 

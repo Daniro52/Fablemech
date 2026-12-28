@@ -43,9 +43,9 @@ public class WindmillBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof WindmillBlockEntity) {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                FableMenus.openInfo(serverPlayer, pos);
+        if (level.getBlockEntity(pos) instanceof WindmillBlockEntity be) {
+            if (!level.isClientSide) {
+                HumEnergy.showHum(player, be.getHumStorage());
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

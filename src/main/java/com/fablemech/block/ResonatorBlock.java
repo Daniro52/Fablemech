@@ -46,9 +46,12 @@ public class ResonatorBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof ResonatorBlockEntity) {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                FableMenus.openInfo(serverPlayer, pos);
+        if (level.getBlockEntity(pos) instanceof ResonatorBlockEntity be) {
+            if (level instanceof ServerLevel serverLevel) {
+                player.displayClientMessage(Component.translatable("message.fablemech.resonator_status",
+                        be.getHumStorage().getHumStored(), be.getHumStorage().getHumCapacity(),
+                        be.getRadianceStorage().getRadianceStored(), be.getRadianceStorage().getRadianceCapacity(),
+                        ChunkBloomData.getBloom(serverLevel, pos), ChunkBloomData.getGray(serverLevel, pos)), true);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

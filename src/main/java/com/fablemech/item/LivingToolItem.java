@@ -3,8 +3,17 @@ package com.fablemech.item;
 import com.fablemech.Fablemech;
 import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
+import com.fablemech.block.CopperVeinBlock;
+import com.fablemech.block.FireflyLanternBlock;
+import com.fablemech.block.FlywheelBlock;
+import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.HeartFlowerBlock;
+import com.fablemech.block.LightvineBlock;
+import com.fablemech.block.ResonatorBlock;
 import com.fablemech.block.RootPipeBlock;
+import com.fablemech.block.WindmillBlock;
+import com.fablemech.block.WorkshopCoreBlock;
+import com.fablemech.menu.FableMenus;
 import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
@@ -266,7 +275,7 @@ public class LivingToolItem extends DiggerItem {
             return InteractionResult.PASS;
         }
 
-        // Key mode: Root Pipe ends are toggled between EXTRACT and INSERT by clicking the pipe face.
+        // Key mode: Root Pipe — plain click opens the pipe control panel; Shift+click toggles the clicked end.
         if (block instanceof RootPipeBlock) {
             if (level.isClientSide) {
                 return InteractionResult.SUCCESS;
@@ -274,20 +283,36 @@ public class LivingToolItem extends DiggerItem {
             if (!(level.getBlockEntity(pos) instanceof RootPipeBlockEntity pipe)) {
                 return InteractionResult.PASS;
             }
-            Direction face = context.getClickedFace();
-            BlockPos neighborPos = pos.relative(face);
-            boolean neighborIsPipe = level.getBlockState(neighborPos).getBlock() instanceof RootPipeBlock;
-            boolean neighborHasInventory = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, face.getOpposite()) != null;
-            if (neighborIsPipe || !neighborHasInventory) {
-                player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.no_inventory"), true);
+            if (player.isShiftKeyDown()) {
+                Direction face = context.getClickedFace();
+                BlockPos neighborPos = pos.relative(face);
+                boolean neighborIsPipe = level.getBlockState(neighborPos).getBlock() instanceof RootPipeBlock;
+                boolean neighborHasInventory = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, face.getOpposite()) != null;
+                if (neighborIsPipe || !neighborHasInventory) {
+                    player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.no_inventory"), true);
+                    return InteractionResult.CONSUME;
+                }
+                boolean nowExtract = pipe.toggleExtract(face);
+                Component modeText = Component.translatable(nowExtract
+                        ? "message.fablemech.root_pipe.end_extract" : "message.fablemech.root_pipe.end_insert");
+                player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.end_switched", modeText), true);
+                level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.7F,
+                        nowExtract ? 1.35F : 0.85F);
                 return InteractionResult.CONSUME;
             }
-            boolean nowExtract = pipe.toggleExtract(face);
-            Component modeText = Component.translatable(nowExtract
-                    ? "message.fablemech.root_pipe.end_extract" : "message.fablemech.root_pipe.end_insert");
-            player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.end_switched", modeText), true);
-            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.7F,
-                    nowExtract ? 1.35F : 0.85F);
+            if (player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openRootPipe(serverPlayer, pos);
+            }
+            return InteractionResult.CONSUME;
+        }
+        // Key mode: Workshop Core has no energy storage but still has a themed info panel.
+        if (block instanceof WorkshopCoreBlock) {
+            if (level.isClientSide) {
+                return InteractionResult.SUCCESS;
+            }
+            if (player instanceof ServerPlayer serverPlayer) {
+                FableMenus.openInfo(serverPlayer, pos);
+            }
             return InteractionResult.CONSUME;
         }
 
@@ -328,6 +353,15 @@ public class LivingToolItem extends DiggerItem {
                     ? "message.fablemech.garden_automaton.replant_on"
                     : "message.fablemech.garden_automaton.replant_off"), true);
             player.playNotifySound(SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.6F, enabled ? 1.3F : 0.9F);
+            return InteractionResult.CONSUME;
+        }
+
+        // Conduits and energy machines open their themed info panel only with the Living Tool (Key).
+        if (block instanceof CopperVeinBlock || block instanceof WindmillBlock || block instanceof FlywheelBlock
+                || block instanceof ResonatorBlock || block instanceof GlimmerPodBlock
+                || block instanceof FireflyLanternBlock || block instanceof HeartFlowerBlock
+                || block instanceof LightvineBlock) {
+            FableMenus.openInfo(serverPlayer, pos);
             return InteractionResult.CONSUME;
         }
 

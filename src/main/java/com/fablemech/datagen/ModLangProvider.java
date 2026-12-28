@@ -220,7 +220,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("tooltip.fablemech.living_tool.mode", "Режим: %s");
             add("tooltip.fablemech.living_tool.charge", "Сияние: %s/%s");
             add("tooltip.fablemech.living_tool.hint_toggle", "ПКМ в воздухе — сменить Ключ/Посох; Shift+ПКМ — статус");
-            add("tooltip.fablemech.living_tool.hint_key", "Ключ: ПКМ по машине — настроить или осмотреть, Shift+ПКМ — разобрать; ПКМ по концу Ростовой трубы — сменить ВЫТЯГИВАНИЕ/ОТДАЧА");
+            add("tooltip.fablemech.living_tool.hint_key", "Ключ: ПКМ по машине/жиле/трубе — открыть окно или осмотреть; Shift+ПКМ — разобрать (на конце трубы — сменить режим)");
             add("tooltip.fablemech.living_tool.hint_staff", "Посох: ПКМ по Светоцвету или Грибу-накопителю — заряд; ЛКМ — импульс Сияния");
             add("tooltip.fablemech.graft.light", "Прививка Света: импульс шире и сильнее, враги дольше светятся");
             add("tooltip.fablemech.module.haste", "Модуль Спешки: +50% к скорости добычи");
@@ -489,7 +489,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("tooltip.fablemech.living_tool.mode", "Mode: %s");
             add("tooltip.fablemech.living_tool.charge", "Radiance: %s/%s");
             add("tooltip.fablemech.living_tool.hint_toggle", "Right-click in the air — switch Key/Staff; Shift+right-click — status");
-            add("tooltip.fablemech.living_tool.hint_key", "Key: right-click a machine to tune or inspect, Shift+right-click to dismantle; right-click a Root Pipe end to toggle EXTRACT/INSERT");
+            add("tooltip.fablemech.living_tool.hint_key", "Key: right-click a machine/vein/pipe to open its window or inspect it; Shift+right-click to dismantle (on a pipe end — toggle mode)");
             add("tooltip.fablemech.living_tool.hint_staff", "Staff: right-click a Glowbloom or Glimmer Pod to charge; left-click — Radiance impulse");
             add("tooltip.fablemech.graft.light", "Graft of Light: wider, stronger impulse; enemies glow longer");
             add("tooltip.fablemech.module.haste", "Module of Haste: +50% mining speed");
@@ -650,7 +650,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.tulip_mill.text", "2 Гула/с + вода в радиусе 2 + свежий Турбинный тюльпан + Цветение 30+ → 2 Сияния/с, без Серости. Без воды или при Bloom < 30 тюльпан вянет. ПКМ с тюльпаном — вставить, Shift+ПКМ — забрать.");
             add("book.fablemech.codex.tulip_mill.hint", "Заведи Мельницу-тюльпан — и страница откроется.");
             add("book.fablemech.codex.root_pipe.title", "Ростовая труба");
-            add("book.fablemech.codex.root_pipe.text", "Труба работает без фильтра со всеми блоками и предметами. Каждый конец трубы — «ОТДАЧА» (вставляет в соседний инвентарь) или «ВЫТЯГИВАНИЕ» (забирает из него): ПКМ Живым инструментом в режиме Ключа по концу трубы переключает режим. Гномий фильтр (ПКМ в воздухе — настроить до 9 предметов) ставится ПКМ только на конец-вытягивание; один фильтр можно применить на несколько труб. 1 предмет/тик, буфер 8. ПКМ пустой рукой — статус конца, Shift+ПКМ — снять фильтр.");
+            add("book.fablemech.codex.root_pipe.text", "Труба работает без фильтра со всеми блоками и предметами. Каждый конец трубы — «ОТДАЧА» (вставляет в соседний инвентарь) или «ВЫТЯГИВАНИЕ» (забирает из него): ПКМ Живым инструментом (Ключом) по трубе открывает панель всех концов, а Shift+ПКМ Ключом по концу переключает режим. Гномий фильтр (ПКМ в воздухе — настроить до 9 предметов) ставится ПКМ только на конец-вытягивание; один фильтр можно применить на несколько труб. 1 предмет/тик, буфер 8. ПКМ пустой рукой — статус конца, Shift+ПКМ пустой рукой — снять фильтр.");
             add("book.fablemech.codex.root_pipe.hint", "Получи первый Гул — и страница откроется.");
             add("book.fablemech.codex.garden_automaton.title", "Садовый автомат");
             add("book.fablemech.codex.garden_automaton.text", "Раз в секунду собирает зрелые цветы и культуры в области 11×7×11 за 10 Гула, складывает дроп в 9 слотов и пересаживает. Инвентарь доступен трубам и воронкам.");
@@ -768,7 +768,7 @@ public final class ModLangProvider extends LanguageProvider {
             add("book.fablemech.codex.tulip_mill.text", "2 Hum/s + water within 2 blocks + a fresh Turbine Tulip + Bloom 30+ → 2 Radiance/s, with no Gray. Without water or below Bloom 30 the tulip wilts. Right-click with a tulip to insert, Shift+right-click to take it out.");
             add("book.fablemech.codex.tulip_mill.hint", "Start a Tulip Mill and this page will open.");
             add("book.fablemech.codex.root_pipe.title", "Root Pipe");
-            add("book.fablemech.codex.root_pipe.text", "The pipe works without a filter on all blocks and all items. Every pipe end is either INSERT (pushes into the adjacent inventory) or EXTRACT (pulls from it): right-click the pipe end with the Living Tool in Key mode to toggle. A Gnome Filter (right-click in the air to configure up to 9 items) is applied with a right-click only to an EXTRACT end; one filter can be reused on several pipes. 1 item/tick, buffer 8. Right-click empty-handed — end status, Shift+right-click — clear filter.");
+            add("book.fablemech.codex.root_pipe.text", "The pipe works without a filter on all blocks and all items. Every pipe end is either INSERT (pushes into the adjacent inventory) or EXTRACT (pulls from it): right-click the pipe with the Living Tool (Key) to open the panel of all ends; Shift+right-click an end with the Key to toggle its mode. A Gnome Filter (right-click in the air to configure up to 9 items) is applied with a right-click only to an EXTRACT end; one filter can be reused on several pipes. 1 item/tick, buffer 8. Right-click empty-handed — end status, Shift+right-click empty-handed — clear filter.");
             add("book.fablemech.codex.root_pipe.hint", "Obtain your first Hum and this page will open.");
             add("book.fablemech.codex.garden_automaton.title", "Garden Automaton");
             add("book.fablemech.codex.garden_automaton.text", "Once per second it harvests mature flowers and crops in an 11×7×11 area for 10 Hum each, stores the drops in 9 slots and replants them. Its inventory is available to pipes and hoppers.");

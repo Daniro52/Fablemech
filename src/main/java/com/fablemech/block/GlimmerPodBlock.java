@@ -32,9 +32,9 @@ public class GlimmerPodBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof GlimmerPodBlockEntity) {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                FableMenus.openInfo(serverPlayer, pos);
+        if (level.getBlockEntity(pos) instanceof GlimmerPodBlockEntity be) {
+            if (!level.isClientSide) {
+                RadianceEnergy.showRadiance(player, be.getRadianceStorage());
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

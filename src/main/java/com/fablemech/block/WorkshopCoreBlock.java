@@ -79,9 +79,11 @@ public class WorkshopCoreBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof WorkshopCoreBlockEntity) {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                FableMenus.openInfo(serverPlayer, pos);
+        if (level.getBlockEntity(pos) instanceof WorkshopCoreBlockEntity be) {
+            if (!level.isClientSide) {
+                player.displayClientMessage(Component.translatable(be.isActive()
+                        ? "message.fablemech.workshop_core.active"
+                        : "message.fablemech.workshop_core.asleep"), false);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }

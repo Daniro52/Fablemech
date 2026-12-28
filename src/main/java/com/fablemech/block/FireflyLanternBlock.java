@@ -51,9 +51,12 @@ public class FireflyLanternBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof FireflyLanternBlockEntity) {
-            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-                FableMenus.openInfo(serverPlayer, pos);
+        if (level.getBlockEntity(pos) instanceof FireflyLanternBlockEntity be) {
+            if (!level.isClientSide) {
+                IRadianceStorage storage = be.getRadianceStorage();
+                player.displayClientMessage(Component.translatable("message.fablemech.lantern_status",
+                        storage.getRadianceStored(), storage.getRadianceCapacity(),
+                        Component.translatable(state.getValue(LIT) ? "message.fablemech.yes" : "message.fablemech.no")), true);
             }
             return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
         }
