@@ -270,6 +270,28 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(output);
 
+        // Gnome Filter: brass gear and ingots around an amethyst shard
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GNOME_FILTER.get())
+                .pattern(" G ")
+                .pattern("BAB")
+                .pattern(" G ")
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
+
+        // Lightvine Spool: brass frame, gear and glowbloom petals wound around a spool
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LIGHTVINE_SPOOL.get())
+                .pattern(" B ")
+                .pattern("BGB")
+                .pattern(" P ")
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('P', ModItems.GLOWBLOOM_PETALS.get())
+                .unlockedBy("has_glowbloom_petals", has(ModItems.GLOWBLOOM_PETALS.get()))
+                .save(output);
+
         // -----------------------------------------------------------------
         // Garden Automaton (M6)
         // -----------------------------------------------------------------

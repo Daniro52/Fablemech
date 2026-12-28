@@ -2,7 +2,9 @@ package com.fablemech.registry;
 
 import com.fablemech.Fablemech;
 import com.fablemech.item.BookOfWondersItem;
+import com.fablemech.item.GnomeFilterItem;
 import com.fablemech.item.GraftItem;
+import com.fablemech.item.LightvineSpoolItem;
 import com.fablemech.item.LivingToolItem;
 import com.fablemech.item.LoreItem;
 import com.fablemech.item.PurifyingDustItem;
@@ -150,6 +152,14 @@ public final class ModItems {
     // Logistics (M5)
     public static final DeferredHolder<Item, Item> ROOT_PIPE_ITEM = ITEMS.register("root_pipe",
             () -> new BlockItem(ModBlocks.ROOT_PIPE.get(), new Item.Properties()));
+
+    /** Lightvine Spool — connects two Lightvine anchors with a sagging magical vine (M12). */
+    public static final DeferredHolder<Item, Item> LIGHTVINE_SPOOL = ITEMS.register("lightvine_spool",
+            () -> new LightvineSpoolItem(new Item.Properties().stacksTo(1)));
+
+    /** Gnome Filter — reusable multi-item filter for Root Pipe EXTRACT ends (M12). */
+    public static final DeferredHolder<Item, Item> GNOME_FILTER = ITEMS.register("gnome_filter",
+            () -> new GnomeFilterItem(new Item.Properties().stacksTo(1)));
 
     // Garden Automaton (M6)
     public static final DeferredHolder<Item, Item> GARDEN_AUTOMATON_ITEM = ITEMS.register("garden_automaton",

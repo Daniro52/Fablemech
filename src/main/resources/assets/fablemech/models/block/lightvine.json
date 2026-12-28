@@ -1,231 +1,484 @@
 {
   "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "fablemech:block/lightvine",
-    "cable": "fablemech:block/lightvine"
+    "particle": "fablemech:block/lightvine"
   },
   "elements": [
     {
       "from": [
-        4.5,
-        4.5,
-        4.5
-      ],
-      "to": [
-        11.5,
-        11.5,
-        11.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#cable"
-        },
-        "up": {
-          "texture": "#cable"
-        },
-        "north": {
-          "texture": "#cable"
-        },
-        "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
-        },
-        "east": {
-          "texture": "#cable"
-        }
-      }
-    },
-    {
-      "from": [
-        6.5,
+        3,
         0,
-        6.5
+        3
       ],
       "to": [
-        9.5,
-        4.5,
-        9.5
+        13,
+        3,
+        13
       ],
       "faces": {
-        "down": {
-          "texture": "#cable"
-        },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_planks"
         }
       }
     },
     {
       "from": [
-        6.5,
-        11.5,
-        6.5
+        5.8,
+        3,
+        5.8
       ],
       "to": [
-        9.5,
-        16,
-        9.5
+        10.2,
+        6,
+        10.2
       ],
       "faces": {
         "down": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
         },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_log"
         }
       }
     },
     {
       "from": [
-        6.5,
-        6.5,
-        0
+        4.8,
+        5.4,
+        4.8
       ],
       "to": [
-        9.5,
-        9.5,
-        4.5
+        11.2,
+        10,
+        11.2
       ],
       "faces": {
         "down": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
         },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/lightvine"
         }
       }
     },
     {
       "from": [
-        6.5,
-        6.5,
-        11.5
+        0.6,
+        3.4,
+        6.6
       ],
       "to": [
-        9.5,
-        9.5,
-        16
+        5.2,
+        5.4,
+        9.4
       ],
       "faces": {
         "down": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         }
       }
     },
     {
       "from": [
-        0,
-        6.5,
-        6.5
+        10.8,
+        3.4,
+        6.6
       ],
       "to": [
-        4.5,
-        9.5,
-        9.5
+        15.4,
+        5.4,
+        9.4
       ],
       "faces": {
         "down": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         }
       }
     },
     {
       "from": [
-        11.5,
-        6.5,
-        6.5
+        6.6,
+        3.2,
+        10.6
       ],
       "to": [
-        16,
-        9.5,
-        9.5
+        9.4,
+        5.2,
+        15.2
       ],
       "faces": {
         "down": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "up": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "north": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "south": {
-          "texture": "#cable"
-        },
-        "west": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
         },
         "east": {
-          "texture": "#cable"
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/starwood_leaves"
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        1.2,
+        2.8
+      ],
+      "to": [
+        13.2,
+        2.0,
+        13.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "fablemech:block/brass_block"
         }
       }
     }

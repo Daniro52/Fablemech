@@ -59,6 +59,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.WILTED_TULIP.get());
                         // Logistics (M5)
                         output.accept(ModItems.ROOT_PIPE_ITEM.get());
+                        output.accept(ModItems.LIGHTVINE_SPOOL.get());
+                        output.accept(ModItems.GNOME_FILTER.get());
                         // Garden Automaton (M6)
                         output.accept(ModItems.GARDEN_AUTOMATON_ITEM.get());
                         // Book, motifs, tales & story recipes (M7)

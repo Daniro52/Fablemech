@@ -3,10 +3,14 @@ package com.fablemech.block;
 import com.fablemech.blockentity.LightvineBlockEntity;
 import com.fablemech.energy.RadianceEnergy;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -15,27 +19,43 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Lightvine — the Radiance conduit (see {@link LightvineBlockEntity}).
- * Rendered as a glowing pipe cross, the magic twin of Copper Vein.
+ * Lightvine anchor — the Radiance wire connector (M12).
+ * <p>
+ * Placed on top of a sturdy block; links between anchors are made with the Lightvine Spool
+ * (up to 4 links per anchor, bundles allowed). Links are rendered as sagging magical vines by
+ * {@code LightvineRenderer} and carry Radiance between the anchors.
  */
 public class LightvineBlock extends Block implements EntityBlock {
-    private static final VoxelShape SHAPE = Shapes.or(
-            Block.box(4.5, 4.5, 4.5, 11.5, 11.5, 11.5),
-            Block.box(6.5, 0.0, 6.5, 9.5, 4.5, 9.5),
-            Block.box(6.5, 11.5, 6.5, 9.5, 16.0, 9.5),
-            Block.box(6.5, 6.5, 0.0, 9.5, 9.5, 4.5),
-            Block.box(6.5, 6.5, 11.5, 9.5, 9.5, 16.0),
-            Block.box(0.0, 6.5, 6.5, 4.5, 9.5, 9.5),
-            Block.box(11.5, 6.5, 6.5, 16.0, 9.5, 9.5)
-    );
+    private static final VoxelShape SHAPE = Block.box(4.5, 0.0, 4.5, 11.5, 10.0, 11.5);
 
     public LightvineBlock(Properties properties) {
         super(properties);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockState state = defaultBlockState();
+        return canSurvive(state, context.getLevel(), context.getClickedPos()) ? state : null;
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction dir, BlockState neighborState,
+                                     net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (dir == Direction.DOWN && !canSurvive(state, level, pos)) {
+            return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, dir, neighborState, level, pos, neighborPos);
     }
 
     @Nullable
@@ -61,12 +81,28 @@ public class LightvineBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof LightvineBlockEntity be) {
-            if (!level.isClientSide) {
-                RadianceEnergy.showRadiance(player, be.getRadianceStorage());
-            }
-            return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        if (!(level.getBlockEntity(pos) instanceof LightvineBlockEntity be)) {
+            return InteractionResult.PASS;
         }
-        return InteractionResult.PASS;
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player.isShiftKeyDown()) {
+            be.clearAllLinks();
+            player.displayClientMessage(Component.translatable("message.fablemech.lightvine.links_cleared"), true);
+            return InteractionResult.CONSUME;
+        }
+        RadicalStatus.show(player, be);
+        return InteractionResult.CONSUME;
+    }
+
+    /** Small helper to show the anchor's Radiance + link count in the action bar. */
+    private static final class RadicalStatus {
+        static void show(Player player, LightvineBlockEntity be) {
+            player.displayClientMessage(Component.translatable("message.fablemech.lightvine.status",
+                    be.getRadianceStorage().getRadianceStored(),
+                    be.getRadianceStorage().getRadianceCapacity(),
+                    be.getLinks().size()), true);
+        }
     }
 }

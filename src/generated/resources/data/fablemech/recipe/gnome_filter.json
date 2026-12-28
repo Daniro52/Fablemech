@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    }
+  },
+  "pattern": [
+    " G ",
+    "BAB",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:gnome_filter"
+  }
+}

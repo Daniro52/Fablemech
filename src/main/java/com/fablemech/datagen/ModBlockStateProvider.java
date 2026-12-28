@@ -83,8 +83,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/flywheel_side"), modLoc("block/flywheel_top"));
         simpleBlockWithItem(ModBlocks.FLYWHEEL.get(), flywheelModel);
 
-        // Copper vein uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/copper_vein.json)
-        simpleBlockWithItem(ModBlocks.COPPER_VEIN.get(), models().getExistingFile(modLoc("block/copper_vein")));
+        // Copper vein: 6-side multipart blockstate + hub/arm models are hand-written (M12)
+        simpleBlockItem(ModBlocks.COPPER_VEIN.get(), models().getExistingFile(modLoc("block/copper_vein_inventory")));
 
         // ---- Radiance machines & flowers (M3) ----
         ModelFile resonatorModel = models().cubeColumn("resonator",
@@ -95,7 +95,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_side"), modLoc("block/glimmer_pod_top"));
         simpleBlockWithItem(ModBlocks.GLIMMER_POD.get(), glimmerPodModel);
 
-        // Lightvine uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/lightvine.json)
+        // Lightvine anchor uses a hand-written small anchor model (M12); links are drawn by LightvineRenderer
         simpleBlockWithItem(ModBlocks.LIGHTVINE.get(), models().getExistingFile(modLoc("block/lightvine")));
 
         ModelFile lanternLit = models().cubeBottomTop("firefly_lantern_lit",
@@ -133,8 +133,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
                 ConfiguredModel.builder().modelFile(turbineTulipStages[state.getValue(TurbineTulipBlock.AGE)]).build());
 
         // ---- Logistics (M5) ----
-        // Root Pipe uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/root_pipe.json)
-        simpleBlockWithItem(ModBlocks.ROOT_PIPE.get(), models().getExistingFile(modLoc("block/root_pipe")));
+        // Root Pipe: 6-side multipart blockstate + hub/arm models are hand-written (M12)
+        simpleBlockItem(ModBlocks.ROOT_PIPE.get(), models().getExistingFile(modLoc("block/root_pipe_inventory")));
 
         // ---- Garden Automaton (M6) ----
         ModelFile gardenAutomatonModel = models().cubeBottomTop("garden_automaton",

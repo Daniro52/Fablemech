@@ -66,5 +66,9 @@ public final class ModItemModelProvider extends ItemModelProvider {
         // Starwood door item icon
         withExistingParent("starwood_door", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/starwood_door"));
+
+        // Lightvine Spool & Gnome Filter (M12)
+        basicItem(ModItems.LIGHTVINE_SPOOL.get());
+        basicItem(ModItems.GNOME_FILTER.get());
     }
 }

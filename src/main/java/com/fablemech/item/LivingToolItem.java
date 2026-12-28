@@ -4,10 +4,12 @@ import com.fablemech.Fablemech;
 import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HeartFlowerBlock;
+import com.fablemech.block.RootPipeBlock;
 import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.blockentity.HeartFlowerBlockEntity;
+import com.fablemech.blockentity.RootPipeBlockEntity;
 import com.fablemech.config.FablemechConfig;
 import com.fablemech.energy.HumEnergy;
 import com.fablemech.energy.IHumStorage;
@@ -50,6 +52,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -261,6 +264,31 @@ public class LivingToolItem extends DiggerItem {
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
             return InteractionResult.PASS;
+        }
+
+        // Key mode: Root Pipe ends are toggled between EXTRACT and INSERT by clicking the pipe face.
+        if (block instanceof RootPipeBlock) {
+            if (level.isClientSide) {
+                return InteractionResult.SUCCESS;
+            }
+            if (!(level.getBlockEntity(pos) instanceof RootPipeBlockEntity pipe)) {
+                return InteractionResult.PASS;
+            }
+            Direction face = context.getClickedFace();
+            BlockPos neighborPos = pos.relative(face);
+            boolean neighborIsPipe = level.getBlockState(neighborPos).getBlock() instanceof RootPipeBlock;
+            boolean neighborHasInventory = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, face.getOpposite()) != null;
+            if (neighborIsPipe || !neighborHasInventory) {
+                player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.no_inventory"), true);
+                return InteractionResult.CONSUME;
+            }
+            boolean nowExtract = pipe.toggleExtract(face);
+            Component modeText = Component.translatable(nowExtract
+                    ? "message.fablemech.root_pipe.end_extract" : "message.fablemech.root_pipe.end_insert");
+            player.displayClientMessage(Component.translatable("message.fablemech.root_pipe.end_switched", modeText), true);
+            level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.7F,
+                    nowExtract ? 1.35F : 0.85F);
+            return InteractionResult.CONSUME;
         }
 
         // Key mode: only Fablemech machine blocks (block entities) are handled here.

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "P": {
+      "item": "fablemech:glowbloom_petals"
+    }
+  },
+  "pattern": [
+    " B ",
+    "BGB",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:lightvine_spool"
+  }
+}

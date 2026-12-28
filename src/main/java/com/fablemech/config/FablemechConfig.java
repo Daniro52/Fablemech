@@ -167,8 +167,16 @@ public final class FablemechConfig {
             .defineInRange("lightvineCapacity", 128, 1, 100000);
 
     public static final ModConfigSpec.IntValue LIGHTVINE_TRANSFER_RATE = BUILDER
-            .comment("Maximum Radiance a Lightvine moves per neighbor per tick.")
+            .comment("Maximum Radiance a Lightvine moves per neighbor per tick (per wire link).")
             .defineInRange("lightvineTransferRate", 32, 1, 100000);
+
+    public static final ModConfigSpec.IntValue LIGHTVINE_LINKS_PER_ANCHOR = BUILDER
+            .comment("Maximum number of wire links (sagging Lightvines) per Lightvine anchor (M12).")
+            .defineInRange("lightvineLinksPerAnchor", 4, 1, 8);
+
+    public static final ModConfigSpec.IntValue LIGHTVINE_MAX_LINK_LENGTH = BUILDER
+            .comment("Maximum distance in blocks between two Lightvine anchors connected by one link (M12).")
+            .defineInRange("lightvineMaxLinkLength", 16, 1, 32);
 
     public static final ModConfigSpec.IntValue FIREFLY_LANTERN_CAPACITY = BUILDER
             .comment("Internal Radiance buffer of a Firefly Lantern.")
@@ -245,6 +253,10 @@ public final class FablemechConfig {
     public static final ModConfigSpec.IntValue ROOT_PIPE_BUFFER_SIZE = BUILDER
             .comment("How many items a Root Pipe can hold in its internal buffer.")
             .defineInRange("rootPipeBufferSize", 8, 1, 64);
+
+    // ---------------------------------------------------------------------
+    // Lightvine wire links & spool (M12)
+    // ---------------------------------------------------------------------
 
     // ---------------------------------------------------------------------
     // Garden Automaton (M6)
