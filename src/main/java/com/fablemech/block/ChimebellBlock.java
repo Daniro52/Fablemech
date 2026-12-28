@@ -2,10 +2,12 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.ChimebellBlockEntity;
 import com.fablemech.blockentity.FlywheelBlockEntity;
+import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.ResonatorBlockEntity;
 import com.fablemech.blockentity.WindmillBlockEntity;
 import com.fablemech.config.FablemechConfig;
 import com.fablemech.energy.HumEnergy;
+import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -15,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BushBlock;
@@ -50,6 +53,11 @@ public class ChimebellBlock extends FableFlowerBlock {
         return level.getMaxLocalRawBrightness(pos) >= 9 && hasNearbyMachine(level, pos);
     }
 
+    @Override
+    public ItemLike getSeedItem() {
+        return ModItems.CHIMEBELL_SEEDS.get();
+    }
+
     /**
      * Whether a working machine/generator of Fablemech is within the configured radius.
      */
@@ -58,7 +66,8 @@ public class ChimebellBlock extends FableFlowerBlock {
         for (BlockPos cursor : BlockPos.betweenClosed(
                 pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
             BlockEntity be = level.getBlockEntity(cursor);
-            if (be instanceof WindmillBlockEntity || be instanceof ResonatorBlockEntity || be instanceof FlywheelBlockEntity) {
+            if (be instanceof WindmillBlockEntity || be instanceof ResonatorBlockEntity
+                    || be instanceof FlywheelBlockEntity || be instanceof GardenAutomatonBlockEntity) {
                 return true;
             }
         }

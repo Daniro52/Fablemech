@@ -145,6 +145,10 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> ROOT_PIPE_ITEM = ITEMS.register("root_pipe",
             () -> new BlockItem(ModBlocks.ROOT_PIPE.get(), new Item.Properties()));
 
+    // Garden Automaton (M6)
+    public static final DeferredHolder<Item, Item> GARDEN_AUTOMATON_ITEM = ITEMS.register("garden_automaton",
+            () -> new BlockItem(ModBlocks.GARDEN_AUTOMATON.get(), new Item.Properties()));
+
     private ModItems() {
     }
 }

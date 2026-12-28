@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "fablemech:brass_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "fablemech:brass_gear"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "item": "fablemech:starwood_planks"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "BHB",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "fablemech:garden_automaton"
+  }
+}

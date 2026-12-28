@@ -269,5 +269,22 @@ public final class ModRecipeProvider extends RecipeProvider {
                 .requires(Items.COPPER_INGOT)
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(output);
+
+        // -----------------------------------------------------------------
+        // Garden Automaton (M6)
+        // -----------------------------------------------------------------
+
+        // Garden Automaton: a brass-and-wood garden helper built around a hopper
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.GARDEN_AUTOMATON_ITEM.get())
+                .pattern("PGP")
+                .pattern("BHB")
+                .pattern("PCP")
+                .define('P', ModBlocks.STARWOOD_PLANKS.get())
+                .define('G', ModItems.BRASS_GEAR.get())
+                .define('B', ModItems.BRASS_INGOT.get())
+                .define('H', Items.HOPPER)
+                .define('C', Items.COPPER_INGOT)
+                .unlockedBy("has_brass_gear", has(ModItems.BRASS_GEAR.get()))
+                .save(output);
     }
 }

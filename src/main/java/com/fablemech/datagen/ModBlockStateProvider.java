@@ -130,5 +130,10 @@ public final class ModBlockStateProvider extends BlockStateProvider {
         // ---- Logistics (M5) ----
         // Root Pipe uses a hand-written pipe-cross model (src/main/resources/assets/fablemech/models/block/root_pipe.json)
         simpleBlockWithItem(ModBlocks.ROOT_PIPE.get(), models().getExistingFile(modLoc("block/root_pipe")));
+
+        // ---- Garden Automaton (M6) ----
+        ModelFile gardenAutomatonModel = models().cubeBottomTop("garden_automaton",
+                modLoc("block/garden_automaton_side"), modLoc("block/starwood_planks"), modLoc("block/garden_automaton_top"));
+        simpleBlockWithItem(ModBlocks.GARDEN_AUTOMATON.get(), gardenAutomatonModel);
     }
 }

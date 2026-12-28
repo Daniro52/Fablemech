@@ -2,6 +2,7 @@ package com.fablemech.block;
 
 import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.config.FablemechConfig;
+import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BushBlock;
@@ -44,6 +46,11 @@ public class GlowbloomBlock extends FableFlowerBlock {
     @Override
     public boolean canGrow(LevelReader level, BlockPos pos) {
         return hasGrowthConditions(level, pos);
+    }
+
+    @Override
+    public ItemLike getSeedItem() {
+        return ModItems.GLOWBLOOM_SEEDS.get();
     }
 
     /**

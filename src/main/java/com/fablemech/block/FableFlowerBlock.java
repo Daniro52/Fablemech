@@ -8,6 +8,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -53,6 +54,11 @@ public abstract class FableFlowerBlock extends BushBlock implements Bonemealable
      * Plant-specific growth conditions (light, water, nearby machine, etc.).
      */
     public abstract boolean canGrow(LevelReader level, BlockPos pos);
+
+    /**
+     * The item that plants this flower (used by the Garden Automaton to replant after harvest).
+     */
+    public abstract ItemLike getSeedItem();
 
     /**
      * Random-tick chance divisor: higher = slower, 0 = cannot grow at all. Bloom-aware by default.

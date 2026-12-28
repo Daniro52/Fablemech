@@ -37,9 +37,11 @@ public final class ModCapabilities {
         event.registerBlockEntity(HUM, ModBlockEntities.COPPER_VEIN.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.RESONATOR.get(), (be, side) -> be.getHumStorage());
         event.registerBlockEntity(HUM, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getHumStorage());
+        event.registerBlockEntity(HUM, ModBlockEntities.GARDEN_AUTOMATON.get(), (be, side) -> be.getHumStorage());
 
-        // Item handler for the Tulip Mill's living slot (hoppers / Root Pipes, M5)
+        // Item handlers: Tulip Mill's living slot and the Garden Automaton's 9-slot harvest buffer
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.TULIP_MILL.get(), (be, side) -> be.getTulipHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.GARDEN_AUTOMATON.get(), (be, side) -> be.getInventory());
 
         // Radiance: storages, conduits and consumers (producers push Radiance themselves and do not expose it)
         event.registerBlockEntity(RADIANCE, ModBlockEntities.GLIMMER_POD.get(), (be, side) -> be.getRadianceStorage());

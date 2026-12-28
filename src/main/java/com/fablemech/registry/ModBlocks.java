@@ -6,6 +6,7 @@ import com.fablemech.block.ChimebellBlock;
 import com.fablemech.block.CopperVeinBlock;
 import com.fablemech.block.FireflyLanternBlock;
 import com.fablemech.block.FlywheelBlock;
+import com.fablemech.block.GardenAutomatonBlock;
 import com.fablemech.block.GlimmerPodBlock;
 import com.fablemech.block.GlowbloomBlock;
 import com.fablemech.block.HandCrankBlock;
@@ -249,6 +250,17 @@ public final class ModBlocks {
                     .isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false)
                     .pushReaction(PushReaction.DESTROY)));
+
+    // ---------------------------------------------------------------------
+    // Garden Automaton (M6)
+    // ---------------------------------------------------------------------
+
+    /** Garden Automaton — harvests and replants flowers/crops in an 11x7x11 area for Hum. */
+    public static final DeferredHolder<Block, Block> GARDEN_AUTOMATON = BLOCKS.register("garden_automaton",
+            () -> new GardenAutomatonBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(3.0F, 6.0F)
+                    .sound(SoundType.WOOD)));
 
     // ---------------------------------------------------------------------
     // Hum machines (M2)

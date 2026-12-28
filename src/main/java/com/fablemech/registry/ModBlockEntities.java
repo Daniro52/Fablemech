@@ -6,6 +6,7 @@ import com.fablemech.blockentity.ChimebellBlockEntity;
 import com.fablemech.blockentity.CopperVeinBlockEntity;
 import com.fablemech.blockentity.FireflyLanternBlockEntity;
 import com.fablemech.blockentity.FlywheelBlockEntity;
+import com.fablemech.blockentity.GardenAutomatonBlockEntity;
 import com.fablemech.blockentity.GlimmerPodBlockEntity;
 import com.fablemech.blockentity.GlowbloomBlockEntity;
 import com.fablemech.blockentity.LightvineBlockEntity;
@@ -64,6 +65,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RootPipeBlockEntity>> ROOT_PIPE =
             BLOCK_ENTITIES.register("root_pipe", () ->
                     BlockEntityType.Builder.of(RootPipeBlockEntity::new, ModBlocks.ROOT_PIPE.get()).build(null));
+
+    // ---- Garden Automaton (M6) ----
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GardenAutomatonBlockEntity>> GARDEN_AUTOMATON =
+            BLOCK_ENTITIES.register("garden_automaton", () ->
+                    BlockEntityType.Builder.of(GardenAutomatonBlockEntity::new, ModBlocks.GARDEN_AUTOMATON.get()).build(null));
 
     // ---- Magic flowers (M3) ----
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GlowbloomBlockEntity>> GLOWBLOOM =

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_brass_gear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "fablemech:brass_gear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fablemech:garden_automaton"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_brass_gear"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fablemech:garden_automaton"
+    ]
+  }
+}

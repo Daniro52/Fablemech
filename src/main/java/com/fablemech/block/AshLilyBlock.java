@@ -1,10 +1,12 @@
 package com.fablemech.block;
 
 import com.fablemech.blockentity.AshLilyBlockEntity;
+import com.fablemech.registry.ModItems;
 import com.fablemech.world.ChunkBloomData;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BushBlock;
@@ -36,6 +38,11 @@ public class AshLilyBlock extends FableFlowerBlock {
     @Override
     public boolean canGrow(LevelReader level, BlockPos pos) {
         return level.getMaxLocalRawBrightness(pos) >= 9;
+    }
+
+    @Override
+    public ItemLike getSeedItem() {
+        return ModItems.ASH_LILY_SEEDS.get();
     }
 
     @Override

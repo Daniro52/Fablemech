@@ -85,6 +85,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.filter.none", "нет");
             add("message.fablemech.buffer.empty", "пусто");
             add("message.fablemech.buffer.count", "%s × %s");
+            // Garden Automaton (M6)
+            addBlock(ModBlocks.GARDEN_AUTOMATON, "Садовый автомат");
+            add("message.fablemech.garden_automaton_status", "Садовый автомат: Гул %s/%s | Цветение: %s | Серость: %s");
             // World
             add("biome.fablemech.singing_forest", "Поющий лес");
             // UI / config
@@ -157,6 +160,9 @@ public final class ModLangProvider extends LanguageProvider {
             add("message.fablemech.filter.none", "none");
             add("message.fablemech.buffer.empty", "empty");
             add("message.fablemech.buffer.count", "%s × %s");
+            // Garden Automaton (M6)
+            addBlock(ModBlocks.GARDEN_AUTOMATON, "Garden Automaton");
+            add("message.fablemech.garden_automaton_status", "Garden Automaton: Hum %s/%s | Bloom: %s | Gray: %s");
             // World
             add("biome.fablemech.singing_forest", "Singing Forest");
             // UI / config

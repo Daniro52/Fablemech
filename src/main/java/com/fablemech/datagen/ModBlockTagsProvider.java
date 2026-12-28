@@ -80,7 +80,8 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.RESONATOR.get())
                 .add(ModBlocks.FIREFLY_LANTERN.get())
-                .add(ModBlocks.TULIP_MILL.get());
+                .add(ModBlocks.TULIP_MILL.get())
+                .add(ModBlocks.GARDEN_AUTOMATON.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.GLIMMER_POD.get())
                 .add(ModBlocks.ROOT_PIPE.get());

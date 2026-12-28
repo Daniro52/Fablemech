@@ -246,6 +246,30 @@ public final class FablemechConfig {
             .comment("How many items a Root Pipe can hold in its internal buffer.")
             .defineInRange("rootPipeBufferSize", 8, 1, 64);
 
+    // ---------------------------------------------------------------------
+    // Garden Automaton (M6)
+    // ---------------------------------------------------------------------
+
+    public static final ModConfigSpec.IntValue GARDEN_AUTOMATON_HUM_BUFFER = BUILDER
+            .comment("Input Hum buffer of the Garden Automaton.")
+            .defineInRange("gardenAutomatonHumBuffer", 200, 1, 100000);
+
+    public static final ModConfigSpec.IntValue GARDEN_AUTOMATON_HUM_PER_OPERATION = BUILDER
+            .comment("Hum spent per harvested/replanted plant.")
+            .defineInRange("gardenAutomatonHumPerOperation", 10, 1, 10000);
+
+    public static final ModConfigSpec.IntValue GARDEN_AUTOMATON_RADIUS_XZ = BUILDER
+            .comment("Horizontal half-radius (blocks) of the Garden Automaton's working area (5 -> 11x11).")
+            .defineInRange("gardenAutomatonRadiusXZ", 5, 1, 16);
+
+    public static final ModConfigSpec.IntValue GARDEN_AUTOMATON_RADIUS_Y = BUILDER
+            .comment("Vertical half-radius (blocks) of the Garden Automaton's working area (3 -> 7 high).")
+            .defineInRange("gardenAutomatonRadiusY", 3, 1, 16);
+
+    public static final ModConfigSpec.IntValue GARDEN_AUTOMATON_SCAN_INTERVAL_TICKS = BUILDER
+            .comment("Ticks between scans of the garden (20 ticks = once per second).")
+            .defineInRange("gardenAutomatonScanIntervalTicks", 20, 1, 1200);
+
     public static final ModConfigSpec SPEC = BUILDER.build();
 
     private FablemechConfig() {
