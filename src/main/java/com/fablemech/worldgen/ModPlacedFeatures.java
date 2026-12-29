@@ -60,16 +60,16 @@ public final class ModPlacedFeatures {
                 HeightRangePlacement.of(TrapezoidHeight.of(VerticalAnchor.absolute(-32), VerticalAnchor.absolute(80))),
                 BiomeFilter.biome());
 
-        // New Singing Forest trees: voxel tree templates, mixed and collision-checked (4 attempts per chunk).
+        // New Singing Forest trees: voxel tree templates, mixed and collision-checked (8 attempts per chunk for a dense forest).
         PlacementUtils.register(context, SINGING_FOREST_TREES, forestTrees,
-                CountPlacement.of(4),
+                CountPlacement.of(8),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
-        // Rare koi garden decoration (pond + cherry tree + lanterns + fences).
+        // Rare koi garden decoration (pond + cherry tree + lanterns + fences), only on flat ground.
         PlacementUtils.register(context, KOI_GARDENS, koiGardens,
-                RarityFilter.onAverageOnceEvery(36),
+                RarityFilter.onAverageOnceEvery(30),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());

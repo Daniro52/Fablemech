@@ -31,10 +31,13 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Places sanitized NBT structure templates as forest features, with rotation, exact occupied-cell
@@ -42,6 +45,9 @@ import java.util.Optional;
  */
 final class ForestTemplatePlacer {
     private static final Map<String, Occupancy> OCCUPANCY_CACHE = new HashMap<>();
+    /** Per-world, per-centre-chunk cache of nearby structure bounding boxes (was recomputed on every attempt). */
+    private static final Map<ServerLevel, ConcurrentHashMap<Long, List<BoundingBox>>> STRUCTURE_CACHE =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     record TemplateSpec(ResourceLocation template, String occupancyKey, int weight, int groundLayer) {
     }
@@ -58,11 +64,19 @@ final class ForestTemplatePlacer {
 
     static boolean place(WorldGenLevel level, BlockPos origin, RandomSource random, TemplateSpec spec) {
         synchronized (ForestBuildLock.LOCK) {
-            return placeLocked(level, origin, random, spec);
+            return placeLocked(level, origin, random, spec, false);
         }
     }
 
-    private static boolean placeLocked(WorldGenLevel level, BlockPos origin, RandomSource random, TemplateSpec spec) {
+    /** Like {@link #place}, but requires nearly flat terrain across the footprint (used by koi gardens). */
+    static boolean placeFlat(WorldGenLevel level, BlockPos origin, RandomSource random, TemplateSpec spec) {
+        synchronized (ForestBuildLock.LOCK) {
+            return placeLocked(level, origin, random, spec, true);
+        }
+    }
+
+    private static boolean placeLocked(WorldGenLevel level, BlockPos origin, RandomSource random, TemplateSpec spec,
+                                       boolean requireFlat) {
         ServerLevel serverLevel = level.getLevel();
         Optional<StructureTemplate> opt = serverLevel.getStructureManager().get(spec.template());
         if (opt.isEmpty()) {
@@ -122,9 +136,29 @@ final class ForestTemplatePlacer {
         // Ground under the footprint centre must be natural soil.
         int centerX = minX + rotX / 2;
         int centerZ = minZ + rotZ / 2;
-        BlockPos groundPos = new BlockPos(centerX, baseY + spec.groundLayer(), centerZ);
+        int groundY = baseY + spec.groundLayer();
+        BlockPos groundPos = new BlockPos(centerX, groundY, centerZ);
         if (!isSoilGround(level.getBlockState(groundPos))) {
             return false;
+        }
+        if (requireFlat) {
+            // Keep koi gardens off slopes: flat ground at every footprint edge, air/plants above it.
+            int[][] probes = {
+                    {minX + 1, minZ + 1}, {minX + rotX - 2, minZ + 1},
+                    {minX + 1, minZ + rotZ - 2}, {minX + rotX - 2, minZ + rotZ - 2},
+                    {centerX, minZ + 1}, {centerX, minZ + rotZ - 2},
+                    {minX + 1, centerZ}, {minX + rotX - 2, centerZ}
+            };
+            for (int[] p : probes) {
+                BlockState floor = level.getBlockState(new BlockPos(p[0], groundY, p[1]));
+                BlockState above = level.getBlockState(new BlockPos(p[0], groundY + 1, p[1]));
+                if (!isSoilGround(floor)) {
+                    return false;
+                }
+                if (!above.isAir() && !(above.canBeReplaced() && above.getFluidState().isEmpty() && !isSoilGround(above))) {
+                    return false;
+                }
+            }
         }
         BoundingBox body = new BoundingBox(minX, baseY, minZ, minX + rotX - 1, baseY + sizeY - 1, minZ + rotZ - 1);
         BoundingBox keepOut = new BoundingBox(minX - 2, baseY, minZ - 2, minX + rotX + 1, baseY + sizeY + 1, minZ + rotZ + 1);
@@ -261,15 +295,31 @@ final class ForestTemplatePlacer {
         if (!(level instanceof WorldGenRegion region)) {
             return false;
         }
+        for (BoundingBox structureBox : nearbyStructureBoxes(region)) {
+            if (structureBox.intersects(box)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<BoundingBox> nearbyStructureBoxes(WorldGenRegion region) {
         ServerLevel serverLevel = region.getLevel();
+        ChunkPos center = region.getCenter();
+        ConcurrentHashMap<Long, List<BoundingBox>> perLevel =
+                STRUCTURE_CACHE.computeIfAbsent(serverLevel, s -> new ConcurrentHashMap<>());
+        return perLevel.computeIfAbsent(center.toLong(), key -> snapshotStructureBoxes(region, serverLevel, center));
+    }
+
+    private static List<BoundingBox> snapshotStructureBoxes(WorldGenRegion region, ServerLevel serverLevel, ChunkPos center) {
         List<Structure> structures = new ArrayList<>();
         serverLevel.registryAccess().registryOrThrow(Registries.STRUCTURE).forEach(structures::add);
-        int minCX = (box.minX() >> 4) - 6;
-        int maxCX = (box.maxX() >> 4) + 6;
-        int minCZ = (box.minZ() >> 4) - 6;
-        int maxCZ = (box.maxZ() >> 4) + 6;
-        for (int cx = minCX; cx <= maxCX; cx++) {
-            for (int cz = minCZ; cz <= maxCZ; cz++) {
+        List<BoundingBox> result = new ArrayList<>();
+        // Structure start chunks can be up to 8 chunks away (a 97x125 arena's start vs. a nearby tree).
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                int cx = center.x + dx;
+                int cz = center.z + dz;
                 if (!region.hasChunk(cx, cz)) {
                     continue;
                 }
@@ -279,12 +329,12 @@ final class ForestTemplatePlacer {
                 }
                 for (Structure structure : structures) {
                     StructureStart start = chunk.getStartForStructure(structure);
-                    if (start != null && start.isValid() && start.getBoundingBox().intersects(box)) {
-                        return true;
+                    if (start != null && start.isValid()) {
+                        result.add(start.getBoundingBox());
                     }
                 }
             }
         }
-        return false;
+        return result;
     }
 }

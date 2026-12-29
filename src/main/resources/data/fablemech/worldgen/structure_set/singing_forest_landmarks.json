@@ -19,10 +19,6 @@
     {
       "structure": "fablemech:magenta_coil_tree",
       "weight": 3
-    },
-    {
-      "structure": "fablemech:japanese_bridge",
-      "weight": 3
     }
   ],
   "placement": {

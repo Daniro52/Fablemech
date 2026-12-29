@@ -19,6 +19,6 @@ public class KoiGardenFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        return ForestTemplatePlacer.place(context.level(), context.origin(), context.random(), KOI_GARDEN);
+        return ForestTemplatePlacer.placeFlat(context.level(), context.origin(), context.random(), KOI_GARDEN);
     }
 }

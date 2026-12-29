@@ -16,15 +16,15 @@ import java.util.List;
  */
 public class ForestTreeFeature extends Feature<NoneFeatureConfiguration> {
     private static final List<ForestTemplatePlacer.TemplateSpec> TREES = List.of(
-            spec("tree_cherry_drvomalo", 3),
-            spec("tree_cherry_ii", 3),
-            spec("tree_small_sakura", 3),
-            spec("tree_custom_cherry", 3),
+            // Small and medium trees are common; big trees are deliberately rarer.
+            spec("tree_purple_starwood", 5),
+            spec("tree_cherry_drvomalo", 6),
+            spec("tree_cherry_ii", 6),
+            spec("tree_custom_cherry", 5),
+            spec("tree_purple_starwood_giant", 2),
             spec("tree_wisteria_gate", 2),
-            spec("tree_violet_moon_ring", 2),
             spec("tree_crimson_pagoda", 2),
-            spec("tree_sun_bonsai", 2),
-            spec("tree_forest_elder", 2)
+            spec("tree_forest_elder", 1)
     );
     private static final int TOTAL_WEIGHT = TREES.stream().mapToInt(ForestTemplatePlacer.TemplateSpec::weight).sum();
 
